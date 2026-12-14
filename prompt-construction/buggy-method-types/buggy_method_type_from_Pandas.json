@@ -1,0 +1,686 @@
+[
+  {
+    "software name": "Pandas",
+    "issue id": 36636,
+    "set": "gen",
+    "buggy method type": "others"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 34717,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 20445,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 36757,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 26713,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 38086,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 38083,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 37833,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 37081,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 28303,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 8628,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 38183,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 38038,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 37462,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 35805,
+    "set": "gen",
+    "buggy method type": "route-split"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 35804,
+    "set": "gen",
+    "buggy method type": "route-split"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 38340,
+    "set": "gen",
+    "buggy method type": "route-split"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 28329,
+    "set": "test",
+    "buggy method type": "route-split"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 39784,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 39181,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 40500,
+    "set": "gen",
+    "buggy method type": "route-split"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 15621,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 40865,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 28145,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 42249,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 42240,
+    "set": "gen",
+    "buggy method type": "route-split"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 42239,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 41873,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 41492,
+    "set": "gen",
+    "buggy method type": "route-split"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 41434,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 42352,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 42248,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 41598,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 38592,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 26615,
+    "set": "test",
+    "buggy method type": "route-split"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 42736,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 42606,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 42333,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 43549,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 42880,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 41596,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 44106,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 43584,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 44158,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 44826,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 44616,
+    "set": "gen",
+    "buggy method type": "route-split"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 39413,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 37484,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 23122,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 45260,
+    "set": "gen",
+    "buggy method type": "others"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 45236,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 45099,
+    "set": "gen",
+    "buggy method type": "others"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 44172,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 45681,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 44977,
+    "set": "gen",
+    "buggy method type": "route-split"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 16706,
+    "set": "gen",
+    "buggy method type": "others"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 47501,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 47352,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 46527,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 32727,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 47878,
+    "set": "gen",
+    "buggy method type": "others"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 34197,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 45652,
+    "set": "gen",
+    "buggy method type": "route-split"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 49929,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 46470,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 44240,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 50107,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 17410,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 50465,
+    "set": "gen",
+    "buggy method type": "route-split"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 46267,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 46202,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 38312,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 30436,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 24345,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 51502,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 47345,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 30742,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 52080,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 48212,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 17254,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 52546,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 52070,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 50652,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 26032,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 53574,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 53387,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 52545,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 54550,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 54389,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 52016,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 51385,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 55031,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 50990,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 55245,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 55972,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 15364,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 56115,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 55845,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 25887,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 24368,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 50756,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 58248,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 57035,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 59312,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 60066,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 59657,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 61010,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 60870,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 61045,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 58391,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 55767,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 60098,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 54754,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 62694,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  }
+]

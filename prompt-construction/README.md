@@ -24,4 +24,4 @@ python3 prompt-construction/verify/render_verify_prompt_from_cache.py
 python3 prompt-construction/verify-ranker/build_verify_ranker_system_prompt.py
 ```
 
-Buggy-method labels are in `labels/`. Other optional inputs go under `prompt-construction/local-inputs/`: `type-stats/`, `repos/`, `artifacts/`, `bug-reports/`.
+Buggy-method labels are in `labels/`. Buggy method types are in `prompt-construction/buggy-method-types/`. Other optional inputs go under `prompt-construction/local-inputs/`: `repos/`, `artifacts/`, `bug-reports/`.

@@ -6,9 +6,9 @@ Issue records default to ``dataset/knowledge-preparation/``. That directory uses
 directory can still be passed with ``--perf-dir`` or ``--json-dir``.
 
 Buggy-method labels are in ``labels/`` at the repository root.
-Intent tags, library checkouts, and call-chain artifacts are not part
-of this release. Scripts that need them look under
-``prompt-construction/local-inputs/``.
+Buggy method types are in ``prompt-construction/buggy-method-types/``.
+Library checkouts and call-chain artifacts are not part of this release.
+Scripts that need them look under ``prompt-construction/local-inputs/``.
 
 The original FSE taxonomy workbook package lives under ``prompt-construction/fse-data/``.
 """
@@ -36,7 +36,7 @@ FSE_ITER01_XLSX = (
 
 LOCAL_INPUTS = PROMPT_ROOT / "local-inputs"
 DEFAULT_LABELS_DIR = REPO_ROOT / "labels"
-DEFAULT_TYPE_STATS_DIR = LOCAL_INPUTS / "type-stats"
+DEFAULT_TYPE_STATS_DIR = PROMPT_ROOT / "buggy-method-types"
 DEFAULT_ARTIFACTS_ROOT = LOCAL_INPUTS / "artifacts"
 DEFAULT_REPOS_ROOT = LOCAL_INPUTS / "repos"
 DEFAULT_BUG_REPORT_DIR = LOCAL_INPUTS / "bug-reports"

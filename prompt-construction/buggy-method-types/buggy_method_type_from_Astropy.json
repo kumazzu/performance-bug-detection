@@ -1,0 +1,140 @@
+[
+  {
+    "software name": "Astropy",
+    "issue id": 10548,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Astropy",
+    "issue id": 10813,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Astropy",
+    "issue id": 10688,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Astropy",
+    "issue id": 11067,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Astropy",
+    "issue id": 11066,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Astropy",
+    "issue id": 11000,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Astropy",
+    "issue id": 11314,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Astropy",
+    "issue id": 7605,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Astropy",
+    "issue id": 12196,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Astropy",
+    "issue id": 13495,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Astropy",
+    "issue id": 13058,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Astropy",
+    "issue id": 5846,
+    "set": "test",
+    "buggy method type": "others"
+  },
+  {
+    "software name": "Astropy",
+    "issue id": 14030,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Astropy",
+    "issue id": 14855,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Astropy",
+    "issue id": 16136,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Astropy",
+    "issue id": 16362,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Astropy",
+    "issue id": 16372,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Astropy",
+    "issue id": 7977,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Astropy",
+    "issue id": 17541,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Astropy",
+    "issue id": 18176,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Astropy",
+    "issue id": 7399,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Astropy",
+    "issue id": 8338,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Astropy",
+    "issue id": 8443,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  }
+]

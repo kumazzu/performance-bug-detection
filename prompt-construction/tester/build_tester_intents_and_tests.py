@@ -21,7 +21,7 @@ This script:
 - For successful samples (clear performance regression detected), calls LLM to
   summarize only: "Buggy method feature: ... | Test idea: ...". The intent
   (route_split / hot_data_path / other) is taken from pre-defined labels in
-  local-inputs/type-stats (buggy_method_type_from_*.json), not from the LLM.
+  prompt-construction/buggy-method-types (buggy_method_type_from_*.json), not from the LLM.
 - Samples whose (repo, issue id) already appear in .tester_intents_cache.jsonl are
   skipped (no LLM, no docker) unless --ignore-cache is passed.
 - Cache writes upsert by (repo, issue id) (dedupe before each rewrite). Before any sample
@@ -394,7 +394,7 @@ def _canonical_software_for_labels(software_name: str) -> str:
 
 def load_buggy_method_type_labels(samples_type_stats_dir: Path) -> Dict[Tuple[str, int], str]:
     """
-    Load pre-defined buggy method type from samples-type-stats/buggy_method_type_from_*.json.
+    Load pre-defined buggy method type from buggy-method-types/buggy_method_type_from_*.json.
     Returns dict (repo_key, issue_id) -> "route_split" | "hot_data_path" | "other".
     Repo_key is normalized (e.g. numpy, pandas, scikit-learn).
     """

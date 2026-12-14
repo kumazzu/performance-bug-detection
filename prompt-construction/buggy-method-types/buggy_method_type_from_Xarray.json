@@ -1,0 +1,80 @@
+[
+  {
+    "software name": "Xarray",
+    "issue id": 4789,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Xarray",
+    "issue id": 4741,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Xarray",
+    "issue id": 4739,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Xarray",
+    "issue id": 5804,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Xarray",
+    "issue id": 5529,
+    "set": "test",
+    "buggy method type": "others"
+  },
+  {
+    "software name": "Xarray",
+    "issue id": 7484,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Xarray",
+    "issue id": 10287,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Xarray",
+    "issue id": 10054,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Xarray",
+    "issue id": 10617,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Xarray",
+    "issue id": 1993,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Xarray",
+    "issue id": 2662,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Xarray",
+    "issue id": 2223,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Xarray",
+    "issue id": 2459,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  }
+]

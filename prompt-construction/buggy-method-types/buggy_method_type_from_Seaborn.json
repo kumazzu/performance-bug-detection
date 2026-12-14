@@ -1,0 +1,20 @@
+[
+  {
+    "software name": "Seaborn",
+    "issue id": 2555,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Seaborn",
+    "issue id": 2550,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Seaborn",
+    "issue id": 3006,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  }
+]

@@ -1,0 +1,266 @@
+[
+  {
+    "software name": "SciPy",
+    "issue id": 11742,
+    "set": "test",
+    "buggy method type": "route-split"
+  },
+  {
+    "software name": "SciPy",
+    "issue id": 10983,
+    "set": "test",
+    "buggy method type": "route-split"
+  },
+  {
+    "software name": "SciPy",
+    "issue id": 13655,
+    "set": "test",
+    "buggy method type": "route-split"
+  },
+  {
+    "software name": "SciPy",
+    "issue id": 4897,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "SciPy",
+    "issue id": 15150,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "SciPy",
+    "issue id": 16097,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "SciPy",
+    "issue id": 12733,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "SciPy",
+    "issue id": 12370,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "SciPy",
+    "issue id": 16833,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "SciPy",
+    "issue id": 15685,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "SciPy",
+    "issue id": 15473,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "SciPy",
+    "issue id": 16819,
+    "set": "gen",
+    "buggy method type": "route-split"
+  },
+  {
+    "software name": "SciPy",
+    "issue id": 17576,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "SciPy",
+    "issue id": 9412,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "SciPy",
+    "issue id": 17788,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "SciPy",
+    "issue id": 13670,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "SciPy",
+    "issue id": 13974,
+    "set": "test",
+    "buggy method type": "others"
+  },
+  {
+    "software name": "SciPy",
+    "issue id": 17672,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "SciPy",
+    "issue id": 16595,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "SciPy",
+    "issue id": 18639,
+    "set": "gen",
+    "buggy method type": "others"
+  },
+  {
+    "software name": "SciPy",
+    "issue id": 10812,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "SciPy",
+    "issue id": 19056,
+    "set": "gen",
+    "buggy method type": "others"
+  },
+  {
+    "software name": "SciPy",
+    "issue id": 18864,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "SciPy",
+    "issue id": 15273,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "SciPy",
+    "issue id": 19642,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "SciPy",
+    "issue id": 19943,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "SciPy",
+    "issue id": 17559,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "SciPy",
+    "issue id": 16131,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "SciPy",
+    "issue id": 4708,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "SciPy",
+    "issue id": 21078,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "SciPy",
+    "issue id": 10106,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "SciPy",
+    "issue id": 20026,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "SciPy",
+    "issue id": 17344,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "SciPy",
+    "issue id": 22303,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "SciPy",
+    "issue id": 20366,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "SciPy",
+    "issue id": 13982,
+    "set": "test",
+    "buggy method type": "route-split"
+  },
+  {
+    "software name": "SciPy",
+    "issue id": 18105,
+    "set": "test",
+    "buggy method type": "others"
+  },
+  {
+    "software name": "SciPy",
+    "issue id": 17546,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "SciPy",
+    "issue id": 8916,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "SciPy",
+    "issue id": 6755,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "SciPy",
+    "issue id": 20532,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "SciPy",
+    "issue id": 21039,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "SciPy",
+    "issue id": 23762,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "SciPy",
+    "issue id": 23469,
+    "set": "test",
+    "buggy method type": "route-split"
+  }
+]

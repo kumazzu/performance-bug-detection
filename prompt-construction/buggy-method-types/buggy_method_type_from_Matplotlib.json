@@ -1,0 +1,32 @@
+[
+  {
+    "software name": "Matplotlib",
+    "issue id": 17974,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Matplotlib",
+    "issue id": 10207,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Matplotlib",
+    "issue id": 27554,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Matplotlib",
+    "issue id": 28908,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Matplotlib",
+    "issue id": 16659,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  }
+]

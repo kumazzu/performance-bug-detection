@@ -1,0 +1,122 @@
+[
+  {
+    "software name": "Scikit-Learn",
+    "issue id": 18978,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Scikit-Learn",
+    "issue id": 19600,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Scikit-Learn",
+    "issue id": 19857,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Scikit-Learn",
+    "issue id": 19256,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Scikit-Learn",
+    "issue id": 7687,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Scikit-Learn",
+    "issue id": 21242,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Scikit-Learn",
+    "issue id": 21729,
+    "set": "gen",
+    "buggy method type": "route-split"
+  },
+  {
+    "software name": "Scikit-Learn",
+    "issue id": 22087,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Scikit-Learn",
+    "issue id": 22426,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Scikit-Learn",
+    "issue id": 19275,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Scikit-Learn",
+    "issue id": 20558,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Scikit-Learn",
+    "issue id": 15527,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Scikit-Learn",
+    "issue id": 25150,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Scikit-Learn",
+    "issue id": 13783,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Scikit-Learn",
+    "issue id": 26100,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Scikit-Learn",
+    "issue id": 26097,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Scikit-Learn",
+    "issue id": 26015,
+    "set": "gen",
+    "buggy method type": "others"
+  },
+  {
+    "software name": "Scikit-Learn",
+    "issue id": 25974,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Scikit-Learn",
+    "issue id": 29229,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "Scikit-Learn",
+    "issue id": 26808,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  }
+]

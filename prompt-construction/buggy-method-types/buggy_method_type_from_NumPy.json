@@ -1,0 +1,86 @@
+[
+  {
+    "software name": "NumPy",
+    "issue id": 16783,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "NumPy",
+    "issue id": 17894,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "NumPy",
+    "issue id": 18153,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "NumPy",
+    "issue id": 16347,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "NumPy",
+    "issue id": 18833,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "NumPy",
+    "issue id": 19010,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "NumPy",
+    "issue id": 17046,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "NumPy",
+    "issue id": 20790,
+    "set": "gen",
+    "buggy method type": "route-split"
+  },
+  {
+    "software name": "NumPy",
+    "issue id": 24232,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "NumPy",
+    "issue id": 24252,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "NumPy",
+    "issue id": 27483,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "NumPy",
+    "issue id": 28070,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "NumPy",
+    "issue id": 23123,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "NumPy",
+    "issue id": 28921,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  }
+]

@@ -1,0 +1,116 @@
+[
+  {
+    "software name": "SymPy",
+    "issue id": 20225,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "SymPy",
+    "issue id": 20371,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "SymPy",
+    "issue id": 21003,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "SymPy",
+    "issue id": 21521,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "SymPy",
+    "issue id": 13606,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "SymPy",
+    "issue id": 21647,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "SymPy",
+    "issue id": 20913,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "SymPy",
+    "issue id": 23623,
+    "set": "test",
+    "buggy method type": "route-split"
+  },
+  {
+    "software name": "SymPy",
+    "issue id": 26054,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "SymPy",
+    "issue id": 27034,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "SymPy",
+    "issue id": 27259,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "SymPy",
+    "issue id": 27467,
+    "set": "test",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "SymPy",
+    "issue id": 14654,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "SymPy",
+    "issue id": 14240,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "SymPy",
+    "issue id": 15377,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "SymPy",
+    "issue id": 14672,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "SymPy",
+    "issue id": 15424,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "SymPy",
+    "issue id": 17465,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  },
+  {
+    "software name": "SymPy",
+    "issue id": 19200,
+    "set": "gen",
+    "buggy method type": "hot data-path"
+  }
+]
