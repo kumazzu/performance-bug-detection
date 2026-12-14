@@ -1,0 +1,925 @@
+[
+  {
+    "software name": "NumPy",
+    "issue id": 16783,
+    "buggy files": [
+      {
+        "buggy file": "numpy/lib/function_base.py",
+        "methods": [
+          {
+            "name": "trim_zeros",
+            "start": 1595,
+            "end": 1643,
+            "buggy statements": []
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "NumPy",
+    "issue id": 17894,
+    "buggy files": [
+      {
+        "buggy file": "numpy/core/_methods.py",
+        "methods": [
+          {
+            "name": "_any",
+            "start": 53,
+            "end": 54,
+            "buggy statements": []
+          },
+          {
+            "name": "_all",
+            "start": 56,
+            "end": 57,
+            "buggy statements": []
+          },
+          {
+            "name": "_mean",
+            "start": 155,
+            "end": 186,
+            "buggy statements": [
+              "    if umr_any(rcount == 0, axis=None):"
+            ]
+          },
+          {
+            "name": "_var",
+            "start": 188,
+            "end": 251,
+            "buggy statements": [
+              "    if umr_any(ddof >= rcount, axis=None):"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "NumPy",
+    "issue id": 18153,
+    "buggy files": [
+      {
+        "buggy file": "numpy/lib/twodim_base.py",
+        "methods": [
+          {
+            "name": "tril_indices",
+            "start": 820,
+            "end": 897,
+            "buggy statements": [
+              "    return nonzero(tri(n, m, k=k, dtype=bool))"
+            ]
+          },
+          {
+            "name": "triu_indices",
+            "start": 934,
+            "end": 1013,
+            "buggy statements": [
+              "    return nonzero(~tri(n, m, k=k-1, dtype=bool))"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "NumPy",
+    "issue id": 16347,
+    "buggy files": [
+      {
+        "buggy file": "numpy/f2py/src/fortranobject.c",
+        "methods": [
+          {
+            "name": "array_from_pyobj",
+            "start": 689,
+            "end": 895,
+            "buggy statements": [
+              "            if ((intent & F2PY_INTENT_C)?PyArray_ISCARRAY(arr):PyArray_ISFARRAY(arr)) {"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "NumPy",
+    "issue id": 18833,
+    "buggy files": [
+      {
+        "buggy file": "numpy/core/src/multiarray/scalartypes.c.src",
+        "methods": [
+          {
+            "name": "@lname@_arrtype_hash",
+            "start": 3173,
+            "end": 3176,
+            "buggy statements": [
+              "    return _Py_HashDouble((double) PyArrayScalar_VAL(obj, @name@));"
+            ]
+          },
+          {
+            "name": "c@lname@_arrtype_hash",
+            "start": 3179,
+            "end": 3200,
+            "buggy statements": [
+              "    hashreal = _Py_HashDouble((double)",
+              "            PyArrayScalar_VAL(obj, C@name@).real);",
+              "    hashimag = _Py_HashDouble((double)",
+              "            PyArrayScalar_VAL(obj, C@name@).imag);"
+            ]
+          },
+          {
+            "name": "half_arrtype_hash",
+            "start": 3203,
+            "end": 3206,
+            "buggy statements": [
+              "    return _Py_HashDouble(npy_half_to_double(PyArrayScalar_VAL(obj, Half)));"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "NumPy",
+    "issue id": 19010,
+    "buggy files": [
+      {
+        "buggy file": "numpy/core/src/multiarray/conversion_utils.c",
+        "methods": [
+          {
+            "name": "PyArray_IntpConverter",
+            "start": 88,
+            "end": 150,
+            "buggy statements": [
+              "    Py_ssize_t len;",
+              "    int nd;",
+              "    len = PySequence_Size(obj);",
+              "    if (len == -1) {",
+              "        /* Check to see if it is an integer number */",
+              "        if (PyNumber_Check(obj)) {",
+              "            /*",
+              "             * After the deprecation the PyNumber_Check could be replaced",
+              "             * by PyIndex_Check.",
+              "             * FIXME 1.9 ?",
+              "             */",
+              "            len = 1;",
+              "    if (len < 0) {",
+              "        PyErr_SetString(PyExc_TypeError,",
+              "                \"expected sequence object with len >= 0 or a single integer\");",
+              "        return NPY_FAIL;",
+              "    }",
+              "    if (len > NPY_MAXDIMS) {",
+              "        PyErr_Format(PyExc_ValueError, \"maximum supported dimension for an ndarray is %d\"",
+              "                     \", found %d\", NPY_MAXDIMS, len);",
+              "        return NPY_FAIL;",
+              "    }",
+              "    if (len > 0) {",
+              "        seq->ptr = npy_alloc_cache_dim(len);",
+              "    seq->len = len;",
+              "    nd = PyArray_IntpFromIndexSequence(obj, (npy_intp *)seq->ptr, len);",
+              "    if (nd == -1 || nd != len) {",
+              "        npy_free_cache_dim_obj(*seq);",
+              "        seq->ptr = NULL;",
+              "        return NPY_FAIL;"
+            ]
+          },
+          {
+            "name": "PyArray_IntpFromIndexSequence",
+            "start": 1015,
+            "end": 1068,
+            "buggy statements": [
+              "    Py_ssize_t nd;",
+              "    npy_intp i;",
+              "    PyObject *op, *err;",
+              "     * Check to see if sequence is a single integer first.",
+              "     * or, can be made into one",
+              "    nd = PySequence_Length(seq);",
+              "    if (nd == -1) {",
+              "        if (PyErr_Occurred()) {",
+              "            PyErr_Clear();",
+              "        }",
+              "        vals[0] = PyArray_PyIntAsIntp(seq);",
+              "        if(vals[0] == -1) {",
+              "            err = PyErr_Occurred();",
+              "            if (err &&",
+              "                    PyErr_GivenExceptionMatches(err, PyExc_OverflowError)) {",
+              "                PyErr_SetString(PyExc_ValueError,",
+              "                        \"Maximum allowed dimension exceeded\");",
+              "            }",
+              "            if(err != NULL) {",
+              "                return -1;",
+              "            }",
+              "        }",
+              "        nd = 1;",
+              "    }",
+              "    else {",
+              "        for (i = 0; i < PyArray_MIN(nd,maxvals); i++) {",
+              "            op = PySequence_GetItem(seq, i);",
+              "            if (op == NULL) {",
+              "                return -1;",
+              "            }",
+              "            vals[i] = PyArray_PyIntAsIntp(op);",
+              "            Py_DECREF(op);",
+              "            if(vals[i] == -1) {",
+              "                err = PyErr_Occurred();",
+              "                if (err &&",
+              "                        PyErr_GivenExceptionMatches(err, PyExc_OverflowError)) {",
+              "                    PyErr_SetString(PyExc_ValueError,",
+              "                            \"Maximum allowed dimension exceeded\");",
+              "                }",
+              "                if(err != NULL) {",
+              "                    return -1;",
+              "                }",
+              "            }"
+            ]
+          },
+          {
+            "name": "PyArray_IntpFromSequence",
+            "start": 1076,
+            "end": 1079,
+            "buggy statements": [
+              "    return PyArray_IntpFromIndexSequence(seq, vals, (npy_intp)maxvals);"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "NumPy",
+    "issue id": 17046,
+    "buggy files": [
+      {
+        "buggy file": "numpy/ma/core.py",
+        "methods": [
+          {
+            "name": "MaskedArray.__new__",
+            "start": 2803,
+            "end": 2932,
+            "buggy statements": []
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "NumPy",
+    "issue id": 20790,
+    "buggy files": [
+      {
+        "buggy file": "numpy/core/_asarray.py",
+        "methods": [
+          {
+            "name": "require",
+            "start": 33,
+            "end": 135,
+            "buggy statements": [
+              "            like=like,"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      },
+      {
+        "buggy file": "numpy/core/arrayprint.py",
+        "methods": [
+          {
+            "name": "array2string",
+            "start": 562,
+            "end": 736,
+            "buggy statements": [
+              "                      DeprecationWarning, stacklevel=3)"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      },
+      {
+        "buggy file": "numpy/core/fromnumeric.py",
+        "methods": [
+          {
+            "name": "sum",
+            "start": 2189,
+            "end": 2325,
+            "buggy statements": [
+              "            DeprecationWarning, stacklevel=3)"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      },
+      {
+        "buggy file": "numpy/core/numeric.py",
+        "methods": [
+          {
+            "name": "ones",
+            "start": 139,
+            "end": 194,
+            "buggy statements": [
+              "        return _ones_with_like(shape, dtype=dtype, order=order, like=like)"
+            ]
+          },
+          {
+            "name": "full",
+            "start": 279,
+            "end": 333,
+            "buggy statements": [
+              "        return _full_with_like(shape, fill_value, dtype=dtype, order=order, like=like)"
+            ]
+          },
+          {
+            "name": "fromfunction",
+            "start": 1787,
+            "end": 1853,
+            "buggy statements": [
+              "        return _fromfunction_with_like(function, shape, dtype=dtype, like=like, **kwargs)"
+            ]
+          },
+          {
+            "name": "identity",
+            "start": 2139,
+            "end": 2174,
+            "buggy statements": [
+              "        return _identity_with_like(n, dtype=dtype, like=like)"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      },
+      {
+        "buggy file": "numpy/core/overrides.py",
+        "methods": [
+          {
+            "name": "array_function_dispatch",
+            "start": 113,
+            "end": 200,
+            "buggy statements": [
+              "def array_function_dispatch(dispatcher, module=None, verify=True,",
+              "    dispatcher : callable",
+              "            verify_matching_signatures(implementation, dispatcher)",
+              "        @functools.wraps(implementation)",
+              "        def public_api(*args, **kwargs):",
+              "            try:",
+              "                relevant_args = dispatcher(*args, **kwargs)",
+              "            except TypeError as exc:",
+              "                # Try to clean up a signature related TypeError.  Such an",
+              "                # error will be something like:",
+              "                #     dispatcher.__name__() got an unexpected keyword argument",
+              "                #",
+              "                # So replace the dispatcher name in this case.  In principle",
+              "                # TypeErrors may be raised from _within_ the dispatcher, so",
+              "                # we check that the traceback contains a string that starts",
+              "                # with the name.  (In principle we could also check the",
+              "                # traceback length, as it would be deeper.)",
+              "                msg = exc.args[0]",
+              "                disp_name = dispatcher.__name__",
+              "                if not isinstance(msg, str) or not msg.startswith(disp_name):",
+              "                    raise",
+              "                # Replace with the correct name and re-raise:",
+              "                new_msg = msg.replace(disp_name, public_api.__name__)",
+              "                raise TypeError(new_msg) from None",
+              "            return implement_array_function(",
+              "                implementation, public_api, relevant_args, args, kwargs)",
+              "        public_api.__code__ = public_api.__code__.replace(",
+              "                co_name=implementation.__name__,",
+              "                co_filename='<__array_function__ internals>')",
+              "        public_api._implementation = implementation"
+            ]
+          },
+          {
+            "name": "array_function_dispatch.decorator",
+            "start": 155,
+            "end": 198,
+            "buggy statements": [
+              "            verify_matching_signatures(implementation, dispatcher)",
+              "        @functools.wraps(implementation)",
+              "        def public_api(*args, **kwargs):",
+              "            try:",
+              "                relevant_args = dispatcher(*args, **kwargs)",
+              "            except TypeError as exc:",
+              "                # Try to clean up a signature related TypeError.  Such an",
+              "                # error will be something like:",
+              "                #     dispatcher.__name__() got an unexpected keyword argument",
+              "                #",
+              "                # So replace the dispatcher name in this case.  In principle",
+              "                # TypeErrors may be raised from _within_ the dispatcher, so",
+              "                # we check that the traceback contains a string that starts",
+              "                # with the name.  (In principle we could also check the",
+              "                # traceback length, as it would be deeper.)",
+              "                msg = exc.args[0]",
+              "                disp_name = dispatcher.__name__",
+              "                if not isinstance(msg, str) or not msg.startswith(disp_name):",
+              "                    raise",
+              "                # Replace with the correct name and re-raise:",
+              "                new_msg = msg.replace(disp_name, public_api.__name__)",
+              "                raise TypeError(new_msg) from None",
+              "            return implement_array_function(",
+              "                implementation, public_api, relevant_args, args, kwargs)",
+              "        public_api.__code__ = public_api.__code__.replace(",
+              "                co_name=implementation.__name__,",
+              "                co_filename='<__array_function__ internals>')",
+              "        public_api._implementation = implementation"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      },
+      {
+        "buggy file": "numpy/core/src/multiarray/arrayfunction_override.c",
+        "methods": [
+          {
+            "name": "array_implement_c_array_function_creation",
+            "start": 390,
+            "end": 481,
+            "buggy statements": [
+              "    PyObject *relevant_args = NULL;",
+              "    PyObject *tmp_has_override = get_array_function(like);",
+              "    if (tmp_has_override == NULL) {",
+              "    Py_DECREF(tmp_has_override);",
+              "    if (fast_args != NULL) {",
+              "         * Convert from vectorcall convention, since the protocol requires",
+              "         * the normal convention.  We have to do this late to ensure the",
+              "         * normal path where NotImplemented is returned is fast.",
+              "        args = PyTuple_New(len_args);",
+              "        if (args == NULL) {",
+              "            return NULL;",
+              "        }",
+              "        for (Py_ssize_t i = 0; i < len_args; i++) {",
+              "            Py_INCREF(fast_args[i]);",
+              "            PyTuple_SET_ITEM(args, i, fast_args[i]);",
+              "        }",
+              "        if (kwnames != NULL) {",
+              "            kwargs = PyDict_New();",
+              "            if (kwargs == NULL) {",
+              "                Py_DECREF(args);",
+              "                return NULL;",
+              "            }",
+              "            Py_ssize_t nkwargs = PyTuple_GET_SIZE(kwnames);",
+              "            for (Py_ssize_t i = 0; i < nkwargs; i++) {",
+              "                PyObject *key = PyTuple_GET_ITEM(kwnames, i);",
+              "                PyObject *value = fast_args[i+len_args];",
+              "                if (PyDict_SetItem(kwargs, key, value) < 0) {",
+              "                    Py_DECREF(args);",
+              "                    Py_DECREF(kwargs);",
+              "                    return NULL;",
+              "                }",
+              "            }",
+              "    relevant_args = PyTuple_Pack(1, like);",
+              "    if (relevant_args == NULL) {",
+              "    result = array_implement_array_function_internal(",
+              "            public_api, relevant_args, args, kwargs);",
+              "  finish:",
+              "    if (kwnames != NULL) {",
+              "        /* args and kwargs were converted from vectorcall convention */",
+              "        Py_XDECREF(args);",
+              "        Py_XDECREF(kwargs);",
+              "    Py_XDECREF(relevant_args);"
+            ]
+          },
+          {
+            "name": "NPY_UNUSED",
+            "start": 488,
+            "end": 532,
+            "buggy statements": []
+          }
+        ],
+        "other issue buggy methods": []
+      },
+      {
+        "buggy file": "numpy/core/src/multiarray/multiarraymodule.c",
+        "methods": [
+          {
+            "name": "NPY_UNUSED",
+            "start": 4618,
+            "end": 4739,
+            "buggy statements": []
+          },
+          {
+            "name": "PyInit__multiarray_umath",
+            "start": 4895,
+            "end": 5162,
+            "buggy statements": []
+          }
+        ],
+        "other issue buggy methods": []
+      },
+      {
+        "buggy file": "numpy/lib/function_base.py",
+        "methods": [
+          {
+            "name": "cov",
+            "start": 2490,
+            "end": 2708,
+            "buggy statements": [
+              "                      RuntimeWarning, stacklevel=3)"
+            ]
+          },
+          {
+            "name": "corrcoef",
+            "start": 2717,
+            "end": 2866,
+            "buggy statements": [
+              "                      DeprecationWarning, stacklevel=3)"
+            ]
+          },
+          {
+            "name": "msort",
+            "start": 3649,
+            "end": 3691,
+            "buggy statements": [
+              "        stacklevel=3,"
+            ]
+          },
+          {
+            "name": "insert",
+            "start": 5279,
+            "end": 5465,
+            "buggy statements": [
+              "                \"integer\", FutureWarning, stacklevel=3)"
+            ]
+          }
+        ],
+        "other issue buggy methods": [
+          {
+            "issue id": 16783,
+            "name": "corrcoef",
+            "start": 2717,
+            "end": 2866
+          }
+        ]
+      },
+      {
+        "buggy file": "numpy/lib/nanfunctions.py",
+        "methods": [
+          {
+            "name": "_remove_nan_1d",
+            "start": 142,
+            "end": 184,
+            "buggy statements": [
+              "                      stacklevel=5)"
+            ]
+          },
+          {
+            "name": "nanmin",
+            "start": 237,
+            "end": 361,
+            "buggy statements": [
+              "                          stacklevel=3)",
+              "                          stacklevel=3)"
+            ]
+          },
+          {
+            "name": "nanmax",
+            "start": 370,
+            "end": 494,
+            "buggy statements": [
+              "                          stacklevel=3)",
+              "                          stacklevel=3)"
+            ]
+          },
+          {
+            "name": "nanmean",
+            "start": 953,
+            "end": 1055,
+            "buggy statements": [
+              "        warnings.warn(\"Mean of empty slice\", RuntimeWarning, stacklevel=3)"
+            ]
+          },
+          {
+            "name": "_nanmedian_small",
+            "start": 1101,
+            "end": 1118,
+            "buggy statements": [
+              "                      stacklevel=4)"
+            ]
+          },
+          {
+            "name": "nanvar",
+            "start": 1618,
+            "end": 1770,
+            "buggy statements": [
+              "                      stacklevel=3)"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      },
+      {
+        "buggy file": "numpy/lib/npyio.py",
+        "methods": [
+          {
+            "name": "loadtxt",
+            "start": 1083,
+            "end": 1361,
+            "buggy statements": [
+              "            fname, dtype=dtype, comments=comments, delimiter=delimiter,",
+              "            max_rows=max_rows, like=like"
+            ]
+          },
+          {
+            "name": "genfromtxt",
+            "start": 1740,
+            "end": 2471,
+            "buggy statements": [
+              "            fname, dtype=dtype, comments=comments, delimiter=delimiter,",
+              "            like=like"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      },
+      {
+        "buggy file": "numpy/lib/polynomial.py",
+        "methods": [
+          {
+            "name": "polyfit",
+            "start": 454,
+            "end": 698,
+            "buggy statements": [
+              "        warnings.warn(msg, RankWarning, stacklevel=4)"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      },
+      {
+        "buggy file": "numpy/lib/twodim_base.py",
+        "methods": [
+          {
+            "name": "eye",
+            "start": 164,
+            "end": 228,
+            "buggy statements": [
+              "        return _eye_with_like(N, M=M, k=k, dtype=dtype, order=order, like=like)"
+            ]
+          },
+          {
+            "name": "tri",
+            "start": 378,
+            "end": 430,
+            "buggy statements": [
+              "        return _tri_with_like(N, M=M, k=k, dtype=dtype, like=like)"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      },
+      {
+        "buggy file": "numpy/linalg/linalg.py",
+        "methods": [
+          {
+            "name": "qr",
+            "start": 767,
+            "end": 964,
+            "buggy statements": [
+              "            warnings.warn(msg, DeprecationWarning, stacklevel=3)",
+              "            warnings.warn(msg, DeprecationWarning, stacklevel=3)"
+            ]
+          },
+          {
+            "name": "lstsq",
+            "start": 2151,
+            "end": 2307,
+            "buggy statements": [
+              "                      FutureWarning, stacklevel=3)"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "NumPy",
+    "issue id": 24232,
+    "buggy files": [
+      {
+        "buggy file": "numpy/core/src/multiarray/arrayobject.c",
+        "methods": [
+          {
+            "name": "array_dealloc",
+            "start": 417,
+            "end": 487,
+            "buggy statements": [
+              "            char *env = getenv(\"NUMPY_WARN_IF_NO_MEM_POLICY\");",
+              "            if ((env != NULL) && (strncmp(env, \"1\", 1) == 0)) {",
+              "                char const * msg = \"Trying to dealloc data, but a memory policy \""
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      },
+      {
+        "buggy file": "numpy/core/src/multiarray/multiarraymodule.c",
+        "methods": [
+          {
+            "name": "_no_nep50_warning",
+            "start": 4624,
+            "end": 4628,
+            "buggy statements": []
+          },
+          {
+            "name": "NPY_UNUSED",
+            "start": 4651,
+            "end": 4772,
+            "buggy statements": []
+          },
+          {
+            "name": "initialize_static_globals",
+            "start": 4898,
+            "end": 4917,
+            "buggy statements": []
+          }
+        ],
+        "other issue buggy methods": []
+      },
+      {
+        "buggy file": "numpy/core/tests/test_mem_policy.py",
+        "methods": [
+          {
+            "name": "test_switch_owner",
+            "start": 408,
+            "end": 434,
+            "buggy statements": [
+              "    oldval = os.environ.get('NUMPY_WARN_IF_NO_MEM_POLICY', None)",
+              "        if 'NUMPY_WARN_IF_NO_MEM_POLICY' in os.environ:",
+              "            os.environ.pop('NUMPY_WARN_IF_NO_MEM_POLICY')",
+              "        os.environ['NUMPY_WARN_IF_NO_MEM_POLICY'] = policy",
+              "        if policy == \"1\":",
+              "        if oldval is None:",
+              "            if 'NUMPY_WARN_IF_NO_MEM_POLICY' in os.environ:",
+              "                os.environ.pop('NUMPY_WARN_IF_NO_MEM_POLICY')",
+              "        else:",
+              "            os.environ['NUMPY_WARN_IF_NO_MEM_POLICY'] = oldval"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "NumPy",
+    "issue id": 24252,
+    "buggy files": [
+      {
+        "buggy file": "numpy/core/src/multiarray/array_assign_array.c",
+        "methods": [
+          {
+            "name": "raw_array_assign_array",
+            "start": 80,
+            "end": 167,
+            "buggy statements": [
+              "        NPY_BEGIN_THREADS;"
+            ]
+          },
+          {
+            "name": "raw_array_wheremasked_assign_array",
+            "start": 176,
+            "end": 278,
+            "buggy statements": [
+              "        NPY_BEGIN_THREADS;"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "NumPy",
+    "issue id": 27483,
+    "buggy files": [
+      {
+        "buggy file": "numpy/_core/src/multiarray/alloc.c",
+        "methods": [
+          {
+            "name": "_npy_alloc_cache",
+            "start": 89,
+            "end": 126,
+            "buggy statements": [
+              "#ifdef NPY_OS_LINUX",
+              "        /* allow kernel allocating huge pages for large arrays */",
+              "        if (NPY_UNLIKELY(nelem * esz >= ((1u<<22u))) &&",
+              "            npy_thread_unsafe_state.madvise_hugepage) {",
+              "            npy_uintp offset = 4096u - (npy_uintp)p % (4096u);",
+              "            npy_uintp length = nelem * esz - offset;",
+              "            /**",
+              "             * Intentionally not checking for errors that may be returned by",
+              "             * older kernel versions; optimistically tries enabling huge pages.",
+              "             */",
+              "            madvise((void*)((npy_uintp)p + offset), length, MADV_HUGEPAGE);",
+              "        }",
+              "#endif"
+            ]
+          },
+          {
+            "name": "npy_alloc_cache_zero",
+            "start": 160,
+            "end": 176,
+            "buggy statements": []
+          },
+          {
+            "name": "default_calloc",
+            "start": 308,
+            "end": 324,
+            "buggy statements": []
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "NumPy",
+    "issue id": 28070,
+    "buggy files": [
+      {
+        "buggy file": "numpy/_core/src/multiarray/arrayobject.c",
+        "methods": [
+          {
+            "name": "PyArray_CopyObject",
+            "start": 237,
+            "end": 317,
+            "buggy statements": [
+              "            NPY_DTYPE(PyArray_DESCR(dest)), PyArray_DESCR(dest), &dtype, 1, NULL);"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "NumPy",
+    "issue id": 23123,
+    "buggy files": [
+      {
+        "buggy file": "numpy/_core/src/umath/matmul.c.src",
+        "methods": [
+          {
+            "name": "is_blasable2d",
+            "start": 49,
+            "end": 63,
+            "buggy statements": [
+              "    if (byte_stride2 != itemsize) {",
+              "        return NPY_FALSE;",
+              "    }"
+            ]
+          },
+          {
+            "name": "@TYPE@_matmul",
+            "start": 398,
+            "end": 509,
+            "buggy statements": [
+              "    npy_bool i2_c_blasable = is_blasable2d(is2_n, is2_p, dn, dp, sz);",
+              "    npy_bool i2blasable = i2_c_blasable || i2_f_blasable;",
+              "             if (i1blasable && i2blasable && o_c_blasable) {",
+              "                 @TYPE@_matmul_inner_noblas(ip1, is1_m, is1_n,"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "NumPy",
+    "issue id": 28921,
+    "buggy files": [
+      {
+        "buggy file": "numpy/lib/_index_tricks_impl.py",
+        "methods": [
+          {
+            "name": "ndindex.__init__",
+            "start": 688,
+            "end": 694,
+            "buggy statements": [
+              "        x = as_strided(_nx.zeros(1), shape=shape,",
+              "                       strides=_nx.zeros_like(shape))",
+              "        self._it = _nx.nditer(x, flags=['multi_index', 'zerosize_ok'],",
+              "                              order='C')"
+            ]
+          },
+          {
+            "name": "ndindex.__next__",
+            "start": 715,
+            "end": 728,
+            "buggy statements": [
+              "        next(self._it)",
+              "        return self._it.multi_index"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  }
+]

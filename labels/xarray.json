@@ -1,0 +1,458 @@
+[
+  {
+    "software name": "Xarray",
+    "issue id": 4789,
+    "buggy files": [
+      {
+        "buggy file": "xarray/core/formatting.py",
+        "methods": [
+          {
+            "name": "_summarize_coord_levels",
+            "start": 302,
+            "end": 308,
+            "buggy statements": [
+              "            lname, coord.get_level_variable(lname), col_width, marker=marker",
+              "        for lname in coord.level_names"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Xarray",
+    "issue id": 4741,
+    "buggy files": [
+      {
+        "buggy file": "xarray/core/common.py",
+        "methods": [
+          {
+            "name": "AttrAccessMixin._attr_sources",
+            "start": 212,
+            "end": 214,
+            "buggy statements": [
+              "    def _attr_sources(self) -> List[Mapping[Hashable, Any]]:",
+              "        \"\"\"List of places to look-up items for attribute-style access\"\"\"",
+              "        return []"
+            ]
+          },
+          {
+            "name": "AttrAccessMixin._item_sources",
+            "start": 217,
+            "end": 219,
+            "buggy statements": [
+              "    def _item_sources(self) -> List[Mapping[Hashable, Any]]:",
+              "        \"\"\"List of places to look-up items for key-autocompletion\"\"\"",
+              "        return []"
+            ]
+          },
+          {
+            "name": "AttrAccessMixin.__dir__",
+            "start": 271,
+            "end": 281,
+            "buggy statements": [
+              "        extra_attrs = [",
+              "            for sublist in self._attr_sources",
+              "            for item in sublist",
+              "        ]",
+              "        return sorted(set(dir(type(self)) + extra_attrs))"
+            ]
+          },
+          {
+            "name": "AttrAccessMixin._ipython_key_completions_",
+            "start": 283,
+            "end": 294,
+            "buggy statements": [
+              "        item_lists = [",
+              "            for sublist in self._item_sources",
+              "            for item in sublist",
+              "        ]",
+              "        return list(set(item_lists))"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      },
+      {
+        "buggy file": "xarray/core/dataarray.py",
+        "methods": [
+          {
+            "name": "DataArray._attr_sources",
+            "start": 724,
+            "end": 726,
+            "buggy statements": [
+              "    def _attr_sources(self) -> List[Mapping[Hashable, Any]]:",
+              "        \"\"\"List of places to look-up items for attribute-style access\"\"\"",
+              "        return self._item_sources + [self.attrs]"
+            ]
+          },
+          {
+            "name": "DataArray._item_sources",
+            "start": 729,
+            "end": 735,
+            "buggy statements": [
+              "    def _item_sources(self) -> List[Mapping[Hashable, Any]]:",
+              "        \"\"\"List of places to look-up items for key-completion\"\"\"",
+              "        return [",
+              "            self.coords,",
+              "            {d: self.coords[d] for d in self.dims},",
+              "            LevelCoordinatesSource(self),",
+              "        ]"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      },
+      {
+        "buggy file": "xarray/core/dataset.py",
+        "methods": [
+          {
+            "name": "Dataset._attr_sources",
+            "start": 1344,
+            "end": 1346,
+            "buggy statements": [
+              "    def _attr_sources(self) -> List[Mapping[Hashable, Any]]:",
+              "        \"\"\"List of places to look-up items for attribute-style access\"\"\"",
+              "        return self._item_sources + [self.attrs]"
+            ]
+          },
+          {
+            "name": "Dataset._item_sources",
+            "start": 1349,
+            "end": 1356,
+            "buggy statements": [
+              "    def _item_sources(self) -> List[Mapping[Hashable, Any]]:",
+              "        \"\"\"List of places to look-up items for key-completion\"\"\"",
+              "        return [",
+              "            self.data_vars,",
+              "            self.coords,",
+              "            {d: self[d] for d in self.dims},",
+              "            LevelCoordinatesSource(self),",
+              "        ]"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Xarray",
+    "issue id": 4739,
+    "buggy files": [
+      {
+        "buggy file": "xarray/core/dataset.py",
+        "methods": [
+          {
+            "name": "Dataset.interp",
+            "start": 2829,
+            "end": 3030,
+            "buggy statements": [
+              "                var_indexers = {",
+              "                    k: _validate_interp_indexer(maybe_variable(obj, k), v)",
+              "                    for k, v in indexers.items()",
+              "                    if k in var.dims",
+              "                }"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      },
+      {
+        "buggy file": "xarray/core/missing.py",
+        "methods": [
+          {
+            "name": "interp",
+            "start": 583,
+            "end": 647,
+            "buggy statements": [
+              "        # simple speed up for the local interpolation",
+              "        if method in [\"linear\", \"nearest\"]:",
+              "            var, indexes_coords = _localize(var, indexes_coords)"
+            ]
+          },
+          {
+            "name": "interp_func",
+            "start": 650,
+            "end": 748,
+            "buggy statements": [
+              "        nconst = var.ndim - len(x)",
+              "        out_ind = list(range(nconst)) + list(range(var.ndim, var.ndim + new_x[0].ndim))",
+              "            [_x, [var.ndim + index for index in range(_x.ndim)]] for _x in new_x",
+              "            range(var.ndim),",
+              "            var.ndim + i: new_x[0].chunks[i]"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Xarray",
+    "issue id": 5804,
+    "buggy files": [
+      {
+        "buggy file": "xarray/core/groupby.py",
+        "methods": [
+          {
+            "name": "GroupBy._binary_op",
+            "start": 480,
+            "end": 551,
+            "buggy statements": [
+              "        applied = self._yield_binary_applied(g, other)",
+              "        return self._combine(applied)"
+            ]
+          },
+          {
+            "name": "GroupBy._yield_binary_applied",
+            "start": 485,
+            "end": 551,
+            "buggy statements": []
+          }        
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Xarray",
+    "issue id": 5529,
+    "buggy files": [
+      {
+        "buggy file": "xarray/core/formatting.py",
+        "methods": [
+          {
+            "name": "short_numpy_repr",
+            "start": 518,
+            "end": 532,
+            "buggy statements": [
+              "    options = {\"precision\": 6, \"linewidth\": OPTIONS[\"display_width\"], \"threshold\": 200}"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      },
+      {
+        "buggy file": "xarray/core/indexing.py",
+        "methods": [
+          {
+            "name": "PandasMultiIndexingAdapter._repr_inline_",
+            "start": 1510,
+            "end": 1526,
+            "buggy statements": [
+              "    def _repr_inline_(self, max_width) -> str:",
+              "        # special implementation to speed-up the repr for big multi-indexes",
+              "            from .formatting import format_array_flat",
+              "            if self.size > 100 and max_width < self.size:",
+              "                n_values = max_width",
+              "                indices = np.concatenate(",
+              "                    [np.arange(0, n_values), np.arange(-n_values, 0)]",
+              "                )",
+              "                subset = self[OuterIndexer((indices,))]",
+              "            else:",
+              "                subset = self",
+              "            return format_array_flat(np.asarray(subset), max_width)"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Xarray",
+    "issue id": 7484,
+    "buggy files": [
+      {
+        "buggy file": "xarray/coding/calendar_ops.py",
+        "methods": [
+          {
+            "name": "convert_calendar",
+            "start": 35,
+            "end": 216,
+            "buggy statements": [
+              "    if not _contains_datetime_like_objects(time):"
+            ]
+          },
+          {
+            "name": "interp_calendar",
+            "start": 288,
+            "end": 343,
+            "buggy statements": [
+              "        source[dim]",
+              "    ) or not _contains_datetime_like_objects(target):"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      },
+      {
+        "buggy file": "xarray/coding/cftime_offsets.py",
+        "methods": [
+          {
+            "name": "date_range_like",
+            "start": 1238,
+            "end": 1315,
+            "buggy statements": [
+              "        or not _contains_datetime_like_objects(source)"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      },
+      {
+        "buggy file": "xarray/coding/frequencies.py",
+        "methods": [
+          {
+            "name": "infer_freq",
+            "start": 59,
+            "end": 100,
+            "buggy statements": [
+              "        elif not _contains_datetime_like_objects(DataArray(index)):"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      },
+      {
+        "buggy file": "xarray/core/accessor_dt.py",
+        "methods": [
+          {
+            "name": "CombinedDatetimelikeAccessor.__new__",
+            "start": 572,
+            "end": 588,
+            "buggy statements": [
+              "        if not _contains_datetime_like_objects(obj):"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      },
+      {
+        "buggy file": "xarray/core/common.py",
+        "methods": [
+          {
+            "name": "_contains_cftime_datetimes",
+            "start": 1773,
+            "end": 1786,
+            "buggy statements": [
+              "def _contains_cftime_datetimes(array) -> bool:",
+              "    \"\"\"Check if an array contains cftime.datetime objects\"\"\"",
+              "    else:",
+              "        if array.dtype == np.dtype(\"O\") and array.size > 0:",
+              "            sample = np.asarray(array).flat[0]",
+              "            if is_duck_dask_array(sample):",
+              "                sample = sample.compute()",
+              "                if isinstance(sample, np.ndarray):",
+              "                    sample = sample.item()",
+              "            return isinstance(sample, cftime.datetime)",
+              "        else:",
+              "            return False"
+            ]
+          },
+          {
+            "name": "contains_cftime_datetimes",
+            "start": 1789,
+            "end": 1794,
+            "buggy statements": [
+              "def contains_cftime_datetimes(var) -> bool:",
+              "    if var.dtype == np.dtype(\"O\") and var.size > 0:",
+              "        return _contains_cftime_datetimes(var.data)",
+              "    else:",
+              "        return False"
+            ]
+          },
+          {
+            "name": "_contains_datetime_like_objects",
+            "start": 1797,
+            "end": 1801,
+            "buggy statements": [
+              "def _contains_datetime_like_objects(var) -> bool:"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Xarray",
+    "issue id": 10287,
+    "buggy files": [
+      {
+        "buggy file": "xarray/core/dataset.py",
+        "methods": [
+          {
+            "name": "Dataset.interp",
+            "start": 3611,
+            "end": 3893,
+            "buggy statements": [
+              "            # optimization: subset to coordinate range of the target index",
+              "            if method in [\"linear\", \"nearest\"]:",
+              "                for k, v in validated_indexers.items():",
+              "                    obj, newidx = missing._localize(obj, {k: v})",
+              "                    validated_indexers[k] = newidx[k]",
+              "                dask_indexers if is_duck_dask_array(var.data) else validated_indexers"
+            ]
+          }
+        ],
+        "other issue buggy methods": [
+          {
+            "issue id": 10054,
+            "name": "Dataset.interp",
+            "start": 3611,
+            "end": 3893
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "software name": "Xarray",
+    "issue id": 10054,
+    "buggy files": [
+      {
+        "buggy file": "xarray/core/dataset.py",
+        "methods": [
+          {
+            "name": "Dataset.interp",
+            "start": 3624,
+            "end": 3907,
+            "buggy statements": [
+              "                # For types that we do not understand do stepwise",
+              "                # interpolation to avoid modifying the elements.",
+              "                # reindex the variable instead because it supports",
+              "                # booleans and objects and retains the dtype but inside",
+              "                # this loop there might be some duplicate code that slows it",
+              "                # down, therefore collect these signals and run it later:",
+              "                reindex_vars.append(name)"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Xarray",
+    "issue id": 10617,
+    "buggy files": [
+      {
+        "buggy file": "xarray/core/coordinates.py",
+        "methods": [
+          {
+            "name": "AbstractCoordinates.to_index",
+            "start": 113,
+            "end": 186,
+            "buggy statements": [
+              "                    np.tile(np.repeat(code, repeat_counts[i]), tile_counts[i]).tolist()"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  }
+]

@@ -1,0 +1,2079 @@
+[
+  {
+    "software name": "SciPy",
+    "issue id": 11742,
+    "buggy files": [
+      {
+        "buggy file": "scipy/stats/_continuous_distns.py",
+        "methods": [
+          {
+            "name": "kappa3_gen._stats",
+            "start": 5986,
+            "end": 5988,
+            "buggy statements": [
+              "        outputs = [None if i < a else np.nan for i in range(1, 5)]"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      },
+      {
+        "buggy file": "scipy/stats/_distn_infrastructure.py",
+        "methods": [
+          {
+            "name": "rv_generic.stats",
+            "start": 1110,
+            "end": 1221,
+            "buggy statements": [
+              "            if g1 is None:",
+              "                mu3 = None",
+              "            else:",
+              "                if mu2 is None:",
+              "                    mu2 = self._munp(2, *goodargs)",
+              "                if g2 is None:",
+              "                    # (mu2**1.5) breaks down for nan and inf",
+              "                    mu3 = g1 * np.power(mu2, 1.5)",
+              "                        mu2 = np.where(np.isfinite(mu), mu2p - mu**2, np.inf)"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "SciPy",
+    "issue id": 10983,
+    "buggy files": [
+      {
+        "buggy file": "scipy/sparse/linalg/_eigen/lobpcg/lobpcg.py",
+        "methods": [
+          {
+            "name": "lobpcg",
+            "start": 128,
+            "end": 773,
+            "buggy statements": [
+              "    In the following ``n`` denotes the matrix size and ``m`` the number",
+              "    The LOBPCG code internally solves eigenproblems of the size ``3m`` on every",
+              "    iteration by calling the \"standard\" dense eigensolver, so if ``m`` is not",
+              "    If one calls the LOBPCG algorithm for ``5m > n``, it will most likely break",
+              "    ratio ``n / m`` should be large. It you call LOBPCG with ``m=1``",
+              "    for extremely large ``n / m``.",
+              "    1. How well relatively separated the seeking eigenvalues are from the rest",
+              "       of the eigenvalues. One can try to vary ``m`` to make this better.",
+              "    2. How well conditioned the problem is. This can be changed by using proper",
+              "       preconditioning. For example, a rod vibration test problem (under tests",
+              "       for `A`, which is easy to code since A is tridiagonal.",
+              "    A = _makeOperator(A, (n, n))",
+              "    B = _makeOperator(B, (n, n))",
+              "    M = _makeOperator(M, (n, n))",
+              "        A_dense = A(np.eye(n, dtype=A.dtype))",
+              "        B_dense = None if B is None else B(np.eye(n, dtype=B.dtype))",
+              "        vals, vecs = eigh(A_dense,",
+              "                          B_dense,"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "SciPy",
+    "issue id": 13655,
+    "buggy files": [
+      {
+        "buggy file": "scipy/stats/_distn_infrastructure.py",
+        "methods": [
+          {
+            "name": "rv_generic.moment",
+            "start": 1267,
+            "end": 1435,
+            "buggy statements": [
+              "                mdict = {'moments': {1: 'm', 2: 'v', 3: 'vs', 4: 'vk'}[n]}"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "SciPy",
+    "issue id": 4897,
+    "buggy files": [
+      {
+        "buggy file": "scipy/linalg/_matfuncs.py",
+        "methods": [
+          {
+            "name": "expm",
+            "start": 210,
+            "end": 255,
+            "buggy statements": [
+              "    \"\"\"",
+              "    Compute the matrix exponential using Pade approximation.",
+              "    A : (N, N) array_like or sparse matrix",
+              "        Matrix to be exponentiated.",
+              "    expm : (N, N) ndarray",
+              "        Matrix exponential of `A`.",
+              "    .. [1] Awad H. Al-Mohy and Nicholas J. Higham (2009)",
+              "           \"A New Scaling and Squaring Algorithm for the Matrix Exponential.\"",
+              "           SIAM Journal on Matrix Analysis and Applications.",
+              "           31 (3). pp. 970-989. ISSN 1095-7162",
+              "    >>> expm(np.zeros((2,2)))",
+              "    array([[ 1.,  0.],",
+              "           [ 0.,  1.]])",
+              "    # Input checking and conversion is provided by sparse.linalg.expm().",
+              "    import scipy.sparse.linalg",
+              "    return scipy.sparse.linalg.expm(A)"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "SciPy",
+    "issue id": 15150,
+    "buggy files": [
+      {
+        "buggy file": "scipy/interpolate/_rbfinterp.py",
+        "methods": [
+          {
+            "name": "RBFInterpolator.__call__",
+            "start": 390,
+            "end": 462,
+            "buggy statements": [
+              "            raise ValueError(",
+              "                \"Expected the second axis of `x` to have length \"",
+              "                f\"{self.y.shape[1]}.\"",
+              "                )",
+              "        if self.neighbors is None:",
+              "            out = _evaluate(",
+              "                x, self.y, self.kernel, self.epsilon, self.powers, self._shift,",
+              "                self._scale, self._coeffs",
+              "                )",
+              "                    ynbr, dnbr, snbr, self.kernel, self.epsilon, self.powers,",
+              "                    )",
+              "                out[xidx] = _evaluate(",
+              "                    xnbr, ynbr, self.kernel, self.epsilon, self.powers, shift,",
+              "                    scale, coeffs",
+              "                    )",
+              "        out = out.reshape((nx,) + self.d_shape)"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "SciPy",
+    "issue id": 16097,
+    "buggy files": [
+      {
+        "buggy file": "scipy/optimize/_nonlin.py",
+        "methods": [
+          {
+            "name": "BroydenFirst.solve",
+            "start": 889,
+            "end": 894,
+            "buggy statements": [
+              "        return self.Gm.matvec(f)"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "SciPy",
+    "issue id": 12733,
+    "buggy files": [
+      {
+        "buggy file": "scipy/stats/_continuous_distns.py",
+        "methods": [
+          {
+            "name": "truncnorm_gen._cdf",
+            "start": 8447,
+            "end": 8459,
+            "buggy statements": [
+              "        if np.isscalar(a) and np.isscalar(b):",
+              "            return _truncnorm_cdf_scalar(x, a, b)",
+              "        a, b = np.atleast_1d(a), np.atleast_1d(b)",
+              "        if a.size == 1 and b.size == 1:",
+              "            return _truncnorm_cdf_scalar(x, a.item(), b.item())",
+              "        out = None",
+              "        it = np.nditer([x, a, b, out], [],",
+              "                       [['readonly'], ['readonly'], ['readonly'],",
+              "                        ['writeonly', 'allocate']])",
+              "        for (_x, _a, _b, _p) in it:",
+              "            _p[...] = _truncnorm_cdf_scalar(_x, _a, _b)",
+              "        return it.operands[3]"
+            ]
+          },
+          {
+            "name": "truncnorm_gen._logcdf",
+            "start": 8461,
+            "end": 8472,
+            "buggy statements": [
+              "        if np.isscalar(a) and np.isscalar(b):",
+              "            return _truncnorm_logcdf_scalar(x, a, b)",
+              "        a, b = np.atleast_1d(a), np.atleast_1d(b)",
+              "        if a.size == 1 and b.size == 1:",
+              "            return _truncnorm_logcdf_scalar(x, a.item(), b.item())",
+              "        it = np.nditer([x, a, b, None], [],",
+              "                       [['readonly'], ['readonly'], ['readonly'],",
+              "                        ['writeonly', 'allocate']])",
+              "        for (_x, _a, _b, _p) in it:",
+              "            _p[...] = _truncnorm_logcdf_scalar(_x, _a, _b)",
+              "        return it.operands[3]"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "SciPy",
+    "issue id": 12370,
+    "buggy files": [
+      {
+        "buggy file": "scipy/stats/_continuous_distns.py",
+        "methods": [
+          {
+            "name": "_log_gauss_mass",
+            "start": 8297,
+            "end": 8337,
+            "buggy statements": [
+              "    # logsumexp trick for log(p + q) with only log(p) and log(q)",
+              "    def log_sum(log_p, log_q):",
+              "        return sc.logsumexp([log_p, log_q], axis=0)",
+              "    # same as above, but using -exp(x) = exp(x + πi)",
+              "    def log_diff(log_p, log_q):",
+              "        # need to broadcast in case a or b is 0.5; logsumexp doesn't",
+              "        log_p, log_q = np.broadcast_arrays(log_p, log_q)",
+              "        return sc.logsumexp([log_p, log_q+np.pi*1j], axis=0)",
+              "        return log_diff(sc.log_ndtr(b), sc.log_ndtr(a))",
+              "        return log_sum(left_mass, right_mass)"
+            ]
+          },
+          {
+            "name": "truncnorm_gen._ppf",
+            "start": 8436,
+            "end": 8449,
+            "buggy statements": [
+              "        if np.isscalar(a) and np.isscalar(b):",
+              "            return _truncnorm_ppf_scalar(q, a, b)",
+              "        a, b = np.atleast_1d(a), np.atleast_1d(b)",
+              "        if a.size == 1 and b.size == 1:",
+              "            return _truncnorm_ppf_scalar(q, a.item(), b.item())",
+              "        out = None",
+              "        it = np.nditer([q, a, b, out], [],",
+              "                       [['readonly'], ['readonly'], ['readonly'],",
+              "                        ['writeonly', 'allocate']])",
+              "        for (_q, _a, _b, _x) in it:",
+              "            _x[...] = _truncnorm_ppf_scalar(_q, _a, _b)",
+              "        return it.operands[3]"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "SciPy",
+    "issue id": 16833,
+    "buggy files": [
+      {
+        "buggy file": "scipy/interpolate/_bspl.pyx",
+        "methods": [
+          {
+            "name": "_make_design_matrix",
+            "start": 417,
+            "end": 465,
+            "buggy statements": [
+              "                        bint extrapolate):",
+              "    Returns a design matrix in CSR format",
+              "    data, (row_idx, col_idx)",
+              "        Constructor parameters for a CSR matrix: in each row all the basis",
+              "        elements are evaluated at the certain point (first row - x[0],",
+              "        ..., last row - x[-1]).",
+              "        cnp.npy_intp i, ind",
+              "        cnp.ndarray[long, ndim=1] row_ind = np.zeros(n * (k + 1), dtype=int)",
+              "        cnp.ndarray[long, ndim=1] col_ind = np.zeros(n * (k + 1), dtype=int)",
+              "        data[(k + 1) * i : (k + 1) * (i + 1)] = work[:k + 1]",
+              "        row_ind[(k + 1) * i : (k + 1) * (i + 1)] = i",
+              "        col_ind[(k + 1) * i : (k + 1) * (i + 1)] = np.arange(",
+              "            ind - k, ind + 1, dtype=int)",
+              "    return np.asarray(data), (row_ind, col_ind)"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      },
+      {
+        "buggy file": "scipy/interpolate/_bsplines.py",
+        "methods": [
+          {
+            "name": "BSpline.design_matrix",
+            "start": 335,
+            "end": 442,
+            "buggy statements": [
+              "        n, nt = x.shape[0], t.shape[0]",
+              "        data, idx = _bspl._make_design_matrix(x, t, k, extrapolate)",
+              "        return csr_array((data, idx), (n, nt - k - 1))"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "SciPy",
+    "issue id": 15685,
+    "buggy files": [
+      {
+        "buggy file": "scipy/stats/_hypotests.py",
+        "methods": [
+          {
+            "name": "_pval_cvm_2samp_exact",
+            "start": 1269,
+            "end": 1292,
+            "buggy statements": [
+              "def _pval_cvm_2samp_exact(s, nx, ny):",
+              "    for a given value s (float) of the test statistic by enumerating",
+              "    all possible combinations. nx and ny are the sizes of the samples.",
+              "    rangex = np.arange(nx)",
+              "    rangey = np.arange(ny)",
+              "    us = []",
+              "    # x and y are all possible partitions of ranks from 0 to nx + ny - 1",
+              "    # into two sets of length nx and ny",
+              "    # Here, ranks are from 0 to nx + ny - 1 instead of 1 to nx + ny, but",
+              "    # this does not change the value of the statistic.",
+              "    for x, y in _all_partitions(nx, ny):",
+              "        # compute the statistic",
+              "        u = nx * np.sum((x - rangex)**2)",
+              "        u += ny * np.sum((y - rangey)**2)",
+              "        us.append(u)",
+              "    # compute the values of u and the frequencies",
+              "    u, cnt = np.unique(us, return_counts=True)",
+              "    return np.sum(cnt[u >= s]) / np.sum(cnt)"
+            ]
+          },
+          {
+            "name": "cramervonmises_2samp",
+            "start": 1295,
+            "end": 1447,
+            "buggy statements": [
+              "    The exact calculation will be very slow even for moderate sample",
+              "    sizes as the number of combinations increases rapidly with the",
+              "    size of the samples. If ``method=='auto'``, the exact approach",
+              "    is used if both samples contain less than 10 observations,",
+              "        if max(nx, ny) > 10:"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "SciPy",
+    "issue id": 15473,
+    "buggy files": [
+      {
+        "buggy file": "scipy/stats/_continuous_distns.py",
+        "methods": [
+          {
+            "name": "skew_norm_gen._sf",
+            "start": 7833,
+            "end": 7834,
+            "buggy statements": []
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "SciPy",
+    "issue id": 16819,
+    "buggy files": [
+      {
+        "buggy file": "scipy/stats/_binned_statistic.py",
+        "methods": [
+          {
+            "name": "binned_statistic_dd",
+            "start": 365,
+            "end": 658,
+            "buggy statements": [
+              "    if statistic == 'mean':",
+              "    elif statistic == 'std':",
+              "    elif statistic == 'sum':",
+              "    elif statistic == 'median':",
+              "    elif statistic == 'min':",
+              "    elif statistic == 'max':"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "SciPy",
+    "issue id": 17576,
+    "buggy files": [
+      {
+        "buggy file": "scipy/stats/_continuous_distns.py",
+        "methods": [
+          {
+            "name": "vonmises_gen.fit",
+            "start": 9249,
+            "end": 9250,
+            "buggy statements": []
+          }
+        ],
+        "other issue buggy methods": []
+      },
+      {
+        "buggy file": "scipy/stats/_distn_infrastructure.py",
+        "methods": [
+          {
+            "name": "rv_continuous.fit",
+            "start": 2371,
+            "end": 2558,
+            "buggy statements": []
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "SciPy",
+    "issue id": 9412,
+    "buggy files": [
+      {
+        "buggy file": "scipy/optimize/_minimize.py",
+        "methods": [
+          {
+            "name": "minimize",
+            "start": 45,
+            "end": 728,
+            "buggy statements": [
+              "        Called after each iteration. For 'trust-constr' it is a callable with",
+              "            ``callback(xk, OptimizeResult state) -> bool``",
+              "        where ``xk`` is the current parameter vector. and ``state``",
+              "        is an `OptimizeResult` object, with the same fields",
+              "        as the ones from the return. If callback returns True",
+              "        the algorithm execution is terminated.",
+              "        For all the other methods, the signature is:"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      },
+      {
+        "buggy file": "scipy/optimize/_optimize.py",
+        "methods": [
+          {
+            "name": "_minimize_neldermead",
+            "start": 708,
+            "end": 961,
+            "buggy statements": [
+              "            if callback is not None:",
+              "                callback(sim[0])"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "SciPy",
+    "issue id": 17788,
+    "buggy files": [
+      {
+        "buggy file": "scipy/optimize/_differentialevolution.py",
+        "methods": [
+          {
+            "name": "DifferentialEvolutionSolver.__init__",
+            "start": 602,
+            "end": 805,
+            "buggy statements": [
+              "        self.num_population_members = max(5, popsize * self.parameter_count)"
+            ]
+          },
+          {
+            "name": "DifferentialEvolutionSolver._unscale_parameters",
+            "start": 1462,
+            "end": 1464,
+            "buggy statements": [
+              "        return (parameters - self.__scale_arg1) / self.__scale_arg2 + 0.5"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "SciPy",
+    "issue id": 13670,
+    "buggy files": [
+      {
+        "buggy file": "scipy/optimize/_minpack_py.py",
+        "methods": [
+          {
+            "name": "curve_fit",
+            "start": 549,
+            "end": 943,
+            "buggy statements": [
+              "    func = _wrap_func(f, xdata, ydata, transform)",
+              "        jac = _wrap_jac(jac, xdata, transform)"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "SciPy",
+    "issue id": 13974,
+    "buggy files": [
+      {
+        "buggy file": "scipy/optimize/_shgo.py",
+        "methods": [
+          {
+            "name": "shgo",
+            "start": 19,
+            "end": 450,
+            "buggy statements": [
+              "def shgo(func, bounds, args=(), constraints=None, n=None, iters=1,",
+              "         callback=None,",
+              "         minimizer_kwargs=None, options=None, sampling_method='simplicial'):",
+              "        complex. Note that this argument is only used for ``sobol`` and other",
+              "        arbitrary `sampling_methods`. In case of ``sobol``, it must be a",
+              "        power of 2: ``n=2**m``, and the argument will automatically be",
+              "        converted to the next higher power of 2. Default is 100 for",
+              "        ``sampling_method='simplicial'`` and 128 for",
+              "        ``sampling_method='sobol'``.",
+              "                The minimization method, the default is ``SLSQP``.",
+              "        criteria are met. However, the default algorithm does not require any to",
+              "        be specified:",
+              "        * symmetry : bool",
+              "            Specify True if the objective function contains symmetric variables.",
+              "            The search space (and therefore performance) is decreased by O(n!).",
+              "            boolean and is True, ``fun`` is assumed to return the gradient along",
+              "            with the objective function. If False, the gradient will be",
+              "            arguments as ``fun``. (Passed to `scipy.optimize.minmize` automatically)",
+              "            local minimization routine every iteration. If False then only the",
+              "            final minimizer pool will be run. Defaults to False.",
+              "        * infty_constraints: bool",
+              "        the theoretical guarantee of convergence to the global minimum in finite",
+              "        time. ``halton`` and ``sobol`` method are faster in terms of sampling",
+              "        point generation at the cost of the loss of",
+              "           algorithm for lipschitz optimisation\", Journal of Global Optimization.",
+              "    .. [3] Hoch, W and Schittkowski, K (1981) \"Test examples for nonlinear",
+              "    >>> import numpy as np",
+              "    >>> result_2 = shgo(eggholder, bounds, n=64, iters=3, sampling_method='sobol')",
+              "    (12, 20)",
+              "    following example from Hock and Schittkowski problem 73 (cattle-feed) [3]_::",
+              "        subject to: 2.3 * x_1 + 5.6 * x_2 + 11.1 * x_3 + 1.3 * x_4 - 5     >= 0,",
+              "                                      20.5 * x_3**2 + 0.62 * x_4**2)       >= 0,",
+              "                    x_1 + x_2 + x_3 + x_4 - 1                              == 0,",
+              "    >>> res = shgo(f, bounds, iters=3, constraints=cons)",
+              "         nit: 3",
+              "        nfev: 114",
+              "               options=options, sampling_method=sampling_method)",
+              "    shc.construct_complex()",
+              "            print(\"Successfully completed construction of complex.\")"
+            ]
+          },
+          {
+            "name": "SHGO.__init__",
+            "start": 454,
+            "end": 669,
+            "buggy statements": [
+              "                 options=None, sampling_method='sobol'):",
+              "        self._raw_func = func  # some methods pass args in (e.g. Complex)",
+              "        _, self.func = _wrap_scalar_function(func, args)",
+              "            self.minimize_every_iter = False",
+              "            self.symmetry = False",
+              "            self.local_iter = False",
+              "        self.iters_done = 0  # Iterations to be ran",
+              "        self.nc = n  # Sampling points to sample in current iteration",
+              "        self.n_sampled = 0  # To track number of sampling points already generated",
+              "        if self.n is None:",
+              "            self.n = 100",
+              "            if sampling_method == 'sobol':",
+              "                self.n = 128",
+              "            self.nc = self.n",
+              "                    self.maxev is None)",
+              "            self.minimizers = self.simplex_minimizers",
+              "            self.minimizers = self.delaunay_complex_minimisers",
+              "                    self.nc = self.n",
+              "                                                seed=np.random.RandomState())",
+              "                                                 seed=np.random.RandomState())"
+            ]
+          },
+          {
+            "name": "SHGO.init_options",
+            "start": 672,
+            "end": 731,
+            "buggy statements": [
+              "        self.minimize_every_iter = options.get('minimize_every_iter', False)",
+              "        self.symmetry = 'symmetry' in options"
+            ]
+          },
+          {
+            "name": "SHGO.find_lowest_vertex",
+            "start": 783,
+            "end": 802,
+            "buggy statements": [
+              "        if self.sampling_method == 'simplicial':",
+              "            self.f_lowest = np.inf",
+              "            for x in self.HC.V.cache:",
+              "                if self.HC.V[x].f < self.f_lowest:",
+              "                    self.f_lowest = self.HC.V[x].f",
+              "                    self.x_lowest = self.HC.V[x].x_a",
+              "            if self.f_lowest == np.inf:  # no feasible point",
+              "                self.f_lowest = None",
+              "                self.x_lowest = None",
+              "        else:",
+              "            if self.fn == 0:",
+              "                self.f_lowest = None",
+              "                self.x_lowest = None",
+              "            else:",
+              "                self.f_I = np.argsort(self.F, axis=-1)",
+              "                self.f_lowest = self.F[self.f_I[0]]",
+              "                self.x_lowest = self.C[self.f_I[0]]"
+            ]
+          },
+          {
+            "name": "SHGO.finite_iterations",
+            "start": 805,
+            "end": 813,
+            "buggy statements": [
+              "            if self.iters_done >= (self.iters - 1):",
+              "            if self.iters_done >= (self.maxiter - 1):"
+            ]
+          },
+          {
+            "name": "SHGO.finite_precision",
+            "start": 830,
+            "end": 859,
+            "buggy statements": [
+              "        if len(self.LMC.xl_maps) == 0:",
+              "            self.find_lowest_vertex()",
+              "        if self.f_lowest == 0.0:",
+              "            if self.f_min_true == 0.0:",
+              "                if self.f_lowest <= self.f_tol:",
+              "                    self.stop_global = True"
+            ]
+          },
+          {
+            "name": "SHGO.stopping_criteria",
+            "start": 871,
+            "end": 892,
+            "buggy statements": []
+          },
+          {
+            "name": "SHGO.iterate_hypercube",
+            "start": 905,
+            "end": 926,
+            "buggy statements": [
+              "        if self.n_sampled == 0:",
+              "            # Initial triangulation of the hyper-rectangle. Note that",
+              "            # we use `self.raw_func` as `self.func` is a *wrapped* function",
+              "            # that already takes the original function arguments into",
+              "            # account.",
+              "            self.HC = Complex(self.dim, self._raw_func, self.args,",
+              "                              self.symmetry, self.bounds, self.g_cons,",
+              "                              self.g_args)",
+              "            self.HC.split_generation()",
+              "        self.n_sampled = self.HC.V.size  # nevs counted in triangulation.py"
+            ]
+          },
+          {
+            "name": "SHGO.iterate_delaunay",
+            "start": 928,
+            "end": 936,
+            "buggy statements": [
+              "        self.sampled_surface(infty_cons_sampl=self.infty_cons_sampl)",
+              "        self.n_sampled = self.nc"
+            ]
+          },
+          {
+            "name": "SHGO.minimise_pool",
+            "start": 985,
+            "end": 1046,
+            "buggy statements": [
+              "        solutions in the minimizer pool",
+              "        # Force processing to only",
+              "        if force_iter:",
+              "            self.local_iter = force_iter",
+              "            if self.f_min_true is not None:",
+              "                if (lres_f_min.fun - self.f_min_true) / abs(",
+              "                        self.f_min_true) <= self.f_tol:",
+              "                    self.stop_l_iter = True",
+              "                    break",
+              "            if self.local_iter is not None:",
+              "                if self.disp:",
+              "                    logging.info(",
+              "                        'SHGO.iters in function minimise_pool = {}'.format(",
+              "                            self.local_iter))",
+              "                self.local_iter -= 1",
+              "                if self.local_iter == 0:"
+            ]
+          },
+          {
+            "name": "SHGO.minimize",
+            "start": 1133,
+            "end": 1208,
+            "buggy statements": [
+              "        # TODO: Check discarded bound rules",
+              "            print('Callback for '",
+              "            print('Starting '",
+              "            print('bounds in kwarg:')",
+              "            print(self.minimizer_kwargs['bounds'])",
+              "            print(f'lres = {lres}')"
+            ]
+          },
+          {
+            "name": "SHGO.sampled_surface",
+            "start": 1234,
+            "end": 1267,
+            "buggy statements": [
+              "        This guarantees convergence and usually requires less objective function",
+              "        evaluations at the computational costs of more Delaunay triangulation",
+              "        points.",
+              "        If ``infty_cons_sampl`` is False, then the infeasible points are discarded",
+              "        and only a subspace of the sampled points are used. This comes at the",
+              "        cost of the loss of guaranteed convergence and usually requires more",
+              "        objective function evaluations.",
+              "            print('Generating sampling points')",
+              "        self.n = self.nc",
+              "        self.fun_ref()"
+            ]
+          },
+          {
+            "name": "SHGO.sampling_custom",
+            "start": 1311,
+            "end": 1324,
+            "buggy statements": [
+              "        self.C = self.sampling_function(n, dim)"
+            ]
+          },
+          {
+            "name": "SHGO.sampling_subspace",
+            "start": 1326,
+            "end": 1337,
+            "buggy statements": [
+              "                    print(self.res.message)"
+            ]
+          },
+          {
+            "name": "SHGO.delaunay_triangulation",
+            "start": 1467,
+            "end": 1476,
+            "buggy statements": [
+              "    def delaunay_triangulation(self, grow=False, n_prc=0):",
+              "        if not grow:",
+              "            self.Tri = spatial.Delaunay(self.C)",
+              "        else:",
+              "            if hasattr(self, 'Tri'):",
+              "                self.Tri.add_points(self.C[n_prc:, :])",
+              "            else:",
+              "                self.Tri = spatial.Delaunay(self.C, incremental=True)"
+            ]
+          },
+          {
+            "name": "LMapCache.__getitem__",
+            "start": 1553,
+            "end": 1562,
+            "buggy statements": [
+              "        v = np.ndarray.tolist(v)"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "SciPy",
+    "issue id": 17672,
+    "buggy files": [
+      {
+        "buggy file": "scipy/sparse/linalg/_eigen/lobpcg/lobpcg.py",
+        "methods": [
+          {
+            "name": "_b_orthonormalize",
+            "start": 77,
+            "end": 122,
+            "buggy statements": [
+              "    normalization = blockVectorV.max(axis=0) + np.finfo(blockVectorV.dtype).eps",
+              "    blockVectorV = blockVectorV / normalization",
+              "        if B is not None:",
+              "                    return None, None, None, normalization",
+              "        else:",
+              "            blockVectorBV = blockVectorV  # Shared data!!!",
+              "    else:",
+              "        blockVectorBV = blockVectorBV / normalization",
+              "        blockVectorV = blockVectorV @ VBV",
+              "        # blockVectorV = (cho_solve((VBV.T, True), blockVectorV.T)).T",
+              "            blockVectorBV = blockVectorBV @ VBV",
+              "            # blockVectorBV = (cho_solve((VBV.T, True), blockVectorBV.T)).T",
+              "        return blockVectorV, blockVectorBV, VBV, normalization",
+              "        return None, None, None, normalization"
+            ]
+          },
+          {
+            "name": "lobpcg",
+            "start": 142,
+            "end": 1042,
+            "buggy statements": [
+              "        gramYBY = np.dot(blockVectorY.T.conj(), blockVectorBY)",
+              "            gramYBY = cho_factor(gramYBY)",
+              "    blockVectorX, blockVectorBX, _, _ = _b_orthonormalize(",
+              "    gramXAX = np.dot(blockVectorX.T.conj(), blockVectorAX)",
+              "    blockVectorX = np.dot(blockVectorX, eigBlockVector)",
+              "    blockVectorAX = np.dot(blockVectorAX, eigBlockVector)",
+              "        blockVectorBX = np.dot(blockVectorBX, eigBlockVector)",
+              "        activeBlockVectorR, activeBlockVectorBR, _, _ = aux",
+              "                activeBlockVectorP, activeBlockVectorBP, invR, normal = aux",
+              "                activeBlockVectorP, _, invR, normal = aux",
+              "                activeBlockVectorAP = activeBlockVectorAP / normal",
+              "                activeBlockVectorAP = np.dot(activeBlockVectorAP, invR)",
+              "            gramA = bmat(",
+              "            gramB = bmat(",
+              "            gramA = bmat([[gramXAX, gramXAR], [gramXAR.T.conj(), gramRAR]])",
+              "            gramB = bmat([[gramXBX, gramXBR], [gramXBR.T.conj(), gramRBR]])"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "SciPy",
+    "issue id": 16595,
+    "buggy files": [
+      {
+        "buggy file": "scipy/stats/_axis_nan_policy.py",
+        "methods": [
+          {
+            "name": "_axis_nan_policy_factory",
+            "start": 309,
+            "end": 625,
+            "buggy statements": [
+              "                contains_nans = []",
+              "                for sample in samples:",
+              "                    contains_nan, _ = _contains_nan(sample, nan_policy)",
+              "                    contains_nans.append(contains_nan)",
+              "                if any(contains_nans) and (nan_policy == 'propagate'",
+              "                                           and override['nan_propagation']):",
+              "                if any(contains_nans) and nan_policy == 'omit':",
+              "                    # consider passing in contains_nans",
+              "            contains_nan, _ = _contains_nan(x, nan_policy)"
+            ]
+          },
+          {
+            "name": "_axis_nan_policy_factory.axis_nan_policy_decorator",
+            "start": 382,
+            "end": 624,
+            "buggy statements": [
+              "                contains_nans = []",
+              "                for sample in samples:",
+              "                    contains_nan, _ = _contains_nan(sample, nan_policy)",
+              "                    contains_nans.append(contains_nan)",
+              "                if any(contains_nans) and (nan_policy == 'propagate'",
+              "                                           and override['nan_propagation']):",
+              "                if any(contains_nans) and nan_policy == 'omit':",
+              "                    # consider passing in contains_nans",
+              "            contains_nan, _ = _contains_nan(x, nan_policy)"
+            ]
+          },
+          {
+            "name": "_axis_nan_policy_factory.axis_nan_policy_decorator.axis_nan_policy_wrapper",
+            "start": 384,
+            "end": 588,
+            "buggy statements": [
+              "                contains_nans = []",
+              "                for sample in samples:",
+              "                    contains_nan, _ = _contains_nan(sample, nan_policy)",
+              "                    contains_nans.append(contains_nan)",
+              "                if any(contains_nans) and (nan_policy == 'propagate'",
+              "                                           and override['nan_propagation']):",
+              "                if any(contains_nans) and nan_policy == 'omit':",
+              "                    # consider passing in contains_nans",
+              "            contains_nan, _ = _contains_nan(x, nan_policy)"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "SciPy",
+    "issue id": 18639,
+    "buggy files": [
+      {
+        "buggy file": "scipy/stats/_covariance.py",
+        "methods": [
+          {
+            "name": "CovViaCholesky.__init__",
+            "start": 538,
+            "end": 546,
+            "buggy statements": [
+              "        self._covariance = L @ L.T"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "SciPy",
+    "issue id": 10812,
+    "buggy files": [
+      {
+        "buggy file": "scipy/sparse/_bsr.py",
+        "methods": [
+          {
+            "name": "_bsr_base.check_format",
+            "start": 235,
+            "end": 291,
+            "buggy statements": [
+              "        \"\"\"check whether the matrix format is valid",
+              "            *Parameters*:",
+              "                full_check:",
+              "                    True  - rigorous check, O(N) operations : default",
+              "                    False - basic check, O(1) operations",
+              "        idx_dtype = self._get_index_dtype((self.indices, self.indptr))",
+              "        self.indptr = np.asarray(self.indptr, dtype=idx_dtype)",
+              "        self.indices = np.asarray(self.indices, dtype=idx_dtype)",
+              "        self.data = to_native(self.data)"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      },
+      {
+        "buggy file": "scipy/sparse/_compressed.py",
+        "methods": [
+          {
+            "name": "_cs_matrix.check_format",
+            "start": 135,
+            "end": 193,
+            "buggy statements": [
+              "        \"\"\"check whether the matrix format is valid",
+              "            If `True`, rigorous check, O(N) operations. Otherwise",
+              "            basic check, O(1) operations (default True).",
+              "        idx_dtype = self._get_index_dtype((self.indptr, self.indices))",
+              "        self.indptr = np.asarray(self.indptr, dtype=idx_dtype)",
+              "        self.indices = np.asarray(self.indices, dtype=idx_dtype)",
+              "        self.data = to_native(self.data)"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "SciPy",
+    "issue id": 19056,
+    "buggy files": [
+      {
+        "buggy file": "scipy/sparse/linalg/_special_sparse_arrays.py",
+        "methods": [
+          {
+            "name": "LaplacianNd.__init__",
+            "start": 197,
+            "end": 225,
+            "buggy statements": [
+              "                 boundary_conditions=\"neumann\",",
+              "        if boundary_conditions not in (\"dirichlet\", \"neumann\", \"periodic\"):",
+              "        indices = np.indices(grid_shape)",
+              "        Leig = np.zeros(grid_shape)",
+              "            if boundary_conditions == \"dirichlet\":",
+              "            elif boundary_conditions == \"neumann\":",
+              "            else:  # boundary_conditions == \"periodic\"",
+              "        self._eigenvalues = np.sort(Leig.ravel())"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "SciPy",
+    "issue id": 18864,
+    "buggy files": [
+      {
+        "buggy file": "scipy/optimize/_minpack_py.py",
+        "methods": [
+          {
+            "name": "_lightweight_memoizer",
+            "start": 504,
+            "end": 521,
+            "buggy statements": [
+              "    # very shallow memoization - only remember the first set of parameters",
+              "    # and corresponding function value to address gh-13670"
+            ]
+          },
+          {
+            "name": "_lightweight_memoizer._memoized_func",
+            "start": 507,
+            "end": 517,
+            "buggy statements": []
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "SciPy",
+    "issue id": 15273,
+    "buggy files": [
+      {
+        "buggy file": "scipy/signal/_filter_design.py",
+        "methods": [
+          {
+            "name": "freqz",
+            "start": 274,
+            "end": 486,
+            "buggy statements": [
+              "        w = np.linspace(0, lastpoint, N, endpoint=include_nyquist and not whole)",
+              "        if (a.size == 1 and N >= b.shape[0] and",
+              "                sp_fft.next_fast_len(N) == N and",
+              "                (b.ndim == 1 or (b.shape[-1] == 1))):",
+              "            # if N is fast, 2 * N will be fast, too, so no need to check",
+              "            n_fft = N if whole else N * 2"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "SciPy",
+    "issue id": 19642,
+    "buggy files": [
+      {
+        "buggy file": "scipy/stats/_mannwhitneyu.py",
+        "methods": [
+          {
+            "name": "_get_mwu_z",
+            "start": 167,
+            "end": 193,
+            "buggy statements": [
+              "def _get_mwu_z(U, n1, n2, ranks, axis=0, continuity=True):",
+              "    # Tie correction according to [2]",
+              "    tie_term = np.apply_along_axis(_tie_term, -1, ranks)",
+              "    # equivalent to using scipy.stats.tiecorrect",
+              "    # T = np.apply_along_axis(stats.tiecorrect, -1, ranks)",
+              "    # s = np.sqrt(T * n1 * n2 * (n1+n2+1) / 12.0)"
+            ]
+          },
+          {
+            "name": "_mwu_choose_method",
+            "start": 232,
+            "end": 243,
+            "buggy statements": [
+              "def _mwu_choose_method(n1, n2, xy, method):",
+              "    if np.apply_along_axis(_tie_check, -1, xy).any():"
+            ]
+          },
+          {
+            "name": "mannwhitneyu",
+            "start": 250,
+            "end": 501,
+            "buggy statements": [
+              "    if method == \"auto\":",
+              "        method = _mwu_choose_method(n1, n2, xy, method)",
+              "    ranks = stats.rankdata(xy, axis=-1)  # method 2, step 1",
+              "    R1 = ranks[..., :n1].sum(axis=-1)    # method 2, step 2",
+              "    U1 = R1 - n1*(n1+1)/2                # method 2, step 3",
+              "    U2 = n1 * n2 - U1                    # as U1 + U2 = n1 * n2",
+              "        z = _get_mwu_z(U, n1, n2, ranks, continuity=use_continuity)"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "SciPy",
+    "issue id": 19943,
+    "buggy files": [
+      {
+        "buggy file": "scipy/sparse/_compressed.py",
+        "methods": [
+          {
+            "name": "_cs_matrix._setdiag",
+            "start": 859,
+            "end": 887,
+            "buggy statements": [
+              "            i = np.arange(max_index, dtype=self.indices.dtype)",
+              "            i -= k",
+              "            j = np.arange(max_index, dtype=self.indices.dtype)",
+              "            j += k",
+              "        self[i, j] = values"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      },
+      {
+        "buggy file": "scipy/sparse/_coo.py",
+        "methods": [
+          {
+            "name": "_coo_base.tocsc",
+            "start": 285,
+            "end": 325,
+            "buggy statements": [
+              "            M,N = self.shape",
+              "            idx_dtype = self._get_index_dtype(self.coords, maxval=max(self.nnz, M))",
+              "            row = self.row.astype(idx_dtype, copy=False)",
+              "            col = self.col.astype(idx_dtype, copy=False)",
+              "            indptr = np.empty(N + 1, dtype=idx_dtype)",
+              "            indices = np.empty_like(row, dtype=idx_dtype)",
+              "            data = np.empty_like(self.data, dtype=upcast(self.dtype))",
+              "            coo_tocsr(N, M, self.nnz, col, row, self.data,",
+              "                      indptr, indices, data)",
+              "            x = self._csc_container((data, indices, indptr), shape=self.shape)"
+            ]
+          },
+          {
+            "name": "_coo_base.tocsr",
+            "start": 327,
+            "end": 367,
+            "buggy statements": [
+              "            M,N = self.shape",
+              "            idx_dtype = self._get_index_dtype(self.coords, maxval=max(self.nnz, N))",
+              "            row = self.row.astype(idx_dtype, copy=False)",
+              "            col = self.col.astype(idx_dtype, copy=False)",
+              "            indptr = np.empty(M + 1, dtype=idx_dtype)",
+              "            indices = np.empty_like(col, dtype=idx_dtype)",
+              "            data = np.empty_like(self.data, dtype=upcast(self.dtype))",
+              "            coo_tocsr(M, N, self.nnz, row, col, self.data,",
+              "                      indptr, indices, data)"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      },
+      {
+        "buggy file": "scipy/sparse/_csc.py",
+        "methods": [
+          {
+            "name": "_csc_base._swap",
+            "start": 142,
+            "end": 145,
+            "buggy statements": [
+              "    def _swap(self, x):"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      },
+      {
+        "buggy file": "scipy/sparse/_csr.py",
+        "methods": [
+          {
+            "name": "_csr_base._swap",
+            "start": 117,
+            "end": 120,
+            "buggy statements": [
+              "    def _swap(self, x):"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "SciPy",
+    "issue id": 17559,
+    "buggy files": [
+      {
+        "buggy file": "scipy/stats/_mannwhitneyu.py",
+        "methods": [
+          {
+            "name": "_MWU.__init__",
+            "start": 24,
+            "end": 27,
+            "buggy statements": [
+              "    def __init__(self):",
+              "        '''Minimal initializer'''",
+              "        self._fmnks = -np.ones((1, 1, 1))",
+              "        self._recursive = None"
+            ]
+          },
+          {
+            "name": "_MWU.pmf",
+            "start": 29,
+            "end": 42,
+            "buggy statements": [
+              "    def pmf(self, k, m, n):",
+              "        if (self._recursive is None and m <= 500 and n <= 500",
+              "                or self._recursive):",
+              "            return self.pmf_recursive(k, m, n)",
+              "        else:",
+              "            return self.pmf_iterative(k, m, n)"
+            ]
+          },
+          {
+            "name": "_MWU.cdf",
+            "start": 61,
+            "end": 68,
+            "buggy statements": [
+              "    def cdf(self, k, m, n):",
+              "        pmfs = self.pmf(np.arange(0, np.max(k) + 1), m, n)"
+            ]
+          },
+          {
+            "name": "_MWU.sf",
+            "start": 70,
+            "end": 86,
+            "buggy statements": [
+              "    def sf(self, k, m, n):",
+              "        # Use the fact that the distribution is symmetric; i.e.",
+              "        # _f(m, n, m*n-k) = _f(m, n, k), and sum from the left",
+              "        kc = np.asarray(m*n - k)  # complement of k",
+              "            cdfs = np.asarray(self.cdf(kc, m, n))",
+              "            cdfs[i] = 1. - cdfs[i] + self.pmf(kc[i], m, n)",
+              "            cdfs = np.asarray(self.cdf(kc, m, n))"
+            ]
+          },
+          {
+            "name": "mannwhitneyu",
+            "start": 252,
+            "end": 519,
+            "buggy statements": [
+              "    sample size is less than 8 [1]_. The implementation follows the recurrence",
+              "    relation originally proposed in [1]_ as it is described in [3]_.",
+              "    .. [3] A. Di Bucchianico, \"Combinatorics, computer algebra, and the",
+              "           Wilcoxon-Mann-Whitney test\", Journal of Statistical Planning and",
+              "           Inference, Vol. 79, pp. 349-364, 1999.",
+              "        p = _mwu_state.sf(U.astype(int), min(n1, n2), max(n1, n2))"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "SciPy",
+    "issue id": 16131,
+    "buggy files": [
+      {
+        "buggy file": "scipy/sparse/linalg/_dsolve/_superluobject.c",
+        "methods": [
+          {
+            "name": "NRFormat_from_spMatrix",
+            "start": 327,
+            "end": 372,
+            "buggy statements": [
+              "    volatile int ok = 0;",
+              "    volatile jmp_buf *jmpbuf_ptr;",
+              "    ok = (PyArray_EquivTypenums(PyArray_TYPE(nzvals), typenum) &&",
+              "          PyArray_EquivTypenums(PyArray_TYPE(colind), NPY_INT) &&",
+              "          PyArray_EquivTypenums(PyArray_TYPE(rowptr), NPY_INT) &&",
+              "          PyArray_NDIM(nzvals) == 1 &&",
+              "          PyArray_NDIM(colind) == 1 &&",
+              "          PyArray_NDIM(rowptr) == 1 &&",
+              "          PyArray_IS_C_CONTIGUOUS(nzvals) &&",
+              "          PyArray_IS_C_CONTIGUOUS(colind) &&",
+              "          PyArray_IS_C_CONTIGUOUS(rowptr) &&",
+              "          nnz <= PyArray_DIM(nzvals, 0) &&",
+              "          nnz <= PyArray_DIM(colind, 0) &&",
+              "          m+1 <= PyArray_DIM(rowptr, 0));",
+              "    if (!ok) {",
+              "        PyErr_SetString(PyExc_ValueError,",
+              "                        \"sparse matrix arrays must be 1-D C-contiguous and of proper \"",
+              "                        \"sizes and types\");",
+              "        return -1;",
+              "    }",
+              "    jmpbuf_ptr = (volatile jmp_buf *)superlu_python_jmpbuf();",
+              "    if (setjmp(*(jmp_buf*)jmpbuf_ptr)) {",
+              "        return -1;",
+              "    }",
+              "    else {",
+              "        if (!CHECK_SLU_TYPE(PyArray_TYPE(nzvals))) {",
+              "            PyErr_SetString(PyExc_TypeError, \"Invalid type for array.\");",
+              "            return -1;",
+              "        }",
+              "        Create_CompRow_Matrix(PyArray_TYPE(nzvals),",
+              "                              A, m, n, nnz, PyArray_DATA((PyArrayObject*)nzvals),",
+              "                              (int *) PyArray_DATA((PyArrayObject*)colind),",
+              "                              (int *) PyArray_DATA((PyArrayObject*)rowptr),",
+              "                              SLU_NR,",
+              "                              NPY_TYPECODE_TO_SLU(PyArray_TYPE((PyArrayObject*)nzvals)),",
+              "                              SLU_GE);",
+              "    }",
+              "    return 0;"
+            ]
+          },
+          {
+            "name": "NCFormat_from_spMatrix",
+            "start": 374,
+            "end": 418,
+            "buggy statements": [
+              "          PyArray_EquivTypenums(PyArray_TYPE(rowind), NPY_INT) &&",
+              "          PyArray_EquivTypenums(PyArray_TYPE(colptr), NPY_INT) &&",
+              "          PyArray_NDIM(rowind) == 1 &&",
+              "          PyArray_NDIM(colptr) == 1 &&",
+              "          PyArray_IS_C_CONTIGUOUS(rowind) &&",
+              "          PyArray_IS_C_CONTIGUOUS(colptr) &&",
+              "          nnz <= PyArray_DIM(rowind, 0) &&",
+              "          n+1 <= PyArray_DIM(colptr, 0));",
+              "        Create_CompCol_Matrix(PyArray_TYPE(nzvals),",
+              "                              A, m, n, nnz, PyArray_DATA(nzvals),",
+              "                              (int *) PyArray_DATA(rowind), (int *) PyArray_DATA(colptr),",
+              "                              SLU_NC,",
+              "                              NPY_TYPECODE_TO_SLU(PyArray_TYPE(nzvals)),",
+              "                              SLU_GE);"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      },
+      {
+        "buggy file": "scipy/sparse/linalg/_dsolve/linsolve.py",
+        "methods": [
+          {
+            "name": "spsolve_triangular",
+            "start": 606,
+            "end": 746,
+            "buggy statements": [
+              "        A sparse square triangular matrix. Should be in CSR format.",
+              "        Allow changing `A`. The indices of `A` are going to be sorted and zero",
+              "        entries are going to be removed.",
+              "        If True, diagonal elements of `a` are assumed to be 1 and will not be",
+              "        referenced.",
+              "    >>> from scipy.sparse import csr_matrix",
+              "    >>> A = csr_matrix([[3, 0, 0], [1, -1, 0], [2, 0, 1]], dtype=float)",
+              "        A = A.to_scipy_sparse().tocsr()",
+              "    # Check the input for correct type and format.",
+              "    if not (issparse(A) and A.format == \"csr\"):",
+              "        warn('CSR matrix format is required. Converting to CSR matrix.',",
+              "        A = csr_matrix(A)",
+              "    if A.shape[0] != A.shape[1]:",
+              "    if A.shape[0] != b.shape[0]:",
+              "    # Init x as (a copy of) b.",
+              "    x_dtype = np.result_type(A.data, b, np.float64)",
+              "    if overwrite_b:",
+              "        if np.can_cast(b.dtype, x_dtype, casting='same_kind'):",
+              "            x = b",
+              "        else:",
+              "            raise ValueError(",
+              "                f'Cannot overwrite b (dtype {b.dtype}) with result '",
+              "                f'of type {x_dtype}.'",
+              "            )",
+              "    else:",
+              "        x = b.astype(x_dtype, copy=True)",
+              "    # Choose forward or backward order.",
+              "        row_indices = range(len(b))",
+              "        row_indices = range(len(b) - 1, -1, -1)",
+              "    # Fill x iteratively.",
+              "    for i in row_indices:",
+              "        # Get indices for i-th row.",
+              "        indptr_start = A.indptr[i]",
+              "        indptr_stop = A.indptr[i + 1]",
+              "        if lower:",
+              "            A_diagonal_index_row_i = indptr_stop - 1",
+              "            A_off_diagonal_indices_row_i = slice(indptr_start, indptr_stop - 1)",
+              "        else:",
+              "            A_diagonal_index_row_i = indptr_start",
+              "            A_off_diagonal_indices_row_i = slice(indptr_start + 1, indptr_stop)",
+              "        # Check regularity and triangularity of A.",
+              "        if not unit_diagonal and (indptr_stop <= indptr_start",
+              "                                  or A.indices[A_diagonal_index_row_i] < i):",
+              "            raise LinAlgError(",
+              "                f'A is singular: diagonal {i} is zero.')",
+              "        if not unit_diagonal and A.indices[A_diagonal_index_row_i] > i:",
+              "            raise LinAlgError(",
+              "                'A is not triangular: A[{}, {}] is nonzero.'",
+              "                ''.format(i, A.indices[A_diagonal_index_row_i]))",
+              "        # Incorporate off-diagonal entries.",
+              "        A_column_indices_in_row_i = A.indices[A_off_diagonal_indices_row_i]",
+              "        A_values_in_row_i = A.data[A_off_diagonal_indices_row_i]",
+              "        x[i] -= np.dot(x[A_column_indices_in_row_i].T, A_values_in_row_i)",
+              "        # Compute i-th entry of x.",
+              "        if not unit_diagonal:",
+              "            x[i] /= A.data[A_diagonal_index_row_i]"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "SciPy",
+    "issue id": 4708,
+    "buggy files": [
+      {
+        "buggy file": "scipy/linalg/_matfuncs.py",
+        "methods": [
+          {
+            "name": "funm",
+            "start": 613,
+            "end": 715,
+            "buggy statements": [
+              "    for p in range(1, n):",
+              "        for i in range(1, n-p+1):",
+              "            j = i + p",
+              "            s = T[i-1, j-1] * (F[j-1, j-1] - F[i-1, i-1])",
+              "            ksl = slice(i, j-1)",
+              "            val = dot(T[i-1, ksl], F[ksl, j-1]) - dot(F[i-1, ksl], T[ksl, j-1])",
+              "            s = s + val",
+              "            den = T[j-1, j-1] - T[i-1, i-1]",
+              "            if den != 0.0:",
+              "                s = s / den",
+              "            F[i-1, j-1] = s",
+              "            minden = min(minden, abs(den))"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "SciPy",
+    "issue id": 21078,
+    "buggy files": [
+      {
+        "buggy file": "scipy/linalg/_matfuncs.py",
+        "methods": [
+          {
+            "name": "expm",
+            "start": 217,
+            "end": 368,
+            "buggy statements": [
+              "        if s != 0:  # scaling needed",
+              "            Am[:4] *= [[[2**(-s)]], [[4**(-s)]], [[16**(-s)]], [[64**(-s)]]]",
+              "        pade_UV_calc(Am, n, m)"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "SciPy",
+    "issue id": 10106,
+    "buggy files": [
+      {
+        "buggy file": "scipy/integrate/_tanhsinh.py",
+        "methods": [
+          {
+            "name": "_tanhsinh",
+            "start": 30,
+            "end": 481,
+            "buggy statements": [
+              "            zero = -xp.inf if log else 0",
+              "            work.Sn[i] = zero",
+              "            work.aerr[i] = zero"
+            ]
+          },
+          {
+            "name": "_tanhsinh.check_termination",
+            "start": 420,
+            "end": 450,
+            "buggy statements": [
+              "            zero = -xp.inf if log else 0",
+              "            work.Sn[i] = zero",
+              "            work.aerr[i] = zero"
+            ]
+          },
+          {
+            "name": "_transform_integrals",
+            "start": 785,
+            "end": 806,
+            "buggy statements": [
+              "    # Transform integrals to a form with finite a < b"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      },
+      {
+        "buggy file": "scipy/stats/_fit.py",
+        "methods": [
+          {
+            "name": "_kolmogorov_smirnov",
+            "start": 1243,
+            "end": 1248,
+            "buggy statements": [
+              "def _kolmogorov_smirnov(dist, data, axis):",
+              "    x = np.sort(data, axis=-1)"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "SciPy",
+    "issue id": 20026,
+    "buggy files": [
+      {
+        "buggy file": "scipy/ndimage/_filters.py",
+        "methods": [
+          {
+            "name": "_rank_filter",
+            "start": 1490,
+            "end": 1562,
+            "buggy statements": [
+              "        mode = _ni_support._extend_mode_to_code(mode)",
+              "        _nd_image.rank_filter(input, rank, footprint, output, mode, cval,",
+              "                              origins)"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      },
+      {
+        "buggy file": "scipy/ndimage/_ni_support.py",
+        "methods": [
+          {
+            "name": "_extend_mode_to_code",
+            "start": 37,
+            "end": 55,
+            "buggy statements": [
+              "def _extend_mode_to_code(mode):"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "SciPy",
+    "issue id": 17344,
+    "buggy files": [
+      {
+        "buggy file": "scipy/linalg/_special_matrices.py",
+        "methods": [
+          {
+            "name": "circulant",
+            "start": 96,
+            "end": 134,
+            "buggy statements": [
+              "    c : (N,) array_like",
+              "        1-D array, the first column of the matrix.",
+              "    A : (N, N) ndarray",
+              "        A circulant matrix whose first column is `c`.",
+              "    c = np.asarray(c).ravel()",
+              "    c_ext = np.concatenate((c[::-1], c[:0:-1]))",
+              "    L = len(c)",
+              "    n = c_ext.strides[0]",
+              "    return as_strided(c_ext[L-1:], shape=(L, L), strides=(-n, n)).copy()"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "SciPy",
+    "issue id": 22303,
+    "buggy files": [
+      {
+        "buggy file": "scipy/stats/_multivariate.py",
+        "methods": [
+          {
+            "name": "special_ortho_group_gen._process_parameters",
+            "start": 3621,
+            "end": 3627,
+            "buggy statements": [
+              "        if dim is None or not np.isscalar(dim) or dim <= 1 or dim != int(dim):",
+              "                                and must be a scalar greater than 1.\"\"\")"
+            ]
+          },
+          {
+            "name": "special_ortho_group_gen.rvs",
+            "start": 3629,
+            "end": 3694,
+            "buggy statements": [
+              "        size = int(size)",
+              "        size = (size,) if size > 1 else ()",
+              "        dim = self._process_parameters(dim)",
+              "        # H represents a (dim, dim) matrix, while D represents the diagonal of",
+              "        # a (dim, dim) diagonal matrix. The algorithm that follows is",
+              "        # broadcasted on the leading shape in `size` to vectorize along",
+              "        # samples.",
+              "        H = np.empty(size + (dim, dim))",
+              "        H[..., :, :] = np.eye(dim)",
+              "        D = np.empty(size + (dim,))",
+              "        for n in range(dim-1):",
+              "            # x is a vector with length dim-n, xrow and xcol are views of it as",
+              "            # a row vector and column vector respectively. It's important they",
+              "            # are views and not copies because we are going to modify x",
+              "            # in-place.",
+              "            x = random_state.normal(size=size + (dim-n,))",
+              "            xrow = x[..., None, :]",
+              "            xcol = x[..., :, None]",
+              "            # This is the squared norm of x, without vectorization it would be",
+              "            # dot(x, x), to have proper broadcasting we use matmul and squeeze",
+              "            # out (convert to scalar) the resulting 1x1 matrix",
+              "            norm2 = np.matmul(xrow, xcol).squeeze((-2, -1))",
+              "            x0 = x[..., 0].copy()",
+              "            D[..., n] = np.where(x0 != 0, np.sign(x0), 1)",
+              "            x[..., 0] += D[..., n]*np.sqrt(norm2)",
+              "            # In renormalizing x we have to append an additional axis with",
+              "            # [..., None] to broadcast the scalar against the vector x",
+              "            x /= np.sqrt((norm2 - x0**2 + x[..., 0]**2) / 2.)[..., None]",
+              "            # Householder transformation, without vectorization the RHS can be",
+              "            # written as outer(H @ x, x) (apart from the slicing)",
+              "            H[..., :, n:] -= np.matmul(H[..., :, n:], xcol) * xrow",
+              "        D[..., -1] = (-1)**(dim-1)*D[..., :-1].prod(axis=-1)",
+              "        # Without vectorization this could be written as H = diag(D) @ H,",
+              "        # left-multiplication by a diagonal matrix amounts to multiplying each",
+              "        # row of H by an element of the diagonal, so we add a dummy axis for",
+              "        # the column index",
+              "        H *= D[..., :, None]",
+              "        return H"
+            ]
+          },
+          {
+            "name": "ortho_group_gen._process_parameters",
+            "start": 3808,
+            "end": 3814,
+            "buggy statements": [
+              "        if dim is None or not np.isscalar(dim) or dim <= 1 or dim != int(dim):",
+              "                             \"and must be a scalar greater than 1.\")"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "SciPy",
+    "issue id": 20366,
+    "buggy files": [
+      {
+        "buggy file": "scipy/sparse/csgraph/_shortest_path.pyx",
+        "methods": [
+          {
+            "name": "yen",
+            "start": 1391,
+            "end": 1835,
+            "buggy statements": [
+              "        # initialize candidate arrays",
+              "        # for index 'i', candidate_distances[i] stores the distance",
+              "        # of the path stored in candidate_predecessors[i. :]",
+              "        double[:] candidate_distances = np.full(K, INFINITY, dtype=DTYPE)",
+              "        int[:, :] candidate_predecessors = np.full((K, N), NULL_IDX, dtype=ITYPE)",
+              "        while spur_node != source:",
+              "            if (",
+              "                total_distance != INFINITY",
+              "                and _yen_is_path_in_candidates(candidate_predecessors,",
+              "                                               shortest_paths_predecessors[k-1],",
+              "                                               predecessor_matrix,",
+              "                                               spur_node, sink) == 0",
+              "            ):",
+              "                # Find the index to insert the new path",
+              "                short_path_idx = tmp_i = NULL_IDX",
+              "                tmp_d = -INFINITY # maximal distance in potential distances array",
+              "                for i in range(candidate_distances.shape[0]):",
+              "                    if candidate_distances[i] == INFINITY:",
+              "                        short_path_idx = i",
+              "                        break",
+              "                    elif candidate_distances[i] > tmp_d:",
+              "                        tmp_d = candidate_distances[i]",
+              "                        tmp_i = i",
+              "                if short_path_idx ==  NULL_IDX and total_distance < tmp_d:",
+              "                    short_path_idx = tmp_i",
+              "                if short_path_idx != NULL_IDX:",
+              "                    candidate_distances[short_path_idx] = total_distance",
+              "                    # Reset candidate_predecessors[short_path_idx]",
+              "                    candidate_predecessors[short_path_idx, :] = NULL_IDX",
+              "                    # Fill original path",
+              "                    node = spur_node",
+              "                    while node != NULL_IDX:",
+              "                        candidate_predecessors[short_path_idx, node] = (",
+              "                            shortest_paths_predecessors[k-1, node]",
+              "                        )",
+              "                        node = shortest_paths_predecessors[k-1, node]",
+              "                    # Fill spur path",
+              "                    node = sink",
+              "                    while node != spur_node:",
+              "                        candidate_predecessors[short_path_idx, node] = (",
+              "                            predecessor_matrix[node]",
+              "                        )",
+              "                        node = predecessor_matrix[node]",
+              "        tmp_d = INFINITY # Minimal distance in potential distances array",
+              "        short_path_idx = NULL_IDX",
+              "        for i in range(candidate_distances.shape[0]):",
+              "            if candidate_distances[i] < tmp_d:",
+              "                tmp_d = candidate_distances[i]",
+              "                short_path_idx = i",
+              "        if short_path_idx == NULL_IDX:",
+              "            shortest_distances[k] = candidate_distances[short_path_idx]",
+              "            # Remove path from candidates and add to shortest_paths_predecessors",
+              "            candidate_distances[short_path_idx] = INFINITY",
+              "            shortest_paths_predecessors[k] = candidate_predecessors[short_path_idx]",
+              "@cython.boundscheck(False)",
+              "cdef bint _yen_is_path_in_candidates(",
+              "    const int[:, :] candidate_predecessors,",
+              "    const int[:] orig_path, const int[:] spur_path,",
+              "    const int spur_node, const int sink",
+              "):",
+              "    \"\"\"",
+              "    Return 1 if the path, formed by merging orig_path and spur_path,",
+              "    exists in candidate_predecessors. If it doesn't, return 0.",
+              "    \"\"\"",
+              "    cdef int i",
+              "    cdef int node",
+              "    cdef bint break_flag = 0",
+              "    for i in range(candidate_predecessors.shape[0]):",
+              "        node = sink",
+              "        break_flag = 0",
+              "        while node != spur_node:",
+              "            # Check path moving backwards from sink to spur node",
+              "            if candidate_predecessors[i, node] != spur_path[node]:",
+              "                break_flag = 1",
+              "                break",
+              "            node = candidate_predecessors[i, node]",
+              "        if break_flag:",
+              "            # No match",
+              "            continue",
+              "        while node != NULL_IDX:",
+              "            # Check path from spur node to source",
+              "            if candidate_predecessors[i, node] != orig_path[node]:",
+              "                # No match",
+              "                break_flag = 1",
+              "                break",
+              "            node = candidate_predecessors[i, node]",
+              "        if break_flag == 0:",
+              "            # Paths are equal",
+              "            return 1",
+              "    return 0"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "SciPy",
+    "issue id": 13982,
+    "buggy files": [
+      {
+        "buggy file": "scipy/linalg/_decomp.py",
+        "methods": [
+          {
+            "name": "eigh_tridiagonal",
+            "start": 1213,
+            "end": 1389,
+            "buggy statements": [
+              "        or 'stev'. When 'auto' (default), it will use 'stemr' if ``select='a'``",
+              "    drivers = ('auto', 'stemr', 'sterf', 'stebz', 'stev')",
+              "        lapack_driver = 'stemr' if select == 0 else 'stebz'"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "SciPy",
+    "issue id": 18105,
+    "buggy files": [
+      {
+        "buggy file": "scipy/optimize/_lbfgsb_py.py",
+        "methods": [
+          {
+            "name": "LbfgsInvHessProduct.todense",
+            "start": 566,
+            "end": 586,
+            "buggy statements": [
+              "        s, y, n_corrs, rho = self.sk, self.yk, self.n_corrs, self.rho",
+              "        Hk = I_arr",
+              "        for i in range(n_corrs):",
+              "            A1 = I_arr - s[i][:, np.newaxis] * y[i][np.newaxis, :] * rho[i]",
+              "            A2 = I_arr - y[i][:, np.newaxis] * s[i][np.newaxis, :] * rho[i]",
+              "            Hk = np.dot(A1, np.dot(Hk, A2)) + (rho[i] * s[i][:, np.newaxis] *",
+              "                                                        s[i][np.newaxis, :])",
+              "        return Hk"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "SciPy",
+    "issue id": 17546,
+    "buggy files": [
+      {
+        "buggy file": "scipy/ndimage/_filters.py",
+        "methods": [
+          {
+            "name": "uniform_filter",
+            "start": 1120,
+            "end": 1186,
+            "buggy statements": []
+          },
+          {
+            "name": "median_filter",
+            "start": 1635,
+            "end": 1685,
+            "buggy statements": []
+          },
+          {
+            "name": "generic_filter",
+            "start": 1824,
+            "end": 1965,
+            "buggy statements": [
+              "    generic_filter : ndarray",
+              "    This function also accepts low-level callback functions with one of",
+              "    the following signatures and wrapped in `scipy.LowLevelCallable`:"
+            ]
+          }
+        ],
+        "other issue buggy methods": [
+          {
+            "issue id": 6755,
+            "name": "generic_filter",
+            "start": 1824,
+            "end": 1965
+          },
+          {
+            "issue id": 8916,
+            "name": "generic_filter",
+            "start": 1824,
+            "end": 1965
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "software name": "SciPy",
+    "issue id": 8916,
+    "buggy files": [
+      {
+        "buggy file": "scipy/ndimage/_filters.py",
+        "methods": [
+          {
+            "name": "uniform_filter",
+            "start": 1120,
+            "end": 1186,
+            "buggy statements": []
+          },
+          {
+            "name": "median_filter",
+            "start": 1635,
+            "end": 1685,
+            "buggy statements": []
+          },
+          {
+            "name": "generic_filter",
+            "start": 1824,
+            "end": 1965,
+            "buggy statements": [
+              "    generic_filter : ndarray",
+              "    This function also accepts low-level callback functions with one of",
+              "    the following signatures and wrapped in `scipy.LowLevelCallable`:"
+            ]
+          }
+        ],
+        "other issue buggy methods": [
+          {
+            "issue id": 6755,
+            "name": "generic_filter",
+            "start": 1824,
+            "end": 1965
+          },
+          {
+            "issue id": 17546,
+            "name": "generic_filter",
+            "start": 1824,
+            "end": 1965
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "software name": "SciPy",
+    "issue id": 6755,
+    "buggy files": [
+      {
+        "buggy file": "scipy/ndimage/_filters.py",
+        "methods": [
+          {
+            "name": "uniform_filter",
+            "start": 1120,
+            "end": 1186,
+            "buggy statements": []
+          },
+          {
+            "name": "median_filter",
+            "start": 1635,
+            "end": 1685,
+            "buggy statements": []
+          },
+          {
+            "name": "generic_filter",
+            "start": 1824,
+            "end": 1965,
+            "buggy statements": [
+              "    generic_filter : ndarray",
+              "    This function also accepts low-level callback functions with one of",
+              "    the following signatures and wrapped in `scipy.LowLevelCallable`:"
+            ]
+          }
+        ],
+        "other issue buggy methods": [
+          {
+            "issue id": 8916,
+            "name": "generic_filter",
+            "start": 1824,
+            "end": 1965
+          },
+          {
+            "issue id": 17546,
+            "name": "generic_filter",
+            "start": 1824,
+            "end": 1965
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "software name": "SciPy",
+    "issue id": 20532,
+    "buggy files": [
+      {
+        "buggy file": "scipy/spatial/transform/_rotation.pyx",
+        "methods": [
+          {
+            "name": "_format_angles.apply",
+            "start": 2460,
+            "end": 2611,
+            "buggy statements": [
+              "        single_vector = False",
+              "        if vectors.shape == (3,):",
+              "            single_vector = True",
+              "            vectors = vectors[None, :]",
+              "        matrix = self.as_matrix()",
+              "        if self._single:",
+              "            matrix = matrix[None, :, :]",
+              "        n_vectors = vectors.shape[0]",
+              "        n_rotations = len(self._quat)",
+              "            result = np.einsum('ikj,ik->ij', matrix, vectors)",
+              "        else:",
+              "            result = np.einsum('ijk,ik->ij', matrix, vectors)",
+              "        if self._single and single_vector:",
+              "            return result[0]",
+              "        else:",
+              "            return result"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "SciPy",
+    "issue id": 21039,
+    "buggy files": [
+      {
+        "buggy file": "scipy/sparse/sparsetools/dia.h",
+        "methods": [
+          {
+            "name": "dia_matmat",
+            "start": 49,
+            "end": 118,
+            "buggy statements": [
+              "                    j_end = min({B_j_end, min(A_cols, A_L), A_rows + A_ofs});"
+            ]
+          },
+          {
+            "name": "dia_matvecs",
+            "start": 185,
+            "end": 227,
+            "buggy statements": [
+              "            const T a = (A_data + npy_intp(A_L) * n)[k];"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "SciPy",
+    "issue id": 23762,
+    "buggy files": [
+      {
+        "buggy file": "scipy/interpolate/_ndbspline.py",
+        "methods": [
+          {
+            "name": "make_ndbspl",
+            "start": 422,
+            "end": 491,
+            "buggy statements": []
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "SciPy",
+    "issue id": 23469,
+    "buggy files": [
+      {
+        "buggy file": "scipy/stats/_qmvnt.py",
+        "methods": [
+          {
+            "name": "_qauto",
+            "start": 146,
+            "end": 193,
+            "buggy statements": []
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  }
+]

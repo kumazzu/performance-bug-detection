@@ -1,0 +1,849 @@
+[
+  {
+    "software name": "Scikit-Learn",
+    "issue id": 18978,
+    "buggy files": [
+      {
+        "buggy file": "sklearn/impute/_base.py",
+        "methods": [
+          {
+            "name": "_most_frequent",
+            "start": 31,
+            "end": 62,
+            "buggy statements": [
+              "        with warnings.catch_warnings():",
+              "            # stats.mode raises a warning when input array contains objects due",
+              "            # to incapacity to detect NaNs. Irrelevant here since input array",
+              "            # has already been NaN-masked.",
+              "            warnings.simplefilter(\"ignore\", RuntimeWarning)",
+              "        most_frequent_value = mode[0][0]",
+              "        most_frequent_count = mode[1][0]",
+              "        # Ties the breaks. Copy the behaviour of scipy.stats.mode",
+              "        if most_frequent_value < extra_value:",
+              "            return most_frequent_value",
+              "        else:",
+              "            return extra_value"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Scikit-Learn",
+    "issue id": 19600,
+    "buggy files": [
+      {
+        "buggy file": "sklearn/linear_model/_base.py",
+        "methods": [
+          {
+            "name": "_preprocess_data",
+            "start": 194,
+            "end": 273,
+            "buggy statements": [
+              "            X_offset, X_var, _ = _incremental_mean_and_var(",
+              "                X, last_mean=0., last_variance=0., last_sample_count=0.,",
+              "                sample_weight=sample_weight",
+              "            )",
+              "            X_offset = X_offset.astype(X.dtype)",
+              "        X_var = X_var.astype(X.dtype, copy=False)"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Scikit-Learn",
+    "issue id": 19857,
+    "buggy files": [
+      {
+        "buggy file": "sklearn/multioutput.py",
+        "methods": [
+          {
+            "name": "_BaseChain.fit",
+            "start": 452,
+            "end": 521,
+            "buggy statements": [
+              "        check_array(X, accept_sparse=True)"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Scikit-Learn",
+    "issue id": 19256,
+    "buggy files": [
+      {
+        "buggy file": "sklearn/preprocessing/_discretization.py",
+        "methods": [
+          {
+            "name": "KBinsDiscretizer.fit",
+            "start": 136,
+            "end": 237,
+            "buggy statements": [
+              "                km = KMeans(n_clusters=n_bins[jj], init=init, n_init=1)"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Scikit-Learn",
+    "issue id": 7687,
+    "buggy files": [
+      {
+        "buggy file": "sklearn/neighbors/_binary_tree.pxi",
+        "methods": [
+          {
+            "name": "partition_node_indices",
+            "start": 779,
+            "end": 843,
+            "buggy statements": [
+              "cdef int partition_node_indices(DTYPE_t* data,",
+              "                                ITYPE_t* node_indices,",
+              "                                ITYPE_t split_dim,",
+              "                                ITYPE_t split_index,",
+              "                                ITYPE_t n_features,",
+              "                                ITYPE_t n_points) except -1:",
+              "    \"\"\"Partition points in the node into two equal-sized groups.",
+              "    Upon return, the values in node_indices will be rearranged such that",
+              "    (assuming numpy-style indexing):",
+              "        data[node_indices[0:split_index], split_dim]",
+              "          <= data[node_indices[split_index], split_dim]",
+              "    and",
+              "        data[node_indices[split_index], split_dim]",
+              "          <= data[node_indices[split_index:n_points], split_dim]",
+              "    The algorithm is essentially a partial in-place quicksort around a",
+              "    set pivot.",
+              "    Parameters",
+              "    ----------",
+              "    data : double pointer",
+              "        Pointer to a 2D array of the training data, of shape [N, n_features].",
+              "        N must be greater than any of the values in node_indices.",
+              "    node_indices : int pointer",
+              "        Pointer to a 1D array of length n_points.  This lists the indices of",
+              "        each of the points within the current node.  This will be modified",
+              "        in-place.",
+              "    split_dim : int",
+              "        the dimension on which to split.  This will usually be computed via",
+              "        the routine ``find_node_split_dim``",
+              "    split_index : int",
+              "        the index within node_indices around which to split the points.",
+              "    Returns",
+              "    -------",
+              "    status : int",
+              "        integer exit status.  On return, the contents of node_indices are",
+              "        modified as noted above.",
+              "    \"\"\"",
+              "    cdef ITYPE_t left, right, midindex, i",
+              "    cdef DTYPE_t d1, d2",
+              "    left = 0",
+              "    right = n_points - 1",
+              "    while True:",
+              "        midindex = left",
+              "        for i in range(left, right):",
+              "            d1 = data[node_indices[i] * n_features + split_dim]",
+              "            d2 = data[node_indices[right] * n_features + split_dim]",
+              "            if d1 < d2:",
+              "                swap(node_indices, i, midindex)",
+              "                midindex += 1",
+              "        swap(node_indices, midindex, right)",
+              "        if midindex == split_index:",
+              "            break",
+              "        elif midindex < split_index:",
+              "            left = midindex + 1",
+              "        else:",
+              "            right = midindex - 1",
+              "    return 0"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Scikit-Learn",
+    "issue id": 21242,
+    "buggy files": [
+      {
+        "buggy file": "sklearn/feature_extraction/text.py",
+        "methods": [
+          {
+            "name": "CountVectorizer._count_vocab",
+            "start": 1184,
+            "end": 1258,
+            "buggy statements": [
+              "        if self.lowercase:",
+              "            for vocab in vocabulary:",
+              "                if any(map(str.isupper, vocab)):",
+              "                    warnings.warn(",
+              "                        \"Upper case characters found in\"",
+              "                        \" vocabulary while 'lowercase'\"",
+              "                        \" is True. These entries will not\"",
+              "                        \" be matched with any documents\"",
+              "                    )",
+              "                    break"
+            ]
+          },
+          {
+            "name": "CountVectorizer.fit_transform",
+            "start": 1297,
+            "end": 1354,
+            "buggy statements": []
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Scikit-Learn",
+    "issue id": 21729,
+    "buggy files": [
+      {
+        "buggy file": "sklearn/cluster/_kmeans.py",
+        "methods": [
+          {
+            "name": "k_means",
+            "start": 257,
+            "end": 380,
+            "buggy statements": [
+              "    algorithm=\"auto\",",
+              "    algorithm : {\"auto\", \"full\", \"elkan\"}, default=\"auto\"",
+              "        K-means algorithm to use. The classical EM-style algorithm is `\"full\"`.",
+              "        The `\"elkan\"` variation is more efficient on data with well-defined",
+              "        clusters, by using the triangle inequality. However it's more memory",
+              "        intensive due to the allocation of an extra array of shape",
+              "        For now `\"auto\"` (kept for backward compatibility) chooses `\"elkan\"` but it",
+              "        might change in the future for a better heuristic."
+            ]
+          },
+          {
+            "name": "KMeans._check_params",
+            "start": 935,
+            "end": 991,
+            "buggy statements": [
+              "        if self.algorithm not in (\"auto\", \"full\", \"elkan\"):",
+              "                \"Algorithm must be 'auto', 'full' or 'elkan', \"",
+              "        if self._algorithm == \"auto\":",
+              "            self._algorithm = \"full\" if self.n_clusters == 1 else \"elkan\"",
+              "                \"cluster. Using 'full' instead.\",",
+              "            self._algorithm = \"full\""
+            ]
+          },
+          {
+            "name": "KMeans.fit",
+            "start": 1111,
+            "end": 1230,
+            "buggy statements": [
+              "        if self._algorithm == \"full\":",
+              "        else:",
+              "            kmeans_single = _kmeans_single_elkan"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      },
+      {
+        "buggy file": "sklearn/preprocessing/_discretization.py",
+        "methods": [
+          {
+            "name": "KBinsDiscretizer.fit",
+            "start": 180,
+            "end": 321,
+            "buggy statements": [
+              "                km = KMeans(",
+              "                    n_clusters=n_bins[jj], init=init, n_init=1, algorithm=\"full\"",
+              "                )"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Scikit-Learn",
+    "issue id": 22087,
+    "buggy files": [
+      {
+        "buggy file": "sklearn/ensemble/_forest.py",
+        "methods": [
+          {
+            "name": "_parallel_build_trees",
+            "start": 148,
+            "end": 189,
+            "buggy statements": [
+              "    forest,",
+              "    if forest.bootstrap:"
+            ]
+          },
+          {
+            "name": "BaseForest.fit",
+            "start": 297,
+            "end": 514,
+            "buggy statements": [
+              "                    self,"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Scikit-Learn",
+    "issue id": 22426,
+    "buggy files": [
+      {
+        "buggy file": "sklearn/decomposition/_dict_learning.py",
+        "methods": [
+          {
+            "name": "dict_learning_online",
+            "start": 721,
+            "end": 1019,
+            "buggy statements": [
+              "            dictionary, np.zeros((n_components - r, dictionary.shape[1]))",
+              "    # Fortran-order dict better suited for the sparse coding which is the",
+              "    # bottleneck of this algorithm.",
+              "    dictionary = check_array(",
+              "        dictionary, order=\"F\", dtype=[np.float64, np.float32], copy=False",
+              "    )",
+              "    dictionary = np.require(dictionary, requirements=\"W\")",
+              "        A = np.zeros((n_components, n_components))",
+              "        B = np.zeros((n_features, n_components))"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Scikit-Learn",
+    "issue id": 19275,
+    "buggy files": [
+      {
+        "buggy file": "sklearn/ensemble/_bagging.py",
+        "methods": [
+          {
+            "name": "_parallel_build_estimators",
+            "start": 71,
+            "end": 146,
+            "buggy statements": [
+              "            estimator_fit(X[:, features], y, sample_weight=curr_sample_weight)",
+              "            estimator_fit(X[indices][:, features], y[indices])"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      },
+      {
+        "buggy file": "sklearn/ensemble/_iforest.py",
+        "methods": [
+          {
+            "name": "IsolationForest.fit",
+            "start": 235,
+            "end": 324,
+            "buggy statements": [
+              "        X = self._validate_data(X, accept_sparse=[\"csc\"])"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Scikit-Learn",
+    "issue id": 20558,
+    "buggy files": [
+      {
+        "buggy file": "sklearn/decomposition/_fastica.py",
+        "methods": [
+          {
+            "name": "_ica_par",
+            "start": 100,
+            "end": 125,
+            "buggy statements": [
+              "        lim = max(abs(abs(np.diag(np.dot(W1, W.T))) - 1))"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Scikit-Learn",
+    "issue id": 15527,
+    "buggy files": [
+      {
+        "buggy file": "sklearn/datasets/_svmlight_format_io.py",
+        "methods": [
+          {
+            "name": "_dump_svmlight",
+            "start": 366,
+            "end": 424,
+            "buggy statements": [
+              "    X_is_sp = int(hasattr(X, \"tocsr\"))",
+              "    y_is_sp = int(hasattr(y, \"tocsr\"))",
+              "    if X.dtype.kind == \"i\":",
+              "        value_pattern = \"%d:%d\"",
+              "    else:",
+              "        value_pattern = \"%d:%.16g\"",
+              "    if y.dtype.kind == \"i\":",
+              "        label_pattern = \"%d\"",
+              "    else:",
+              "        label_pattern = \"%.16g\"",
+              "    line_pattern = \"%s\"",
+              "    if query_id is not None:",
+              "        line_pattern += \" qid:%d\"",
+              "    line_pattern += \" %s\\n\"",
+              "    for i in range(X.shape[0]):",
+              "        if X_is_sp:",
+              "            span = slice(X.indptr[i], X.indptr[i + 1])",
+              "            row = zip(X.indices[span], X.data[span])",
+              "        else:",
+              "            nz = X[i] != 0",
+              "            row = zip(np.where(nz)[0], X[i, nz])",
+              "        s = \" \".join(value_pattern % (j + one_based, x) for j, x in row)",
+              "        if multilabel:",
+              "            if y_is_sp:",
+              "                nz_labels = y[i].nonzero()[1]",
+              "            else:",
+              "                nz_labels = np.where(y[i] != 0)[0]",
+              "            labels_str = \",\".join(label_pattern % j for j in nz_labels)",
+              "        else:",
+              "            if y_is_sp:",
+              "                labels_str = label_pattern % y.data[i]",
+              "            else:",
+              "                labels_str = label_pattern % y[i]",
+              "        if query_id is not None:",
+              "            feat = (labels_str, query_id[i], s)",
+              "        else:",
+              "            feat = (labels_str, s)",
+              "        f.write((line_pattern % feat).encode(\"ascii\"))"
+            ]
+          },
+          {
+            "name": "dump_svmlight_file",
+            "start": 427,
+            "end": 535,
+            "buggy statements": [
+              "    X, y, f, *, zero_based=True, comment=None, query_id=None, multilabel=False"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Scikit-Learn",
+    "issue id": 25150,
+    "buggy files": [
+      {
+        "buggy file": "sklearn/ensemble/_iforest.py",
+        "methods": [
+          {
+            "name": "IsolationForest.fit",
+            "start": 267,
+            "end": 339,
+            "buggy statements": []
+          },
+          {
+            "name": "IsolationForest.score_samples",
+            "start": 396,
+            "end": 429,
+            "buggy statements": [
+              "        X = self._validate_data(X, accept_sparse=\"csr\", reset=False)"
+            ]
+          },
+          {
+            "name": "IsolationForest._compute_score_samples",
+            "start": 464,
+            "end": 500,
+            "buggy statements": [
+              "        for tree, features in zip(self.estimators_, self.estimators_features_):",
+              "            leaves_index = tree.apply(X_subset)",
+              "            node_indicator = tree.decision_path(X_subset)",
+              "            n_samples_leaf = tree.tree_.n_node_samples[leaves_index]",
+              "                np.ravel(node_indicator.sum(axis=1))",
+              "                + _average_path_length(n_samples_leaf)",
+              "        denominator = len(self.estimators_) * _average_path_length([self.max_samples_])"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Scikit-Learn",
+    "issue id": 13783,
+    "buggy files": [
+      {
+        "buggy file": "sklearn/neighbors/_base.py",
+        "methods": [
+          {
+            "name": "NeighborsBase._fit",
+            "start": 451,
+            "end": 672,
+            "buggy statements": [
+              "                self._y = np.empty(y.shape, dtype=int)"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      },
+      {
+        "buggy file": "sklearn/neighbors/_classification.py",
+        "methods": [
+          {
+            "name": "KNeighborsClassifier.predict",
+            "start": 217,
+            "end": 262,
+            "buggy statements": []
+          },
+          {
+            "name": "KNeighborsClassifier.predict_proba",
+            "start": 264,
+            "end": 320,
+            "buggy statements": []
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Scikit-Learn",
+    "issue id": 26100,
+    "buggy files": [
+      {
+        "buggy file": "sklearn/utils/sparsefuncs_fast.pyx",
+        "methods": [
+          {
+            "name": "csr_row_norms",
+            "start": 27,
+            "end": 34,
+            "buggy statements": [
+              "    n_threads = _openmp_effective_n_threads()",
+              "    return _sqeuclidean_row_norms_sparse(X.data, X.indptr, n_threads)"
+            ]
+          },
+          {
+            "name": "_sqeuclidean_row_norms_sparse",
+            "start": 35,
+            "end": 54,
+            "buggy statements": [
+              "    int n_threads,",
+              "    for i in prange(n_samples, schedule='static', nogil=True, num_threads=n_threads):",
+              "        for j in range(X_indptr[i], X_indptr[i + 1]):",
+              "            squared_row_norms[i] += X_data[j] * X_data[j]"
+            ]
+          }
+        ],
+        "other issue buggy methods": [
+          {
+            "issue id": 26097,
+            "name": "csr_row_norms",
+            "start": 27,
+            "end": 34
+          },
+          {
+            "issue id": 26097,
+            "name": "_sqeuclidean_row_norms_sparse",
+            "start": 35,
+            "end": 54
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "software name": "Scikit-Learn",
+    "issue id": 26097,
+    "buggy files": [
+      {
+        "buggy file": "sklearn/utils/sparsefuncs_fast.pyx",
+        "methods": [
+          {
+            "name": "csr_row_norms",
+            "start": 27,
+            "end": 34,
+            "buggy statements": [
+              "    n_threads = _openmp_effective_n_threads()",
+              "    return _sqeuclidean_row_norms_sparse(X.data, X.indptr, n_threads)"
+            ]
+          },
+          {
+            "name": "_sqeuclidean_row_norms_sparse",
+            "start": 35,
+            "end": 54,
+            "buggy statements": [
+              "    int n_threads,",
+              "    for i in prange(n_samples, schedule='static', nogil=True, num_threads=n_threads):",
+              "        for j in range(X_indptr[i], X_indptr[i + 1]):",
+              "            squared_row_norms[i] += X_data[j] * X_data[j]"
+            ]
+          }
+        ],
+        "other issue buggy methods": [
+          {
+            "issue id": 26100,
+            "name": "csr_row_norms",
+            "start": 27,
+            "end": 34
+          },
+          {
+            "issue id": 26100,
+            "name": "_sqeuclidean_row_norms_sparse",
+            "start": 35,
+            "end": 54
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "software name": "Scikit-Learn",
+    "issue id": 26015,
+    "buggy files": [
+      {
+        "buggy file": "sklearn/mixture/_gaussian_mixture.py",
+        "methods": [
+          {
+            "name": "GaussianMixture._initialize",
+            "start": 757,
+            "end": 784,
+            "buggy statements": [
+              "        weights, means, covariances = _estimate_gaussian_parameters(",
+              "            X, resp, self.reg_covar, self.covariance_type",
+              "        )",
+              "        weights /= n_samples"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Scikit-Learn",
+    "issue id": 25974,
+    "buggy files": [
+      {
+        "buggy file": "sklearn/ensemble/_hist_gradient_boosting/gradient_boosting.py",
+        "methods": [
+          {
+            "name": "BaseHistGradientBoosting.fit",
+            "start": 499,
+            "end": 958,
+            "buggy statements": [
+              "            raw_predictions_val = None  # set if scoring == loss and use val",
+              "                    # evaluating the training loss, and create",
+              "                    # raw_predictions_val for storing the raw predictions of",
+              "                    # the validation data.",
+              "                    if self._use_validation_data:",
+              "                        raw_predictions_val = np.zeros(",
+              "                            shape=(X_binned_val.shape[0], self.n_trees_per_iteration_),",
+              "                            dtype=self._baseline_prediction.dtype,",
+              "                            order=\"F\",",
+              "                        )",
+              "                        raw_predictions_val += self._baseline_prediction",
+              "                        X_binned_train, y_train, sample_weight_train, self._random_seed",
+              "            if self.do_early_stopping_ and self._use_validation_data:",
+              "                if self.scoring == \"loss\":",
+              "                    # Update raw_predictions_val with the newest tree(s)",
+              "                    if self._use_validation_data:",
+              "                        for k, pred in enumerate(self._predictors[-1]):",
+              "                            raw_predictions_val[:, k] += pred.predict_binned(",
+              "                                X_binned_val,",
+              "                                self._bin_mapper.missing_values_bin_idx_,",
+              "                                n_threads,",
+              "                            )"
+            ]
+          },
+          {
+            "name": "BaseHistGradientBoosting._check_early_stopping_scorer",
+            "start": 998,
+            "end": 1041,
+            "buggy statements": [
+              "        if sample_weight_small_train is None:",
+              "            self.train_score_.append(",
+              "                self._scorer(self, X_binned_small_train, y_small_train)",
+              "            )",
+              "        else:",
+              "            self.train_score_.append(",
+              "                self._scorer(",
+              "                    self,",
+              "                    X_binned_small_train,",
+              "                    y_small_train,",
+              "                    sample_weight=sample_weight_small_train,",
+              "                )",
+              "            if sample_weight_val is None:",
+              "                self.validation_score_.append(self._scorer(self, X_binned_val, y_val))",
+              "            else:",
+              "                self.validation_score_.append(",
+              "                    self._scorer(",
+              "                        self, X_binned_val, y_val, sample_weight=sample_weight_val",
+              "                    )"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Scikit-Learn",
+    "issue id": 29229,
+    "buggy files": [
+      {
+        "buggy file": "sklearn/compose/_column_transformer.py",
+        "methods": [
+          {
+            "name": "ColumnTransformer._call_func_on_transformers",
+            "start": 812,
+            "end": 891,
+            "buggy statements": [
+              "                        X=X,",
+              "                        columns=columns,"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      },
+      {
+        "buggy file": "sklearn/pipeline.py",
+        "methods": [
+          {
+            "name": "_transform_one",
+            "start": 1264,
+            "end": 1296,
+            "buggy statements": [
+              "def _transform_one(transformer, X, y, weight, columns=None, params=None):",
+              "    columns : str, array-like of str, int, array-like of int, array-like of bool, slice",
+              "        Columns to select before transforming.",
+              "    if columns is not None:",
+              "        X = _safe_indexing(X, columns, axis=1)"
+            ]
+          },
+          {
+            "name": "_fit_transform_one",
+            "start": 1299,
+            "end": 1330,
+            "buggy statements": [
+              "    transformer,",
+              "    X,",
+              "    y,",
+              "    weight,",
+              "    columns=None,",
+              "    message_clsname=\"\",",
+              "    message=None,",
+              "    params=None,",
+              "    if columns is not None:",
+              "        X = _safe_indexing(X, columns, axis=1)"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Scikit-Learn",
+    "issue id": 26808,
+    "buggy files": [
+      {
+        "buggy file": "sklearn/metrics/_classification.py",
+        "methods": [
+          {
+            "name": "confusion_matrix",
+            "start": 245,
+            "end": 406,
+            "buggy statements": []
+          },
+          {
+            "name": "multilabel_confusion_matrix",
+            "start": 419,
+            "end": 624,
+            "buggy statements": []
+          },
+          {
+            "name": "_check_set_wise_labels",
+            "start": 1606,
+            "end": 1644,
+            "buggy statements": []
+          },
+          {
+            "name": "classification_report",
+            "start": 2566,
+            "end": 2786,
+            "buggy statements": []
+          }
+        ],
+        "other issue buggy methods": []
+      },
+      {
+        "buggy file": "sklearn/utils/_array_api.py",
+        "methods": [
+          {
+            "name": "_union1d",
+            "start": 209,
+            "end": 213,
+            "buggy statements": [
+              "        return xp.asarray(numpy.union1d(a, b))"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      },
+      {
+        "buggy file": "sklearn/utils/multiclass.py",
+        "methods": [
+          {
+            "name": "_unique_multiclass",
+            "start": 18,
+            "end": 23,
+            "buggy statements": [
+              "def _unique_multiclass(y):",
+              "    xp, is_array_api_compliant = get_namespace(y)",
+              "        return xp.unique_values(xp.asarray(y))"
+            ]
+          },
+          {
+            "name": "unique_labels",
+            "start": 40,
+            "end": 115,
+            "buggy statements": [
+              "    if not ys:",
+              "        unique_ys = xp.concat([_unique_labels(y) for y in ys])",
+              "    ys_labels = set(chain.from_iterable((i for i in _unique_labels(y)) for y in ys))"
+            ]
+          },
+          {
+            "name": "type_of_target",
+            "start": 225,
+            "end": 407,
+            "buggy statements": [
+              "    if xp.unique_values(y).shape[0] > 2 or (y.ndim == 2 and len(first_row_or_val) > 1):"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  }
+]

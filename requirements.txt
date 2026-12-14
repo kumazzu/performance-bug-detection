@@ -30,6 +30,7 @@ multidict==6.7.1
 multiprocess==0.70.19
 numpy==2.2.6
 openai==2.21.0
+openpyxl==3.1.5
 pandas==2.3.3
 propcache==0.5.2
 pyarrow==24.0.0

@@ -1,3 +1,24 @@
 __pycache__/
 *.pyc
 .DS_Store
+
+# Prompt-construction outputs. Templates (*.txt.base, *.base.txt) stay tracked.
+prompt-construction/local-inputs/
+prompt-construction/**/__pycache__/
+prompt-construction/**/*.bak
+prompt-construction/**/*.bak.*
+prompt-construction/**/*.tmp
+prompt-construction/**/generated_tests/
+prompt-construction/**/file_level_llm_inputs/
+prompt-construction/**/fse_taxonomy_iter03_overlap_samples/
+prompt-construction/**/*_cache.json
+prompt-construction/**/*_cache.jsonl
+prompt-construction/**/.*cache*.json
+prompt-construction/**/.*cache*.jsonl
+prompt-construction/**/auditor_system.txt
+prompt-construction/**/file_auditor_step1_system.txt
+prompt-construction/**/file_auditor_step2_system.txt
+prompt-construction/**/ranker_setwise_system.txt
+prompt-construction/**/tester_system.txt
+prompt-construction/**/verify_ranker_setwise_system.txt
+prompt-construction/**/auditor_verify_system.txt

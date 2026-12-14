@@ -1,0 +1,4494 @@
+[
+  {
+    "software name": "Pandas",
+    "issue id": 36636,
+    "buggy files": [
+      {
+        "buggy file": "pandas/io/formats/format.py",
+        "methods": [
+          {
+            "name": "DataFrameFormatter._truncate",
+            "start": 729,
+            "end": 739,
+            "buggy statements": [
+              "        self.tr_frame = self.frame.copy()"
+            ]
+          },
+          {
+            "name": "DataFrameFormatter._truncate_horizontally",
+            "start": 741,
+            "end": 766,
+            "buggy statements": [
+              "            cols_to_keep = [",
+              "                x",
+              "                for x in range(self.frame.shape[1])",
+              "                if x < col_num or x >= len(self.frame.columns) - col_num",
+              "            ]",
+              "            self.tr_frame = self.tr_frame.iloc[:, cols_to_keep]",
+              "                slicer = itemgetter(*cols_to_keep)",
+              "                self.formatters = slicer(self.formatters)"
+            ]
+          },
+          {
+            "name": "DataFrameFormatter._truncate_vertically",
+            "start": 768,
+            "end": 787,
+            "buggy statements": [
+              "            rows_to_keep = [",
+              "                x",
+              "                for x in range(self.frame.shape[0])",
+              "                if x < row_num or x >= len(self.frame) - row_num",
+              "            ]",
+              "            self.tr_frame = self.tr_frame.iloc[rows_to_keep, :]"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 34717,
+    "buggy files": [
+      {
+        "buggy file": "pandas/core/series.py",
+        "methods": [
+          {
+            "name": "Series._init_dict",
+            "start": 338,
+            "end": 380,
+            "buggy statements": [
+              "            keys, values = zip(*data.items())",
+              "            values = list(values)",
+              "            keys, values = [], []"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 20445,
+    "buggy files": [
+      {
+        "buggy file": "pandas/_libs/tslib.pyx",
+        "methods": [
+          {
+            "name": "array_with_unit_to_datetime",
+            "start": 172,
+            "end": 351,
+            "buggy statements": [
+              "    if unit == 'ns':",
+              "        if issubclass(values.dtype.type, np.integer):",
+              "            result = values.astype('M8[ns]')",
+              "    m = cast_from_unit(None, unit)",
+              "        # try a quick conversion to i8",
+              "        if values.dtype.kind == \"i\":",
+              "            # Note: this condition makes the casting=\"same_kind\" redundant",
+              "            iresult = values.astype('i8', casting='same_kind', copy=False)",
+              "            # fill by comparing to NPY_NAT constant",
+              "            fvalues = iresult.astype('f8') * m",
+              "        # check the bounds",
+              "            if ((fvalues < Timestamp.min.value).any()",
+              "                    or (fvalues > Timestamp.max.value).any()):",
+              "            result = (iresult * m).astype('M8[ns]')",
+              "            iresult = result.view('i8')"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 36757,
+    "buggy files": [
+      {
+        "buggy file": "pandas/core/groupby/groupby.py",
+        "methods": [
+          {
+            "name": "BaseGroupBy._concat_objects",
+            "start": 1179,
+            "end": 1238,
+            "buggy statements": [
+              "            if ax.has_duplicates:",
+              "                result = result.reindex(ax, axis=self.axis)"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 26713,
+    "buggy files": [
+      {
+        "buggy file": "asv_bench/benchmarks/timeseries.py",
+        "methods": [
+          {
+            "name": "Iteration.setup",
+            "start": 127,
+            "end": 130,
+            "buggy statements": [
+              "        self.idx = time_index(start=\"20140101\", freq=\"T\", periods=N)"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      },
+      {
+        "buggy file": "pandas/core/arrays/datetimelike.py",
+        "methods": [
+          {
+            "name": "DatetimeLikeArrayMixin.__iter__",
+            "start": 228,
+            "end": 229,
+            "buggy statements": [
+              "        return (self._box_func(v) for v in self.asi8)"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      },
+      {
+        "buggy file": "pandas/core/arrays/datetimes.py",
+        "methods": [
+          {
+            "name": "DatetimeArray.__iter__",
+            "start": 558,
+            "end": 578,
+            "buggy statements": [
+              "        # convert in chunks of 10k for efficiency",
+              "        data = self.asi8",
+              "        length = len(self)",
+              "        chunksize = 10000",
+              "        chunks = int(length / chunksize) + 1",
+              "        for i in range(chunks):",
+              "            start_i = i * chunksize",
+              "            end_i = min((i + 1) * chunksize, length)",
+              "            converted = ints_to_pydatetime(",
+              "                data[start_i:end_i], tz=self.tz, freq=self.freq, box=\"timestamp\"",
+              "            )",
+              "            yield from converted"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 38086,
+    "buggy files": [
+      {
+        "buggy file": "pandas/core/internals/blocks.py",
+        "methods": [
+          {
+            "name": "Block._replace_list",
+            "start": 854,
+            "end": 903,
+            "buggy statements": [
+              "        src_len = len(src_list) - 1",
+              "        # Calculate the mask once, prior to the call of comp",
+              "        # in order to avoid repeating the same computations",
+              "        mask = ~isna(self.values)",
+              "        masks = [comp(s, mask, regex) for s in src_list]",
+              "        for i, (src, dest) in enumerate(zip(src_list, dest_list)):"
+            ]
+          },
+          {
+            "name": "Block._putmask_simple",
+            "start": 1021,
+            "end": 1048,
+            "buggy statements": [
+              "        if self.is_extension or self.is_object:"
+            ]
+          }
+        ],
+        "other issue buggy methods": [
+          {
+            "issue id": 37833,
+            "name": "Block._putmask_simple",
+            "start": 1021,
+            "end": 1048
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 38083,
+    "buggy files": [
+      {
+        "buggy file": "pandas/core/algorithms.py",
+        "methods": [
+          {
+            "name": "searchsorted",
+            "start": 1807,
+            "end": 1887,
+            "buggy statements": [
+              "def searchsorted(arr, value, side=\"left\", sorter=None):",
+              "        and is_integer_dtype(arr)"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 37833,
+    "buggy files": [
+      {
+        "buggy file": "pandas/core/internals/blocks.py",
+        "methods": [
+          {
+            "name": "Block._putmask_simple",
+            "start": 1012,
+            "end": 1034,
+            "buggy statements": [
+              "        if is_list_like(value) and len(value) == len(values):",
+              "            values[mask] = value[mask]",
+              "            values[mask] = value"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 37081,
+    "buggy files": [
+      {
+        "buggy file": "pandas/core/frame.py",
+        "methods": [
+          {
+            "name": "DataFrame._reduce",
+            "start": 8654,
+            "end": 8800,
+            "buggy statements": [
+              "            [",
+              "                is_datetime64_any_dtype(values.dtype)",
+              "                for values in self._iter_column_arrays()",
+              "            ],",
+              "        any_object = self.dtypes.apply(is_object_dtype).any()"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 28303,
+    "buggy files": [
+      {
+        "buggy file": "pandas/_libs/src/klib/khash_python.h",
+        "methods": [
+          {
+            "name": "asint64",
+            "start": 17,
+            "end": 21,
+            "buggy statements": [
+              "  khint64_t val;",
+              "  memcpy(&val, &key, sizeof(double));",
+              "  return val;"
+            ]
+          },
+          {
+            "name": "kh_float64_hash_func",
+            "start": 28,
+            "end": 57,
+            "buggy statements": [
+              "                                        kh_float64_hash_func_0_NAN(0.0) : \\",
+              "                                        kh_float64_hash_func_0_NAN(key))",
+              "// correct for all",
+              "#define kh_float64_hash_func(key) ((key) != (key) ?                       \\",
+              "                                   kh_float64_hash_func_NAN(Py_NAN) :     \\",
+              "                                   kh_float64_hash_func_NAN(key))"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 8628,
+    "buggy files": [
+      {
+        "buggy file": "pandas/core/arrays/categorical.py",
+        "methods": [
+          {
+            "name": "Categorical.astype",
+            "start": 394,
+            "end": 419,
+            "buggy statements": [
+              "        if is_categorical_dtype(dtype):",
+              "            result = self.copy() if copy else self",
+              "            if dtype == self.dtype:",
+              "                return result",
+              "            return result._set_dtype(dtype)",
+              "        if is_extension_array_dtype(dtype):",
+              "            return array(self, dtype=dtype, copy=copy)",
+              "        if is_integer_dtype(dtype) and self.isna().any():",
+              "        return np.array(self, dtype=dtype, copy=copy)"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 38183,
+    "buggy files": [
+      {
+        "buggy file": "pandas/_testing.py",
+        "methods": [
+          {
+            "name": "assert_series_equal",
+            "start": 1280,
+            "end": 1503,
+            "buggy statements": [
+              "    # index comparison",
+              "    assert_index_equal(",
+              "        left.index,",
+              "        right.index,",
+              "        exact=check_index_type,",
+              "        check_names=check_names,",
+              "        check_exact=check_exact,",
+              "        check_categorical=check_categorical,",
+              "        rtol=rtol,",
+              "        atol=atol,",
+              "        obj=f\"{obj}.index\",",
+              "    )"
+            ]
+          },
+          {
+            "name": "assert_frame_equal",
+            "start": 1507,
+            "end": 1720,
+            "buggy statements": []
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 38038,
+    "buggy files": [
+      {
+        "buggy file": "pandas/core/window/rolling.py",
+        "methods": [
+          {
+            "name": "BaseWindowGroupby._apply",
+            "start": 758,
+            "end": 811,
+            "buggy statements": [
+              "        result_index_data = []",
+              "        for key, values in self._groupby.grouper.indices.items():",
+              "            for value in values:",
+              "                data = [",
+              "                    *com.maybe_make_list(key),",
+              "                    *com.maybe_make_list(",
+              "                        grouped_object_index[value]",
+              "                        if grouped_object_index is not None",
+              "                        else []",
+              "                    ),",
+              "                ]",
+              "                result_index_data.append(tuple(data))",
+              "        result_index = MultiIndex.from_tuples(",
+              "            result_index_data, names=result_index_names"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 37462,
+    "buggy files": [
+      {
+        "buggy file": "pandas/core/arrays/datetimelike.py",
+        "methods": [
+          {
+            "name": "DatetimeLikeArrayMixin._cmp_method",
+            "start": 917,
+            "end": 946,
+            "buggy statements": [
+              "        result = op(self._ndarray, other_vals)"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 35805,
+    "buggy files": [
+      {
+        "buggy file": "pandas/core/indexes/base.py",
+        "methods": [
+          {
+            "name": "Index.equals",
+            "start": 4380,
+            "end": 4456,
+            "buggy statements": [
+              "        # If other is a subclass of self and defines its own equals method, we",
+              "        # dispatch to the subclass method. For instance for a MultiIndex,",
+              "        # a d-level MultiIndex can equal d-tuple Index.",
+              "        # Note: All EA-backed Index subclasses override equals",
+              "        if (",
+              "            isinstance(other, type(self))",
+              "            and type(other) is not type(self)",
+              "            and other.equals is not self.equals",
+              "        ):"
+            ]
+          }
+        ],
+        "other issue buggy methods": [
+          {
+            "issue id": 35804,
+            "name": "Index.equals",
+            "start": 4380,
+            "end": 4456
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 35804,
+    "buggy files": [
+      {
+        "buggy file": "pandas/core/indexes/base.py",
+        "methods": [
+          {
+            "name": "Index.equals",
+            "start": 4380,
+            "end": 4456,
+            "buggy statements": [
+              "        # If other is a subclass of self and defines its own equals method, we",
+              "        # dispatch to the subclass method. For instance for a MultiIndex,",
+              "        # a d-level MultiIndex can equal d-tuple Index.",
+              "        # Note: All EA-backed Index subclasses override equals",
+              "        if (",
+              "            isinstance(other, type(self))",
+              "            and type(other) is not type(self)",
+              "            and other.equals is not self.equals",
+              "        ):"
+            ]
+          }
+        ],
+        "other issue buggy methods": [
+          {
+            "issue id": 35805,
+            "name": "Index.equals",
+            "start": 4380,
+            "end": 4456
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 38340,
+    "buggy files": [
+      {
+        "buggy file": "asv_bench/benchmarks/series_methods.py",
+        "methods": [
+          {
+            "name": "IsIn.setup",
+            "start": 31,
+            "end": 33,
+            "buggy statements": [
+              "        self.s = Series(np.random.randint(1, 10, 100000)).astype(dtype)"
+            ]
+          },
+          {
+            "name": "IsInFloat64.setup",
+            "start": 62,
+            "end": 66,
+            "buggy statements": [
+              "    def setup(self):",
+              "        self.small = Series([1, 2], dtype=np.float64)",
+              "        self.many_different_values = np.arange(10 ** 6, dtype=np.float64)",
+              "        self.few_different_values = np.zeros(10 ** 7, dtype=np.float64)",
+              "        self.only_nans_values = np.full(10 ** 7, np.nan, dtype=np.float64)"
+            ]
+          },
+          {
+            "name": "IsInFloat64.time_isin_many_different",
+            "start": 68,
+            "end": 70,
+            "buggy statements": [
+              "    def time_isin_many_different(self):"
+            ]
+          },
+          {
+            "name": "IsInFloat64.time_isin_few_different",
+            "start": 72,
+            "end": 74,
+            "buggy statements": [
+              "    def time_isin_few_different(self):"
+            ]
+          },
+          {
+            "name": "IsInFloat64.time_isin_nan_values",
+            "start": 76,
+            "end": 78,
+            "buggy statements": [
+              "    def time_isin_nan_values(self):"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      },
+      {
+        "buggy file": "pandas/core/algorithms.py",
+        "methods": [
+          {
+            "name": "isin",
+            "start": 418,
+            "end": 497,
+            "buggy statements": [
+              "    if is_categorical_dtype(comps.dtype):",
+              "        # TODO(extension)",
+              "        # handle categoricals",
+              "        return cast(\"Categorical\", comps).isin(values)",
+              "    elif is_interval_dtype(comps.dtype):",
+              "        return cast(\"IntervalArray\", comps).isin(values)",
+              "    elif is_extension_array_dtype(comps.dtype) or is_extension_array_dtype(",
+              "        values.dtype",
+              "    ):",
+              "            f = lambda c, v: np.logical_or(np.in1d(c, v), np.isnan(c))"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 28329,
+    "buggy files": [
+      {
+        "buggy file": "pandas/core/frame.py",
+        "methods": [
+          {
+            "name": "DataFrame.corr",
+            "start": 8445,
+            "end": 8532,
+            "buggy statements": [
+              "            to have a valid result. Currently only available for Pearson",
+              "            and Spearman correlation.",
+              "        elif method == \"kendall\" or callable(method):"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 39784,
+    "buggy files": [
+      {
+        "buggy file": "pandas/_libs/window/aggregations.pyx",
+        "methods": [
+          {
+            "name": "ewma",
+            "start": 1534,
+            "end": 1615,
+            "buggy statements": [
+              "         float64_t com, bint adjust, bint ignore_na):",
+              "        float64_t alpha, old_wt_factor, new_wt, weighted_avg, old_wt, cur",
+              "        old_wt_factor = 1. - alpha",
+              "        new_wt = 1. if adjust else alpha",
+              "                        old_wt *= old_wt_factor"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      },
+      {
+        "buggy file": "pandas/core/window/ewm.py",
+        "methods": [
+          {
+            "name": "ExponentialMovingWindow.mean",
+            "start": 335,
+            "end": 352,
+            "buggy statements": [
+              "            window_func = window_aggregations.ewma_time",
+              "            window_func = partial(",
+              "                window_func,",
+              "                times=self.times,",
+              "                halflife=self.halflife,",
+              "            )",
+              "            window_func = window_aggregations.ewma",
+              "            window_func = partial(",
+              "                window_func,",
+              "                com=self.com,",
+              "                adjust=self.adjust,",
+              "                ignore_na=self.ignore_na,",
+              "            )"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 39181,
+    "buggy files": [
+      {
+        "buggy file": "pandas/io/excel/_openpyxl.py",
+        "methods": [
+          {
+            "name": "OpenpyxlReader.get_sheet_data",
+            "start": 533,
+            "end": 563,
+            "buggy statements": []
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 40500,
+    "buggy files": [
+      {
+        "buggy file": "pandas/tests/test_expressions.py",
+        "methods": [
+          {
+            "name": "TestExpressions.setup_method",
+            "start": 48,
+            "end": 56,
+            "buggy statements": [
+              "        self.array = _array.copy()",
+              "        self.array2 = _array2.copy()"
+            ]
+          },
+          {
+            "name": "TestExpressions.test_invalid",
+            "start": 140,
+            "end": 158,
+            "buggy statements": [
+              "        result = expr._can_use_numexpr(",
+              "            operator.add, None, self.array, self.array, \"evaluate\"",
+              "        )",
+              "        result = expr._can_use_numexpr(",
+              "            operator.add, \"+\", self.array2, self.array2, \"evaluate\"",
+              "        )",
+              "        result = expr._can_use_numexpr(",
+              "            operator.add, \"+\", self.array, self.array2, \"evaluate\"",
+              "        )"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 15621,
+    "buggy files": [
+      {
+        "buggy file": "pandas/io/json/_normalize.py",
+        "methods": [
+          {
+            "name": "_json_normalize",
+            "start": 124,
+            "end": 370,
+            "buggy statements": []
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 40865,
+    "buggy files": [
+      {
+        "buggy file": "pandas/core/base.py",
+        "methods": [
+          {
+            "name": "IndexOpsMixin.nunique",
+            "start": 1010,
+            "end": 1045,
+            "buggy statements": [
+              "        obj = remove_na_arraylike(self) if dropna else self",
+              "        return len(obj.unique())"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 28145,
+    "buggy files": [
+      {
+        "buggy file": "pandas/core/construction.py",
+        "methods": [
+          {
+            "name": "_try_cast",
+            "start": 635,
+            "end": 714,
+            "buggy statements": [
+              "        isinstance(arr, np.ndarray)",
+              "        and maybe_castable(arr.dtype)",
+              "        return arr",
+              "    if isinstance(dtype, ExtensionDtype) and not isinstance(dtype, DatetimeTZDtype):",
+              "    if is_object_dtype(dtype) and not isinstance(arr, np.ndarray):",
+              "        subarr = construct_1d_object_array_from_listlike(arr)",
+              "        return subarr",
+              "    if dtype is None and isinstance(arr, list):",
+              "        arr = varr"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 42249,
+    "buggy files": [
+      {
+        "buggy file": "pandas/core/indexes/base.py",
+        "methods": [
+          {
+            "name": "Index.get_indexer",
+            "start": 3400,
+            "end": 3457,
+            "buggy statements": [
+              "            if is_categorical_dtype(self.dtype):",
+              "                # Avoid RecursionError GH#42088",
+              "                categories_indexer = self._get_indexer(target.categories)",
+              "            else:",
+              "                # get_indexer instead of _get_indexer needed for MultiIndex cases",
+              "                #  e.g. test_append_different_columns_types",
+              "                categories_indexer = self.get_indexer(target.categories)"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 42240,
+    "buggy files": [
+      {
+        "buggy file": "pandas/core/indexes/base.py",
+        "methods": [
+          {
+            "name": "Index._intersection",
+            "start": 3088,
+            "end": 3104,
+            "buggy statements": [
+              "        if self.is_monotonic and other.is_monotonic:"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 42239,
+    "buggy files": [
+      {
+        "buggy file": "pandas/core/indexes/base.py",
+        "methods": [
+          {
+            "name": "Index.symmetric_difference",
+            "start": 3213,
+            "end": 3270,
+            "buggy statements": [
+              "        left = self.difference(other, sort=False)",
+              "        right = other.difference(self, sort=False)",
+              "        result = left.union(right, sort=sort)",
+              "        if result_name is not None:",
+              "            result = result.rename(result_name)",
+              "        if self._is_multi and len(result) == 0:",
+              "            # On equal symmetric_difference MultiIndexes the difference is empty.",
+              "            # Therefore, an empty MultiIndex is returned GH#13490",
+              "            return type(self)(",
+              "                levels=[[] for _ in range(self.nlevels)],",
+              "                codes=[[] for _ in range(self.nlevels)],",
+              "                names=result.names,",
+              "            )"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      },
+      {
+        "buggy file": "pandas/core/indexes/datetimelike.py",
+        "methods": [
+          {
+            "name": "DatetimeTimedeltaMixin._union",
+            "start": 672,
+            "end": 683,
+            "buggy statements": [
+              "            return super()._union(other, sort=sort)._with_freq(\"infer\")"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 41873,
+    "buggy files": [
+      {
+        "buggy file": "pandas/core/indexes/base.py",
+        "methods": [
+          {
+            "name": "Index._maybe_promote",
+            "start": 5279,
+            "end": 5310,
+            "buggy statements": []
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 41492,
+    "buggy files": [
+      {
+        "buggy file": "pandas/plotting/_core.py",
+        "methods": [
+          {
+            "name": "PlotAccessor._get_call_args",
+            "start": 789,
+            "end": 888,
+            "buggy statements": [
+              "                f\"{name}={repr(value)}\" for (name, default), value in zip(arg_def, args)",
+              "        pos_args = {name: value for value, (name, _) in zip(args, arg_def)}"
+            ]
+          },
+          {
+            "name": "_get_plot_backend",
+            "start": 1781,
+            "end": 1814,
+            "buggy statements": [
+              "def _get_plot_backend(backend=None):",
+              "    The plotting system of pandas has been using matplotlib, but the idea here",
+              "    is that it can also work with other third-party backends. In the future,",
+              "    this function will return the backend from a pandas option, and all the",
+              "    rest of the code in this file will use the backend specified there for the",
+              "    plotting.",
+              "    if backend == \"matplotlib\":",
+              "        # Because matplotlib is an optional dependency and first-party backend,",
+              "        # we need to attempt an import here to raise an ImportError if needed.",
+              "        try:",
+              "            import pandas.plotting._matplotlib as module",
+              "        except ImportError:",
+              "            raise ImportError(",
+              "                \"matplotlib is required for plotting when the \"",
+              "                'default backend \"matplotlib\" is selected.'",
+              "            ) from None",
+              "        _backends[\"matplotlib\"] = module",
+              "    module = _find_backend(backend)"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 41434,
+    "buggy files": [
+      {
+        "buggy file": "pandas/core/generic.py",
+        "methods": [
+          {
+            "name": "NDFrame._clip_with_scalar",
+            "start": 7210,
+            "end": 7233,
+            "buggy statements": [
+              "                subset = (self <= upper).to_numpy()",
+              "                subset = (self >= lower).to_numpy()"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 42352,
+    "buggy files": [
+      {
+        "buggy file": "pandas/core/dtypes/cast.py",
+        "methods": [
+          {
+            "name": "maybe_box_native",
+            "start": 173,
+            "end": 199,
+            "buggy statements": [
+              "    if is_datetime_or_timedelta_dtype(value):",
+              "        value = maybe_box_datetimelike(value)",
+              "    elif is_float(value):"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 42248,
+    "buggy files": [
+      {
+        "buggy file": "pandas/_libs/lib.pyx",
+        "methods": [
+          {
+            "name": "to_object_array_tuples",
+            "start": 2912,
+            "end": 2957,
+            "buggy statements": []
+          }
+        ],
+        "other issue buggy methods": []
+      },
+      {
+        "buggy file": "pandas/core/internals/construction.py",
+        "methods": [
+          {
+            "name": "_homogenize",
+            "start": 558,
+            "end": 583,
+            "buggy statements": [
+              "                # see test_constructor_subclass_dict",
+              "                #  test_constructor_dict_datetime64_index",
+              "                val = create_series_with_explicit_dtype(val, index=index)._values"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 41598,
+    "buggy files": [
+      {
+        "buggy file": "pandas/core/groupby/generic.py",
+        "methods": [
+          {
+            "name": "DataFrameGroupBy._transform_general",
+            "start": 1303,
+            "end": 1351,
+            "buggy statements": [
+              "        for name, group in gen:",
+              "            if group.size == 0:",
+              "                continue",
+              "            # Try slow path and fast path.",
+              "            if isinstance(res, Series):",
+              "                # we need to broadcast across the",
+              "                # other dimension; this will preserve dtypes",
+              "                # GH14457",
+              "                if res.index.is_(obj.index):",
+              "                    r = concat([res] * len(group.columns), axis=1)",
+              "                    r.columns = group.columns",
+              "                    r.index = group.index",
+              "                else:",
+              "                    r = self.obj._constructor(",
+              "                        np.concatenate([res.values] * len(group.index)).reshape(",
+              "                            group.shape",
+              "                        ),",
+              "                        columns=group.columns,",
+              "                        index=group.index,",
+              "                    )",
+              "                applied.append(r)",
+              "            else:"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 38592,
+    "buggy files": [
+      {
+        "buggy file": "pandas/core/dtypes/cast.py",
+        "methods": [
+          {
+            "name": "astype_nansafe",
+            "start": 1074,
+            "end": 1208,
+            "buggy statements": [
+              "        # Make sure we are doing non-copy ravel and reshape.",
+              "        flags = arr.flags",
+              "        flat = arr.ravel(\"K\")",
+              "        order: Literal[\"C\", \"F\"] = \"F\" if flags.f_contiguous else \"C\"",
+              "        return result.reshape(arr.shape, order=order)  # type: ignore[union-attr]"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 26615,
+    "buggy files": [
+      {
+        "buggy file": "pandas/core/groupby/groupby.py",
+        "methods": [
+          {
+            "name": "GroupBy._get_cythonized_result",
+            "start": 2809,
+            "end": 2994,
+            "buggy statements": [
+              "                result = algorithms.take_nd(values, result)"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 42736,
+    "buggy files": [
+      {
+        "buggy file": "pandas/core/window/rolling.py",
+        "methods": [
+          {
+            "name": "BaseWindow._apply_blockwise",
+            "start": 409,
+            "end": 454,
+            "buggy statements": [
+              "        mgr = obj._mgr",
+              "        def hfunc(bvalues: ArrayLike) -> ArrayLike:",
+              "            # TODO(EA2D): getattr unnecessary with 2D EAs",
+              "            values = self._prep_values(getattr(bvalues, \"T\", bvalues))",
+              "            res_values = homogeneous_func(values)",
+              "            return getattr(res_values, \"T\", res_values)",
+              "        def hfunc2d(values: ArrayLike) -> ArrayLike:",
+              "        if isinstance(mgr, ArrayManager) and self.axis == 1:",
+              "            new_mgr = mgr.apply_2d(hfunc2d, ignore_failures=True)",
+              "        else:",
+              "            new_mgr = mgr.apply(hfunc, ignore_failures=True)",
+              "        if 0 != len(new_mgr.items) != len(mgr.items):",
+              "            dropped = mgr.items.difference(new_mgr.items)",
+              "        out = obj._constructor(new_mgr)",
+              "        return self._resolve_output(out, obj)"
+            ]
+          },
+          {
+            "name": "BaseWindow._apply_blockwise.hfunc",
+            "start": 426,
+            "end": 430,
+            "buggy statements": [
+              "        def hfunc(bvalues: ArrayLike) -> ArrayLike:",
+              "            # TODO(EA2D): getattr unnecessary with 2D EAs",
+              "            values = self._prep_values(getattr(bvalues, \"T\", bvalues))",
+              "            res_values = homogeneous_func(values)",
+              "            return getattr(res_values, \"T\", res_values)"
+            ]
+          },
+          {
+            "name": "BaseWindow._apply",
+            "start": 492,
+            "end": 556,
+            "buggy statements": [
+              "                if values.ndim > 1 and self.method == \"single\":",
+              "                    result = np.apply_along_axis(calc, self.axis, values)",
+              "                else:",
+              "                    result = calc(values)"
+            ]
+          },
+          {
+            "name": "BaseWindow._apply.homogeneous_func",
+            "start": 527,
+            "end": 551,
+            "buggy statements": [
+              "                if values.ndim > 1 and self.method == \"single\":",
+              "                    result = np.apply_along_axis(calc, self.axis, values)",
+              "                else:",
+              "                    result = calc(values)"
+            ]
+          },
+          {
+            "name": "Window._apply",
+            "start": 984,
+            "end": 1038,
+            "buggy statements": [
+              "                if values.ndim > 1:",
+              "                    result = np.apply_along_axis(calc, self.axis, values)",
+              "                else:",
+              "                    # Our weighted aggregations return memoryviews",
+              "                    result = np.asarray(calc(values))"
+            ]
+          },
+          {
+            "name": "Window._apply.homogeneous_func",
+            "start": 1015,
+            "end": 1036,
+            "buggy statements": [
+              "                if values.ndim > 1:",
+              "                    result = np.apply_along_axis(calc, self.axis, values)",
+              "                else:",
+              "                    # Our weighted aggregations return memoryviews",
+              "                    result = np.asarray(calc(values))"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 42606,
+    "buggy files": [
+      {
+        "buggy file": "pandas/_libs/tslib.pyx",
+        "methods": [
+          {
+            "name": "array_with_unit_to_datetime",
+            "start": 185,
+            "end": 378,
+            "buggy statements": [
+              "        if values.dtype.kind == \"i\" or values.dtype.kind == \"f\":",
+              "            if values.dtype.kind == \"i\":"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 42333,
+    "buggy files": [
+      {
+        "buggy file": "pandas/_libs/window/aggregations.pyx",
+        "methods": [
+          {
+            "name": "ewma",
+            "start": 1490,
+            "end": 1574,
+            "buggy statements": [
+              "         const float64_t[:] deltas) -> np.ndarray:",
+              "    deltas : ndarray (float64 type)",
+              "        const float64_t[:] sub_deltas, sub_vals",
+              "        bint is_observation",
+              "        sub_deltas = deltas[s:e - 1]",
+              "                        old_wt *= old_wt_factor ** sub_deltas[i - 1]"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      },
+      {
+        "buggy file": "pandas/core/window/ewm.py",
+        "methods": [
+          {
+            "name": "ExponentialMovingWindow.mean",
+            "start": 457,
+            "end": 486,
+            "buggy statements": [
+              "                deltas=self._deltas,"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 43549,
+    "buggy files": [
+      {
+        "buggy file": "pandas/core/indexes/multi.py",
+        "methods": [
+          {
+            "name": "MultiIndex.equals",
+            "start": 3499,
+            "end": 3550,
+            "buggy statements": [
+              "            if not array_equivalent(self_values, other_values):",
+              "                return False"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 42880,
+    "buggy files": [
+      {
+        "buggy file": "pandas/core/arrays/sparse/accessor.py",
+        "methods": [
+          {
+            "name": "SparseAccessor.to_coo",
+            "start": 101,
+            "end": 179,
+            "buggy statements": []
+          }
+        ],
+        "other issue buggy methods": []
+      },
+      {
+        "buggy file": "pandas/core/arrays/sparse/scipy_sparse.py",
+        "methods": [
+          {
+            "name": "_to_ijv",
+            "start": 22,
+            "end": 88,
+            "buggy statements": [
+              "def _to_ijv(ss, row_levels=(0,), column_levels=(1,), sort_labels=False):",
+              "    \"\"\"",
+              "    For arbitrary (MultiIndexed) sparse Series return",
+              "    (v, i, j, ilabels, jlabels) where (v, (i, j)) is suitable for",
+              "    passing to scipy.sparse.coo constructor.",
+              "    # index and column levels must be a partition of the index",
+              "    _check_is_partition([row_levels, column_levels], range(ss.index.nlevels))",
+              "    # from the sparse Series: get the labels and data for non-null entries",
+              "    values = ss.array._valid_sp_values",
+              "    nonnull_labels = ss.dropna()",
+              "    def get_indexers(levels):",
+              "        \"\"\"Return sparse coords and dense labels for subset levels\"\"\"",
+              "        # TODO: how to do this better? cleanly slice nonnull_labels given the",
+              "        # coord",
+              "        values_ilabels = [tuple(x[i] for i in levels) for x in nonnull_labels.index]",
+              "        if len(levels) == 1:",
+              "            values_ilabels = [x[0] for x in values_ilabels]",
+              "        # # performance issues with groupby ###################################",
+              "        # TODO: these two lines can replace the code below but",
+              "        # groupby is too slow (in some cases at least)",
+              "        # labels_to_i = ss.groupby(level=levels, sort=sort_labels).first()",
+              "        # labels_to_i[:] = np.arange(labels_to_i.shape[0])",
+              "        def _get_label_to_i_dict(labels, sort_labels=False):",
+              "            \"\"\"",
+              "            Return dict of unique labels to number.",
+              "            Optionally sort by label.",
+              "            \"\"\"",
+              "            labels = Index(map(tuple, labels)).unique().tolist()  # squish",
+              "            if sort_labels:",
+              "                labels = sorted(labels)",
+              "            return {k: i for i, k in enumerate(labels)}",
+              "        def _get_index_subset_to_coord_dict(index, subset, sort_labels=False):",
+              "            ilabels = list(zip(*(index._get_level_values(i) for i in subset)))",
+              "            labels_to_i = _get_label_to_i_dict(ilabels, sort_labels=sort_labels)",
+              "            labels_to_i = Series(labels_to_i)",
+              "            if len(subset) > 1:",
+              "                labels_to_i.index = MultiIndex.from_tuples(labels_to_i.index)",
+              "                labels_to_i.index.names = [index.names[i] for i in subset]",
+              "            else:",
+              "                labels_to_i.index = Index(x[0] for x in labels_to_i.index)",
+              "                labels_to_i.index.name = index.names[subset[0]]",
+              "            labels_to_i.name = \"value\"",
+              "            return labels_to_i",
+              "        labels_to_i = _get_index_subset_to_coord_dict(",
+              "            ss.index, levels, sort_labels=sort_labels",
+              "        # #####################################################################",
+              "        # #####################################################################",
+              "        i_coord = labels_to_i[values_ilabels].tolist()",
+              "        i_labels = labels_to_i.index.tolist()",
+              "        return i_coord, i_labels",
+              "    i_coord, i_labels = get_indexers(row_levels)",
+              "    j_coord, j_labels = get_indexers(column_levels)",
+              "    return values, i_coord, j_coord, i_labels, j_labels"
+            ]
+          },
+          {
+            "name": "sparse_series_to_coo",
+            "start": 91,
+            "end": 116,
+            "buggy statements": [
+              "def sparse_series_to_coo(ss, row_levels=(0,), column_levels=(1,), sort_labels=False):",
+              "        raise ValueError(\"to_coo requires MultiIndex with nlevels > 2\")"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 41596,
+    "buggy files": [
+      {
+        "buggy file": "pandas/core/groupby/ops.py",
+        "methods": [
+          {
+            "name": "WrappedCythonOp._ea_wrap_cython_operation",
+            "start": 319,
+            "end": 370,
+            "buggy statements": []
+          },
+          {
+            "name": "WrappedCythonOp._reconstruct_ea_result",
+            "start": 372,
+            "end": 387,
+            "buggy statements": [
+              "        if isinstance(values.dtype, (BooleanDtype, _IntegerDtype, FloatingDtype)):"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 44106,
+    "buggy files": [
+      {
+        "buggy file": "pandas/io/parsers/c_parser_wrapper.py",
+        "methods": [
+          {
+            "name": "CParserWrapper._set_noconvert_columns",
+            "start": 199,
+            "end": 217,
+            "buggy statements": [
+              "        col_indices = [",
+              "            self.orig_names.index(x) for x in self.names  # type: ignore[has-type]",
+              "        ]"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 43584,
+    "buggy files": [
+      {
+        "buggy file": "pandas/core/indexes/base.py",
+        "methods": [
+          {
+            "name": "Index.sort_values",
+            "start": 5269,
+            "end": 5351,
+            "buggy statements": []
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 44158,
+    "buggy files": [
+      {
+        "buggy file": "pandas/io/parsers/base_parser.py",
+        "methods": [
+          {
+            "name": "ParserBase._infer_types",
+            "start": 687,
+            "end": 738,
+            "buggy statements": [
+              "            # error: Argument 2 to \"isin\" has incompatible type \"List[Any]\"; expected",
+              "            # \"Union[Union[ExtensionArray, ndarray], Index, Series]\"",
+              "            mask = algorithms.isin(values, list(na_values))  # type: ignore[arg-type]"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 44826,
+    "buggy files": [
+      {
+        "buggy file": "pandas/core/internals/construction.py",
+        "methods": [
+          {
+            "name": "rec_array_to_mgr",
+            "start": 165,
+            "end": 212,
+            "buggy statements": [
+              "        index = _get_names_from_index(fdata)"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 44616,
+    "buggy files": [
+      {
+        "buggy file": "pandas/core/frame.py",
+        "methods": [
+          {
+            "name": "DataFrame.__init__",
+            "start": 586,
+            "end": 794,
+            "buggy statements": [
+              "                data = list(data)",
+              "                if treat_as_nested(data):"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 39413,
+    "buggy files": [
+      {
+        "buggy file": "pandas/io/formats/csvs.py",
+        "methods": [
+          {
+            "name": "CSVFormatter.data_index",
+            "start": 179,
+            "end": 189,
+            "buggy statements": [
+              "    @property",
+              "                [x.strftime(self.date_format) if notna(x) else \"\" for x in data_index]"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 37484,
+    "buggy files": [
+      {
+        "buggy file": "pandas/io/formats/csvs.py",
+        "methods": [
+          {
+            "name": "CSVFormatter.data_index",
+            "start": 180,
+            "end": 189,
+            "buggy statements": []
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 23122,
+    "buggy files": [
+      {
+        "buggy file": "pandas/core/arrays/sparse/array.py",
+        "methods": [
+          {
+            "name": "SparseArray.isna",
+            "start": 718,
+            "end": 722,
+            "buggy statements": [
+              "        return type(self)._simple_new(isna(self.sp_values), self.sp_index, dtype)"
+            ]
+          },
+          {
+            "name": "SparseArray.__getitem__",
+            "start": 905,
+            "end": 987,
+            "buggy statements": [
+              "            # TODO: I think we can avoid densifying when masking a",
+              "            # boolean SparseArray with another. Need to look at the",
+              "            # key's fill_value for True / False, and then do an intersection",
+              "            # on the indices of the sp_values.",
+              "                    key = key.to_dense()"
+            ]
+          },
+          {
+            "name": "SparseArray._unary_method",
+            "start": 1685,
+            "end": 1689,
+            "buggy statements": [
+              "        values = op(self.sp_values)",
+              "        dtype = SparseDtype(values.dtype, fill_value)",
+              "        return type(self)._simple_new(values, self.sp_index, dtype)"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      },
+      {
+        "buggy file": "pandas/core/arrays/sparse/dtype.py",
+        "methods": [
+          {
+            "name": "SparseDtype.__init__",
+            "start": 84,
+            "end": 101,
+            "buggy statements": [
+              "        if not is_scalar(fill_value):",
+              "            raise ValueError(f\"fill_value must be a scalar. Got {fill_value} instead\")"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 45260,
+    "buggy files": [
+      {
+        "buggy file": "pandas/io/sql.py",
+        "methods": [
+          {
+            "name": "SQLDatabase.get_table",
+            "start": 1763,
+            "end": 1777,
+            "buggy statements": [
+              "        schema = schema or self.meta.schema",
+              "        if schema:",
+              "            tbl = self.meta.tables.get(\".\".join([schema, table_name]))",
+              "        else:",
+              "            tbl = self.meta.tables.get(table_name)",
+              "        # Avoid casting double-precision floats into decimals",
+              "        from sqlalchemy import Numeric"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 45236,
+    "buggy files": [
+      {
+        "buggy file": "pandas/core/frame.py",
+        "methods": [
+          {
+            "name": "DataFrame.duplicated",
+            "start": 6135,
+            "end": 6271,
+            "buggy statements": [
+              "        diff = Index(subset).difference(self.columns)",
+              "        if not diff.empty:",
+              "            raise KeyError(diff)",
+              "        vals = (col.values for name, col in self.items() if name in subset)",
+              "        labels, shape = map(list, zip(*map(f, vals)))",
+              "        ids = get_group_index(",
+              "            labels,",
+              "            # error: Argument 1 to \"tuple\" has incompatible type \"List[_T]\";",
+              "            # expected \"Iterable[int]\"",
+              "            tuple(shape),  # type: ignore[arg-type]",
+              "            sort=False,",
+              "            xnull=False,",
+              "        )",
+              "        result = self._constructor_sliced(duplicated(ids, keep), index=self.index)"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 45099,
+    "buggy files": [
+      {
+        "buggy file": "pandas/util/_exceptions.py",
+        "methods": [
+          {
+            "name": "find_stack_level",
+            "start": 27,
+            "end": 45,
+            "buggy statements": [
+              "    stack = inspect.stack()",
+              "    for n in range(len(stack)):",
+              "        fname = stack[n].filename",
+              "            continue"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 44172,
+    "buggy files": [
+      {
+        "buggy file": "pandas/core/arrays/masked.py",
+        "methods": [
+          {
+            "name": "BaseMaskedArray.__setitem__",
+            "start": 236,
+            "end": 248,
+            "buggy statements": [
+              "    def __setitem__(self, key, value) -> None:",
+              "        _is_scalar = is_scalar(value)",
+              "        if _is_scalar:",
+              "            value = [value]",
+              "        value, mask = self._coerce_to_array(value, dtype=self.dtype)",
+              "        if _is_scalar:",
+              "            value = value[0]",
+              "            mask = mask[0]"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      },
+      {
+        "buggy file": "pandas/core/dtypes/missing.py",
+        "methods": [
+          {
+            "name": "is_valid_na_for_dtype",
+            "start": 625,
+            "end": 670,
+            "buggy statements": []
+          }
+        ],
+        "other issue buggy methods": []
+      },
+      {
+        "buggy file": "pandas/io/stata.py",
+        "methods": [
+          {
+            "name": "_cast_to_stata_types",
+            "start": 547,
+            "end": 650,
+            "buggy statements": [
+              "                data.loc[missing_loc, col] = 0"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 45681,
+    "buggy files": [
+      {
+        "buggy file": "pandas/core/indexes/multi.py",
+        "methods": [
+          {
+            "name": "MultiIndex._get_level_indexer",
+            "start": 3142,
+            "end": 3261,
+            "buggy statements": [
+              "                i = level_codes.searchsorted(start, side=\"left\")",
+              "                j = level_codes.searchsorted(stop, side=\"right\")",
+              "                start = level_codes.searchsorted(idx.start, side=\"left\")",
+              "                end = level_codes.searchsorted(idx.stop, side=\"left\")",
+              "                start = level_codes.searchsorted(idx, side=\"left\")",
+              "                end = level_codes.searchsorted(idx, side=\"right\")"
+            ]
+          },
+          {
+            "name": "MultiIndex.get_locs",
+            "start": 3263,
+            "end": 3449,
+            "buggy statements": [
+              "        # indexer is the list of all positions that we want to take; we",
+              "        #  start with it being everything and narrow it down as we look at each",
+              "        #  entry in `seq`",
+              "        indexer = Index(np.arange(n))",
+              "        def _update_indexer(idxr: Index, indexer: Index) -> Index:",
+              "                pass"
+            ]
+          },
+          {
+            "name": "MultiIndex.get_locs._update_indexer",
+            "start": 3333,
+            "end": 3337,
+            "buggy statements": [
+              "        def _update_indexer(idxr: Index, indexer: Index) -> Index:"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 44977,
+    "buggy files": [
+      {
+        "buggy file": "pandas/core/groupby/generic.py",
+        "methods": [
+          {
+            "name": "DataFrameGroupBy._choose_path",
+            "start": 1207,
+            "end": 1236,
+            "buggy statements": []
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 16706,
+    "buggy files": [
+      {
+        "buggy file": "asv_bench/benchmarks/groupby.py",
+        "methods": [
+          {
+            "name": "GroupByMethods.setup",
+            "start": 449,
+            "end": 504,
+            "buggy statements": [
+              "        elif dtype == \"uint\":"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 47501,
+    "buggy files": [
+      {
+        "buggy file": "pandas/core/indexes/api.py",
+        "methods": [
+          {
+            "name": "_get_combined_index",
+            "start": 121,
+            "end": 166,
+            "buggy statements": [
+              "    if sort:"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 47352,
+    "buggy files": [
+      {
+        "buggy file": "pandas/io/formats/css.py",
+        "methods": [
+          {
+            "name": "CSSResolver.__call__",
+            "start": 191,
+            "end": 239,
+            "buggy statements": [
+              "        declarations_str: str,",
+              "        declarations_str : str",
+              "            A list of CSS declarations",
+              "        props = dict(self.atomize(self.parse(declarations_str)))"
+            ]
+          },
+          {
+            "name": "CSSResolver.atomize",
+            "start": 350,
+            "end": 359,
+            "buggy statements": [
+              "    def atomize(self, declarations) -> Generator[tuple[str, str], None, None]:",
+              "            attr = \"expand_\" + prop.replace(\"-\", \"_\")",
+              "            try:",
+              "                expand = getattr(self, attr)",
+              "            except AttributeError:",
+              "                yield prop, value",
+              "                for prop, value in expand(prop, value):",
+              "                    yield prop, value"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      },
+      {
+        "buggy file": "pandas/io/formats/excel.py",
+        "methods": [
+          {
+            "name": "CssExcelCell.__init__",
+            "start": 75,
+            "end": 93,
+            "buggy statements": [
+              "            css = \";\".join(",
+              "                [a + \":\" + str(v) for (a, v) in css_styles[css_row, css_col]]",
+              "            )",
+              "            style = css_converter(css)"
+            ]
+          },
+          {
+            "name": "CSSToExcelConverter.__call__",
+            "start": 169,
+            "end": 187,
+            "buggy statements": [
+              "    def __call__(self, declarations_str: str) -> dict[str, dict[str, str]]:",
+              "        declarations_str : str",
+              "            List of CSS declarations.",
+              "            e.g. \"font-weight: bold; background: blue\"",
+              "        # TODO: memoize?",
+              "        properties = self.compute_css(declarations_str, self.inherited)"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 46527,
+    "buggy files": [
+      {
+        "buggy file": "pandas/core/groupby/groupby.py",
+        "methods": [
+          {
+            "name": "GroupBy._concat_objects",
+            "start": 1088,
+            "end": 1159,
+            "buggy statements": [
+              "                indexer, _ = result.index.get_indexer_non_unique(ax._values)",
+              "                indexer = algorithms.unique1d(indexer)"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 32727,
+    "buggy files": [
+      {
+        "buggy file": "pandas/io/common.py",
+        "methods": [
+          {
+            "name": "validate_header_arg",
+            "start": 177,
+            "end": 183,
+            "buggy statements": [
+              "    if isinstance(header, bool):"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      },
+      {
+        "buggy file": "pandas/io/excel/_base.py",
+        "methods": [
+          {
+            "name": "BaseExcelReader.get_sheet_data",
+            "start": 566,
+            "end": 567,
+            "buggy statements": [
+              "    def get_sheet_data(self, sheet, convert_float: bool):"
+            ]
+          },
+          {
+            "name": "BaseExcelReader.parse",
+            "start": 580,
+            "end": 763,
+            "buggy statements": [
+              "            data = self.get_sheet_data(sheet, convert_float)"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      },
+      {
+        "buggy file": "pandas/io/excel/_odfreader.py",
+        "methods": [
+          {
+            "name": "ODFReader.get_sheet_data",
+            "start": 92,
+            "end": 157,
+            "buggy statements": [
+              "        self, sheet, convert_float: bool"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      },
+      {
+        "buggy file": "pandas/io/excel/_openpyxl.py",
+        "methods": [
+          {
+            "name": "OpenpyxlReader.get_sheet_data",
+            "start": 591,
+            "end": 620,
+            "buggy statements": [
+              "    def get_sheet_data(self, sheet, convert_float: bool) -> list[list[Scalar]]:"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      },
+      {
+        "buggy file": "pandas/io/excel/_pyxlsb.py",
+        "methods": [
+          {
+            "name": "PyxlsbReader.get_sheet_data",
+            "start": 82,
+            "end": 106,
+            "buggy statements": [
+              "    def get_sheet_data(self, sheet, convert_float: bool) -> list[list[Scalar]]:"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      },
+      {
+        "buggy file": "pandas/io/excel/_xlrd.py",
+        "methods": [
+          {
+            "name": "XlrdReader.get_sheet_data",
+            "start": 59,
+            "end": 117,
+            "buggy statements": [
+              "    def get_sheet_data(self, sheet, convert_float):",
+              "        for i in range(sheet.nrows):"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      },
+      {
+        "buggy file": "pandas/io/parsers/base_parser.py",
+        "methods": [
+          {
+            "name": "ParserBase.__init__",
+            "start": 84,
+            "end": 176,
+            "buggy statements": [
+              "        if isinstance(self.header, (list, tuple, np.ndarray)):",
+              "            if not all(map(is_integer, self.header)):",
+              "                raise ValueError(\"header must be integer or list of integers\")",
+              "            if any(i < 0 for i in self.header):",
+              "                raise ValueError(",
+              "                    \"cannot specify multi-index header with negative integers\"",
+              "                )",
+              "                is_sequence = isinstance(self.index_col, (list, tuple, np.ndarray))",
+              "                    is_sequence",
+              "        elif self.header is not None:",
+              "            if self.prefix is not None:",
+              "                raise ValueError(",
+              "                    \"Argument prefix must be None if argument header is not None\"",
+              "                )",
+              "            # GH 16338",
+              "            elif not is_integer(self.header):",
+              "                raise ValueError(\"header must be integer or list of integers\")",
+              "            # GH 27779",
+              "            elif self.header < 0:",
+              "                raise ValueError(",
+              "                    \"Passing negative integer to header is invalid. \"",
+              "                    \"For no header, use header=None instead\"",
+              "                )"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 47878,
+    "buggy files": [
+      {
+        "buggy file": "pandas/core/indexes/multi.py",
+        "methods": [
+          {
+            "name": "MultiIndex.copy",
+            "start": 1153,
+            "end": 1237,
+            "buggy statements": []
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 34197,
+    "buggy files": [
+      {
+        "buggy file": "pandas/core/arrays/base.py",
+        "methods": [
+          {
+            "name": "ExtensionArray._values_for_argsort",
+            "start": 642,
+            "end": 667,
+            "buggy statements": [
+              "        return np.array(self)"
+            ]
+          },
+          {
+            "name": "ExtensionArray.argmin",
+            "start": 717,
+            "end": 743,
+            "buggy statements": [
+              "        return nargminmax(self, \"argmin\")"
+            ]
+          },
+          {
+            "name": "ExtensionArray.argmax",
+            "start": 745,
+            "end": 771,
+            "buggy statements": [
+              "        return nargminmax(self, \"argmax\")"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      },
+      {
+        "buggy file": "pandas/core/arrays/sparse/array.py",
+        "methods": [
+          {
+            "name": "SparseArray.__array__",
+            "start": 583,
+            "end": 606,
+            "buggy statements": [
+              "        out = np.full(self.shape, fill_value, dtype=dtype)",
+              "        out[self.sp_index.indices] = self.sp_values"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 45652,
+    "buggy files": [
+      {
+        "buggy file": "pandas/core/indexes/base.py",
+        "methods": [
+          {
+            "name": "Index._get_engine_target",
+            "start": 5149,
+            "end": 5158,
+            "buggy statements": []
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 49929,
+    "buggy files": [
+      {
+        "buggy file": "pandas/io/html.py",
+        "methods": [
+          {
+            "name": "_LxmlFrameParser._parse_tables",
+            "start": 743,
+            "end": 769,
+            "buggy statements": [
+              "        # 2. go up the tree until we find a table",
+              "        xpath_expr = f\"//table//*[re:test(text(), {repr(pattern)})]/ancestor::table\""
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 46470,
+    "buggy files": [
+      {
+        "buggy file": "pandas/core/frame.py",
+        "methods": [
+          {
+            "name": "DataFrame.to_dict",
+            "start": 1826,
+            "end": 2015,
+            "buggy statements": [
+              "                (k, list(map(maybe_box_native, v.tolist()))) for k, v in self.items()",
+              "                    (",
+              "                        \"data\",",
+              "                        [",
+              "                            list(map(maybe_box_native, t))",
+              "                            for t in self.itertuples(index=False, name=None)",
+              "                        ],",
+              "                    ),",
+              "        elif orient == \"series\":",
+              "            return into_c((k, v) for k, v in self.items())",
+              "            rows = (",
+              "                dict(zip(columns, row))",
+              "                for row in self.itertuples(index=False, name=None)",
+              "            )",
+              "            return [",
+              "                into_c((k, maybe_box_native(v)) for k, v in row.items()) for row in rows",
+              "            ]",
+              "            return into_c(",
+              "                (t[0], dict(zip(self.columns, map(maybe_box_native, t[1:]))))",
+              "                for t in self.itertuples(name=None)",
+              "            )"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      },
+      {
+        "buggy file": "pandas/core/series.py",
+        "methods": [
+          {
+            "name": "Series.to_dict",
+            "start": 1784,
+            "end": 1815,
+            "buggy statements": [
+              "        return into_c((k, maybe_box_native(v)) for k, v in self.items())"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 44240,
+    "buggy files": [
+      {
+        "buggy file": "pandas/core/reshape/merge.py",
+        "methods": [
+          {
+            "name": "_factorize_keys",
+            "start": 2258,
+            "end": 2391,
+            "buggy statements": [
+              "        lk, _ = lk._values_for_factorize()",
+              "        # error: Item \"ndarray\" of \"Union[Any, ndarray]\" has no attribute",
+              "        # \"_values_for_factorize\"",
+              "        rk, _ = rk._values_for_factorize()  # type: ignore[union-attr]",
+              "    klass: type[libhashtable.Factorizer] | type[libhashtable.Int64Factorizer]",
+              "    if is_integer_dtype(lk.dtype) and is_integer_dtype(rk.dtype):",
+              "        # GH#23917 TODO: needs tests for case where lk is integer-dtype",
+              "        #  and rk is datetime-dtype",
+              "        klass = libhashtable.Int64Factorizer",
+              "        lk = ensure_int64(np.asarray(lk))",
+              "        rk = ensure_int64(np.asarray(rk))",
+              "    elif needs_i8_conversion(lk.dtype) and is_dtype_equal(lk.dtype, rk.dtype):",
+              "        # GH#23917 TODO: Needs tests for non-matching dtypes",
+              "        klass = libhashtable.Int64Factorizer",
+              "        lk = ensure_int64(np.asarray(lk, dtype=np.int64))",
+              "        rk = ensure_int64(np.asarray(rk, dtype=np.int64))",
+              "    llab = rizer.factorize(lk)",
+              "    rlab = rizer.factorize(rk)"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 50107,
+    "buggy files": [
+      {
+        "buggy file": "pandas/core/tools/datetimes.py",
+        "methods": [
+          {
+            "name": "_return_parsed_timezone_results",
+            "start": 295,
+            "end": 330,
+            "buggy statements": [
+              "    tz_results = np.array(",
+              "        [Timestamp(res).tz_localize(zone) for res, zone in zip(result, timezones)]",
+              "    )",
+              "    if utc:",
+              "        # Convert to the same tz",
+              "        tz_results = np.array(",
+              "            [",
+              "                tz_result.tz_convert(\"utc\")",
+              "                if tz_result.tzinfo is not None",
+              "                else tz_result.tz_localize(\"utc\")",
+              "                for tz_result in tz_results",
+              "            ]",
+              "        )"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 17410,
+    "buggy files": [
+      {
+        "buggy file": "pandas/_libs/tslib.pyx",
+        "methods": [
+          {
+            "name": "array_to_datetime",
+            "start": 440,
+            "end": 742,
+            "buggy statements": [
+              "    bint require_iso8601=False,",
+              "    format: str | None=None,",
+              "    bint exact=True,",
+              "    require_iso8601 : bool, default False",
+              "         indicator whether the datetime string should be iso8601",
+              "                    if require_iso8601:",
+              "                        if is_coerce:",
+              "                            iresult[i] = NPY_NAT",
+              "                            continue",
+              "                        elif is_raise:",
+              "                            raise ValueError(",
+              "                                f\"time data \\\"{val}\\\" doesn't \"",
+              "                                f\"match format \\\"{format}\\\", at position {i}\"",
+              "                            )",
+              "                        return values, tz_out",
+              "                        &out_tzoffset, False, format, exact",
+              "                        if _parse_today_now(val, &iresult[i], utc):",
+              "                        elif require_iso8601:",
+              "                            # if requiring iso8601 strings, skip trying",
+              "                            # other formats",
+              "                            if is_coerce:",
+              "                                iresult[i] = NPY_NAT",
+              "                                continue",
+              "                            elif is_raise:",
+              "                                raise ValueError(",
+              "                                    f\"time data \\\"{val}\\\" doesn't \"",
+              "                                    f\"match format \\\"{format}\\\", at position {i}\"",
+              "                                )",
+              "                            return values, tz_out",
+              "                elif require_iso8601 and isinstance(val, str):",
+              "                    # GH#19382 for just-barely-OutOfBounds falling back to",
+              "                    # dateutil parser will return incorrect result because",
+              "                    # it will ignore nanoseconds",
+              "                    if is_raise:",
+              "                        # Still raise OutOfBoundsDatetime,",
+              "                        # as error message is informative.",
+              "                        raise",
+              "                    assert is_ignore",
+              "                    return values, tz_out"
+            ]
+          },
+          {
+            "name": "_array_to_datetime_object",
+            "start": 743,
+            "end": 840,
+            "buggy statements": [
+              "cdef bint _parse_today_now(str val, int64_t* iresult, bint utc):",
+              "    # We delay this check for as long as possible",
+              "    # because it catches relatively rare cases",
+              "    # Multiply by 1000 to convert to nanos, since these methods naturally have",
+              "    #  microsecond resolution",
+              "    if val == \"now\":",
+              "        if utc:",
+              "            iresult[0] = Timestamp.utcnow().value * 1000",
+              "        else:",
+              "            # GH#18705 make sure to_datetime(\"now\") matches Timestamp(\"now\")",
+              "            # Note using Timestamp.now() is faster than Timestamp(\"now\")",
+              "            iresult[0] = Timestamp.now().value * 1000",
+              "        return True",
+              "    elif val == \"today\":",
+              "        iresult[0] = Timestamp.today().value * 1000",
+              "        return True",
+              "    return False"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      },
+      {
+        "buggy file": "pandas/_libs/tslibs/strptime.pyx",
+        "methods": [
+          {
+            "name": "array_strptime",
+            "start": 80,
+            "end": 603,
+            "buggy statements": []
+          }
+        ],
+        "other issue buggy methods": []
+      },
+      {
+        "buggy file": "pandas/core/arrays/datetimes.py",
+        "methods": [
+          {
+            "name": "objects_to_datetime64ns",
+            "start": 2115,
+            "end": 2198,
+            "buggy statements": [
+              "    require_iso8601: bool = False,",
+              "    format: str | None = None,",
+              "    exact: bool = True,",
+              "    require_iso8601 : bool, default False",
+              "            require_iso8601=require_iso8601,",
+              "            format=format,",
+              "            exact=exact,"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      },
+      {
+        "buggy file": "pandas/core/tools/datetimes.py",
+        "methods": [
+          {
+            "name": "_convert_listlike_datetimes",
+            "start": 348,
+            "end": 469,
+            "buggy statements": [
+              "    orig_arg = arg",
+              "    require_iso8601 = False",
+              "    # There is a special fast-path for iso8601 formatted datetime strings",
+              "    require_iso8601 = format is not None and format_is_iso(format)",
+              "    if format is not None and not require_iso8601:",
+              "        return _to_datetime_with_format(",
+              "            arg,",
+              "            orig_arg,",
+              "            name,",
+              "            utc,",
+              "            format,",
+              "            exact,",
+              "            errors,",
+              "        )",
+              "        require_iso8601=require_iso8601,",
+              "        format=format,",
+              "        exact=exact,"
+            ]
+          },
+          {
+            "name": "to_datetime",
+            "start": 726,
+            "end": 1125,
+            "buggy statements": [
+              "    datetime.datetime(1300, 1, 1, 0, 0)",
+              "    - A mix of timezone-aware and timezone-naive inputs is converted to",
+              "      a timezone-aware :class:`DatetimeIndex` if the offsets of the timezone-aware",
+              "      are constant:",
+              "    DatetimeIndex(['2020-01-01 01:00:00-01:00', '2020-01-01 02:00:00-01:00'],",
+              "                  dtype='datetime64[ns, UTC-01:00]', freq=None)"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 50465,
+    "buggy files": [
+      {
+        "buggy file": "pandas/_libs/tslibs/strptime.pyx",
+        "methods": [
+          {
+            "name": "format_is_iso",
+            "start": 57,
+            "end": 71,
+            "buggy statements": [
+              "    for date_sep in [\" \", \"/\", \"\\\\\", \"-\", \".\", \"\"]:",
+              "        for time_sep in [\" \", \"T\"]:",
+              "            for micro_or_tz in [\"\", \"%z\", \".%f\", \".%f%z\"]:",
+              "                iso_fmt = f\"%Y{date_sep}%m{date_sep}%d{time_sep}%H:%M:%S{micro_or_tz}\"",
+              "                if iso_fmt.startswith(f) and f not in excluded_formats:",
+              "                    return True"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 46267,
+    "buggy files": [
+      {
+        "buggy file": "pandas/core/internals/blocks.py",
+        "methods": [
+          {
+            "name": "Block.delete",
+            "start": 1318,
+            "end": 1322,
+            "buggy statements": [
+              "    def delete(self, loc) -> Block:",
+              "        \"\"\"",
+              "        Return a new Block with the given loc(s) deleted.",
+              "        raise AbstractMethodError(self)"
+            ]
+          },
+          {
+            "name": "EABackedBlock.delete",
+            "start": 1535,
+            "end": 1539,
+            "buggy statements": [
+              "    def delete(self, loc) -> Block:",
+              "        values = self.values.delete(loc)",
+              "        mgr_locs = self._mgr_locs.delete(loc)",
+              "        return type(self)(values, placement=mgr_locs, ndim=self.ndim)"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      },
+      {
+        "buggy file": "pandas/core/internals/managers.py",
+        "methods": [
+          {
+            "name": "BlockManager.iset",
+            "start": 1153,
+            "end": 1307,
+            "buggy statements": [
+              "                    nb = blk.delete(blk_locs)",
+              "                        self.blocks[:blkno_l] + (nb,) + self.blocks[blkno_l + 1 :]",
+              "                    self._blklocs[nb.mgr_locs.indexer] = np.arange(len(nb))",
+              "                    # blk.delete gives a copy, so we can remove a possible reference",
+              "                    self._clear_reference_block(blkno_l)"
+            ]
+          },
+          {
+            "name": "SingleBlockManager.idelete",
+            "start": 2031,
+            "end": 2044,
+            "buggy statements": [
+              "        nb = self._block.delete(indexer)"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 46202,
+    "buggy files": [
+      {
+        "buggy file": "pandas/core/groupby/generic.py",
+        "methods": [
+          {
+            "name": "SeriesGroupBy.value_counts",
+            "start": 642,
+            "end": 786,
+            "buggy statements": []
+          },
+          {
+            "name": "DataFrameGroupBy.value_counts",
+            "start": 2116,
+            "end": 2342,
+            "buggy statements": [
+              "        if self.axis == 1:",
+              "            raise NotImplementedError(",
+              "                \"DataFrameGroupBy.value_counts only handles axis=0\"",
+              "            )",
+              "        with self._group_selection_context():",
+              "            df = self.obj",
+              "            in_axis_names = {",
+              "                grouping.name for grouping in self.grouper.groupings if grouping.in_axis",
+              "            }",
+              "            if isinstance(self._selected_obj, Series):",
+              "                name = self._selected_obj.name",
+              "                keys = [] if name in in_axis_names else [self._selected_obj]",
+              "            else:",
+              "                unique_cols = set(self._selected_obj.columns)",
+              "                if subset is not None:",
+              "                    subsetted = set(subset)",
+              "                    clashing = subsetted & set(in_axis_names)",
+              "                    if clashing:",
+              "                        raise ValueError(",
+              "                            f\"Keys {clashing} in subset cannot be in \"",
+              "                            \"the groupby column keys.\"",
+              "                        )",
+              "                    doesnt_exist = subsetted - unique_cols",
+              "                    if doesnt_exist:",
+              "                        raise ValueError(",
+              "                            f\"Keys {doesnt_exist} in subset do not \"",
+              "                            f\"exist in the DataFrame.\"",
+              "                        )",
+              "                else:",
+              "                    subsetted = unique_cols",
+              "                keys = [",
+              "                    # Can't use .values because the column label needs to be preserved",
+              "                    self._selected_obj.iloc[:, idx]",
+              "                    for idx, name in enumerate(self._selected_obj.columns)",
+              "                    if name not in in_axis_names and name in subsetted",
+              "                ]",
+              "            groupings = list(self.grouper.groupings)",
+              "            for key in keys:",
+              "                grouper, _, _ = get_grouper(",
+              "                    df,",
+              "                    key=key,",
+              "                    axis=self.axis,",
+              "                    sort=self.sort,",
+              "                    observed=False,",
+              "                    dropna=dropna,",
+              "                )",
+              "                groupings += list(grouper.groupings)",
+              "            # Take the size of the overall columns",
+              "            gb = df.groupby(",
+              "                groupings,",
+              "                sort=self.sort,",
+              "                observed=self.observed,",
+              "                dropna=self.dropna,",
+              "            )",
+              "            result_series = cast(Series, gb.size())",
+              "            # GH-46357 Include non-observed categories",
+              "            # of non-grouping columns regardless of `observed`",
+              "            if any(",
+              "                isinstance(grouping.grouping_vector, (Categorical, CategoricalIndex))",
+              "                and not grouping._observed",
+              "                for grouping in groupings",
+              "            ):",
+              "                levels_list = [ping.result_index for ping in groupings]",
+              "                multi_index, _ = MultiIndex.from_product(",
+              "                    levels_list, names=[ping.name for ping in groupings]",
+              "                ).sortlevel()",
+              "                result_series = result_series.reindex(multi_index, fill_value=0)",
+              "            if normalize:",
+              "                # Normalize the results by dividing by the original group sizes.",
+              "                # We are guaranteed to have the first N levels be the",
+              "                # user-requested grouping.",
+              "                levels = list(",
+              "                    range(len(self.grouper.groupings), result_series.index.nlevels)",
+              "                )",
+              "                indexed_group_size = result_series.groupby(",
+              "                    result_series.index.droplevel(levels),",
+              "                    sort=self.sort,",
+              "                    dropna=self.dropna,",
+              "                ).transform(\"sum\")",
+              "                result_series /= indexed_group_size",
+              "                # Handle groups of non-observed categories",
+              "                result_series = result_series.fillna(0.0)",
+              "            if sort:",
+              "                # Sort the values and then resort by the main grouping",
+              "                index_level = range(len(self.grouper.groupings))",
+              "                result_series = result_series.sort_values(",
+              "                    ascending=ascending",
+              "                ).sort_index(level=index_level, sort_remaining=False)",
+              "            result: Series | DataFrame",
+              "            if self.as_index:",
+              "                result = result_series",
+              "            else:",
+              "                # Convert to frame",
+              "                name = \"proportion\" if normalize else \"count\"",
+              "                index = result_series.index",
+              "                columns = com.fill_missing_names(index.names)",
+              "                if name in columns:",
+              "                    raise ValueError(",
+              "                        f\"Column label '{name}' is duplicate of result column\"",
+              "                    )",
+              "                result_series.name = name",
+              "                result_series.index = index.set_names(range(len(columns)))",
+              "                result_frame = result_series.reset_index()",
+              "                result_frame.columns = columns + [name]",
+              "                result = result_frame",
+              "            return result.__finalize__(self.obj, method=\"value_counts\")"
+            ]
+          }
+        ],
+        "other issue buggy methods": [
+          {
+            "issue id": 56115,
+            "name": "SeriesGroupBy.value_counts",
+            "start": 642,
+            "end": 786
+          }
+        ]
+      },
+      {
+        "buggy file": "pandas/core/groupby/groupby.py",
+        "methods": [
+          {
+            "name": "GroupBy.__init__",
+            "start": 888,
+            "end": 942,
+            "buggy statements": [
+              "            from pandas.core.groupby.grouper import get_grouper"
+            ]
+          },
+          {
+            "name": "GroupBy._nth",
+            "start": 2894,
+            "end": 2961,
+            "buggy statements": [
+              "            from pandas.core.groupby.grouper import get_grouper"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 38312,
+    "buggy files": [
+      {
+        "buggy file": "pandas/_libs/tslibs/parsing.pyx",
+        "methods": [
+          {
+            "name": "parse_datetime_string_with_reso",
+            "start": 319,
+            "end": 575,
+            "buggy statements": [
+              "        if out_bestunit == NPY_DATETIMEUNIT.NPY_FR_ns or out_local:",
+              "        if out_bestunit in {NPY_DATETIMEUNIT.NPY_FR_ps,",
+              "                            NPY_DATETIMEUNIT.NPY_FR_fs,",
+              "                            NPY_DATETIMEUNIT.NPY_FR_as}:"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      },
+      {
+        "buggy file": "pandas/_libs/tslibs/period.pyx",
+        "methods": [
+          {
+            "name": "extract_freq",
+            "start": 1503,
+            "end": 2663,
+            "buggy statements": [
+              "            try:",
+              "                ts = Timestamp(value)",
+              "            except ValueError:",
+              "                nanosecond = 0",
+              "            else:",
+              "                nanosecond = ts.nanosecond",
+              "                if nanosecond != 0:",
+              "                    reso = \"nanosecond\"",
+              "            if freq is None:"
+            ]
+          },
+          {
+            "name": "extract_freq.__new__",
+            "start": 2529,
+            "end": 2663,
+            "buggy statements": [
+              "            try:",
+              "                ts = Timestamp(value)",
+              "            except ValueError:",
+              "                nanosecond = 0",
+              "            else:",
+              "                nanosecond = ts.nanosecond",
+              "                if nanosecond != 0:",
+              "                    reso = \"nanosecond\"",
+              "            if freq is None:"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 30436,
+    "buggy files": [
+      {
+        "buggy file": "pandas/core/arrays/masked.py",
+        "methods": [
+          {
+            "name": "BaseMaskedArray._reduce",
+            "start": 1077,
+            "end": 1096,
+            "buggy statements": [
+              "        # coerce to a nan-aware float if needed",
+              "        # (we explicitly use NaN within reductions)",
+              "        if self._hasna:",
+              "            data = self.to_numpy(\"float64\", na_value=np.nan)",
+              "        # median, skew, kurt, idxmin, idxmax"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      },
+      {
+        "buggy file": "pandas/core/nanops.py",
+        "methods": [
+          {
+            "name": "nanmedian",
+            "start": 725,
+            "end": 803,
+            "buggy statements": [
+              "    values, mask, dtype, _, _ = _get_values(values, skipna, mask=mask)",
+              "        if mask is not None:",
+              "            values[mask] = np.nan"
+            ]
+          },
+          {
+            "name": "nansem",
+            "start": 1003,
+            "end": 1049,
+            "buggy statements": [
+              "    var = nanvar(values, axis=axis, skipna=skipna, ddof=ddof)"
+            ]
+          },
+          {
+            "name": "nanskew",
+            "start": 1180,
+            "end": 1263,
+            "buggy statements": []
+          },
+          {
+            "name": "nankurt",
+            "start": 1268,
+            "end": 1360,
+            "buggy statements": []
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 24345,
+    "buggy files": [
+      {
+        "buggy file": "pandas/core/base.py",
+        "methods": [
+          {
+            "name": "IndexOpsMixin.to_numpy",
+            "start": 427,
+            "end": 540,
+            "buggy statements": [
+              "        result = np.asarray(self._values, dtype=dtype)",
+              "        # TODO(GH-24345): Avoid potential double copy",
+              "        if copy or na_value is not lib.no_default:",
+              "            result = result.copy()",
+              "            if na_value is not lib.no_default:",
+              "                result[np.asanyarray(self.isna())] = na_value"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 51502,
+    "buggy files": [
+      {
+        "buggy file": "pandas/core/base.py",
+        "methods": [
+          {
+            "name": "IndexOpsMixin._arith_method",
+            "start": 1336,
+            "end": 1347,
+            "buggy statements": []
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 47345,
+    "buggy files": [
+      {
+        "buggy file": "pandas/core/arrays/string_.py",
+        "methods": [
+          {
+            "name": "StringDtype.__from_arrow__",
+            "start": 187,
+            "end": 215,
+            "buggy statements": [
+              "            results = []",
+              "            for arr in chunks:",
+              "                # using _from_sequence to ensure None is converted to NA",
+              "                str_arr = StringArray._from_sequence(np.array(arr))",
+              "                results.append(str_arr)",
+              "        if results:",
+              "            return StringArray._concat_same_type(results)",
+              "            return StringArray(np.array([], dtype=\"object\"))"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 30742,
+    "buggy files": [
+      {
+        "buggy file": "pandas/core/indexes/interval.py",
+        "methods": [
+          {
+            "name": "IntervalIndex._delegate_property_get",
+            "start": 1180,
+            "end": 1183,
+            "buggy statements": [
+              "        prop = getattr(self._data, name)",
+              "        return prop  # no wrapping for now"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      },
+      {
+        "buggy file": "pandas/core/arrays/base.py",
+        "methods": [
+          {
+            "name": "ExtensionArray._ndarray_values",
+            "start": 999,
+            "end": 1012,
+            "buggy statements": [
+              "        return np.array(self)"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      },
+      {
+        "buggy file": "pandas/core/arrays/interval.py",
+        "methods": [
+          {
+            "name": "IntervalArray.__array__",
+            "start": 1009,
+            "end": 1025,
+            "buggy statements": [
+              "        for i in range(len(left)):",
+              "            if mask[i]:",
+              "                result[i] = np.nan",
+              "            else:",
+              "                result[i] = Interval(left[i], right[i], closed)"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 52080,
+    "buggy files": [
+      {
+        "buggy file": "pandas/core/arrays/datetimelike.py",
+        "methods": [
+          {
+            "name": "DatetimeLikeArrayMixin._cmp_method",
+            "start": 926,
+            "end": 975,
+            "buggy statements": [
+              "                    other_arr = np.array(other.asm8)",
+              "                return compare_mismatched_resolutions(self._ndarray, other_arr, op)"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 48212,
+    "buggy files": [
+      {
+        "buggy file": "pandas/core/internals/blocks.py",
+        "methods": [
+          {
+            "name": "get_block_type",
+            "start": 2332,
+            "end": 2367,
+            "buggy statements": [
+              "def get_block_type(dtype: DtypeObj):",
+              "    cls: type[Block]",
+              "    if isinstance(dtype, SparseDtype):",
+              "        # Need this first(ish) so that Sparse[datetime] is sparse",
+              "        cls = ExtensionBlock",
+              "    elif isinstance(dtype, DatetimeTZDtype):",
+              "        cls = DatetimeTZBlock",
+              "    elif isinstance(dtype, PeriodDtype):",
+              "        cls = NDArrayBackedExtensionBlock",
+              "    elif isinstance(dtype, ExtensionDtype):",
+              "        # Note: need to be sure PandasArray is unwrapped before we get here",
+              "        cls = ExtensionBlock",
+              "    elif kind in [\"M\", \"m\"]:",
+              "        cls = DatetimeLikeBlock",
+              "    elif kind in [\"f\", \"c\", \"i\", \"u\", \"b\"]:",
+              "        cls = NumericBlock",
+              "    else:",
+              "        cls = ObjectBlock",
+              "    return cls"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 17254,
+    "buggy files": [
+      {
+        "buggy file": "pandas/core/frame.py",
+        "methods": [
+          {
+            "name": "DataFrame.round",
+            "start": 9847,
+            "end": 9961,
+            "buggy statements": [
+              "            # Dispatch to Series.round",
+              "            new_cols = [_series_round(v, decimals) for _, v in self.items()]",
+              "        if len(new_cols) > 0:"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 52546,
+    "buggy files": [
+      {
+        "buggy file": "pandas/io/parsers/base_parser.py",
+        "methods": [
+          {
+            "name": "ParserBase._do_date_conversions",
+            "start": 854,
+            "end": 872,
+            "buggy statements": []
+          },
+          {
+            "name": "_process_date_conversion",
+            "start": 1198,
+            "end": 1278,
+            "buggy statements": []
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 52070,
+    "buggy files": [
+      {
+        "buggy file": "pandas/core/groupby/groupby.py",
+        "methods": [
+          {
+            "name": "GroupBy._agg_py_fallback",
+            "start": 1424,
+            "end": 1466,
+            "buggy statements": [
+              "        res_values = self.grouper.agg_series(ser, alt, preserve_dtype=True)"
+            ]
+          },
+          {
+            "name": "GroupBy._cython_agg_general",
+            "start": 1469,
+            "end": 1506,
+            "buggy statements": [
+              "            except NotImplementedError:",
+              "                result = self._agg_py_fallback(values, ndim=data.ndim, alt=alt)"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      },
+      {
+        "buggy file": "pandas/core/groupby/ops.py",
+        "methods": [
+          {
+            "name": "BaseGrouper.agg_series",
+            "start": 928,
+            "end": 960,
+            "buggy statements": [
+              "        result = self._aggregate_series_pure_python(obj, func)"
+            ]
+          },
+          {
+            "name": "BaseGrouper._aggregate_series_pure_python",
+            "start": 963,
+            "end": 984,
+            "buggy statements": [
+              "        for i, group in enumerate(splitter):",
+              "            res = func(group)"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 50652,
+    "buggy files": [
+      {
+        "buggy file": "pandas/core/internals/concat.py",
+        "methods": [
+          {
+            "name": "concatenate_managers",
+            "start": 175,
+            "end": 255,
+            "buggy statements": []
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 26032,
+    "buggy files": [
+      {
+        "buggy file": "pandas/core/generic.py",
+        "methods": [
+          {
+            "name": "NDFrame._add_numeric_operations",
+            "start": 11502,
+            "end": 12049,
+            "buggy statements": [
+              "            return NDFrame.any(",
+              "                self,",
+              "                axis=axis,",
+              "                bool_only=bool_only,",
+              "                skipna=skipna,",
+              "                **kwargs,",
+              "        setattr(cls, \"any\", any)",
+              "            return NDFrame.all(self, axis, bool_only, skipna, **kwargs)",
+              "        setattr(cls, \"all\", all)"
+            ]
+          },
+          {
+            "name": "NDFrame._add_numeric_operations.any",
+            "start": 11518,
+            "end": 11532,
+            "buggy statements": [
+              "            return NDFrame.any(",
+              "                self,",
+              "                axis=axis,",
+              "                bool_only=bool_only,",
+              "                skipna=skipna,",
+              "                **kwargs,"
+            ]
+          },
+          {
+            "name": "NDFrame._add_numeric_operations.all",
+            "start": 11546,
+            "end": 11553,
+            "buggy statements": [
+              "            return NDFrame.all(self, axis, bool_only, skipna, **kwargs)"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      },
+      {
+        "buggy file": "pandas/core/nanops.py",
+        "methods": [
+          {
+            "name": "nanany",
+            "start": 484,
+            "end": 536,
+            "buggy statements": []
+          },
+          {
+            "name": "nanall",
+            "start": 539,
+            "end": 591,
+            "buggy statements": []
+          }
+        ],
+        "other issue buggy methods": []
+      },
+      {
+        "buggy file": "pandas/core/series.py",
+        "methods": [
+          {
+            "name": "Series._reduce",
+            "start": 4530,
+            "end": 4567,
+            "buggy statements": [
+              "    def _reduce(",
+              "        self,",
+              "        op,",
+              "        name: str,",
+              "        *,",
+              "        axis: Axis = 0,",
+              "        skipna: bool = True,",
+              "        numeric_only: bool = False,",
+              "        filter_type=None,",
+              "        **kwds,",
+              "    ):",
+              "        \"\"\"",
+              "        Perform a reduction operation.",
+              "        If we have an ndarray as a value, then simply perform the operation,",
+              "        otherwise delegate to the object.",
+              "        \"\"\"",
+              "        delegate = self._values",
+              "        if axis is not None:",
+              "            self._get_axis_number(axis)",
+              "        if isinstance(delegate, ExtensionArray):",
+              "            # dispatch to ExtensionArray interface",
+              "            return delegate._reduce(name, skipna=skipna, **kwds)",
+              "        else:",
+              "            # dispatch to numpy arrays",
+              "            if numeric_only and not is_numeric_dtype(self.dtype):",
+              "                kwd_name = \"numeric_only\"",
+              "                if name in [\"any\", \"all\"]:",
+              "                    kwd_name = \"bool_only\"",
+              "                # GH#47500 - change to TypeError to match other methods",
+              "                raise TypeError(",
+              "                    f\"Series.{name} does not allow {kwd_name}={numeric_only} \"",
+              "                    \"with non-numeric dtypes.\"",
+              "                )",
+              "            return op(delegate, skipna=skipna, **kwds)"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 53574,
+    "buggy files": [
+      {
+        "buggy file": "pandas/core/indexes/multi.py",
+        "methods": [
+          {
+            "name": "MultiIndex.append",
+            "start": 2119,
+            "end": 2166,
+            "buggy statements": [
+              "            arrays, names = [], []",
+              "                label = self._get_level_values(i)",
+              "                appended = [o._get_level_values(i) for o in other]",
+              "                arrays.append(label.append(appended))",
+              "                single_label_name = all(label.name == x.name for x in appended)",
+              "                names.append(label.name if single_label_name else None)",
+              "            return MultiIndex.from_arrays(arrays, names=names)"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 53387,
+    "buggy files": [
+      {
+        "buggy file": "pandas/core/dtypes/cast.py",
+        "methods": [
+          {
+            "name": "find_result_type",
+            "start": 1269,
+            "end": 1315,
+            "buggy statements": [
+              "def find_result_type(left: ArrayLike, right: Any) -> DtypeObj:",
+              "    Find the type/dtype for a the result of an operation between these objects.",
+              "    This is similar to find_common_type, but looks at the objects instead",
+              "    of just their dtypes. This can be useful in particular when one of the",
+              "    objects does not have a `dtype`.",
+              "    left : np.ndarray or ExtensionArray",
+              "        isinstance(left, np.ndarray)",
+              "        and left.dtype.kind in \"iuc\"",
+              "        if lib.is_float(right) and right.is_integer() and left.dtype.kind != \"f\":",
+              "        new_dtype = np.result_type(left, right)",
+              "    elif is_valid_na_for_dtype(right, left.dtype):",
+              "        new_dtype = ensure_dtype_can_hold_na(left.dtype)",
+              "        new_dtype = find_common_type([left.dtype, dtype])"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      },
+      {
+        "buggy file": "pandas/core/indexes/base.py",
+        "methods": [
+          {
+            "name": "Index.take",
+            "start": 1138,
+            "end": 1166,
+            "buggy statements": [
+              "        # _constructor so RangeIndex-> Index with an int64 dtype"
+            ]
+          },
+          {
+            "name": "Index.equals",
+            "start": 5498,
+            "end": 5583,
+            "buggy statements": []
+          },
+          {
+            "name": "Index._find_common_type_compat",
+            "start": 6274,
+            "end": 6295,
+            "buggy statements": [
+              "        dtype = find_result_type(self._values, target)"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      },
+      {
+        "buggy file": "pandas/core/internals/blocks.py",
+        "methods": [
+          {
+            "name": "Block.coerce_to_target_dtype",
+            "start": 444,
+            "end": 454,
+            "buggy statements": [
+              "        new_dtype = find_result_type(self.values, other)"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 52545,
+    "buggy files": [
+      {
+        "buggy file": "pandas/core/tools/datetimes.py",
+        "methods": [
+          {
+            "name": "_convert_listlike_datetimes",
+            "start": 352,
+            "end": 469,
+            "buggy statements": []
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 54550,
+    "buggy files": [
+      {
+        "buggy file": "pandas/_libs/index.pyx",
+        "methods": [
+          {
+            "name": "_unpack_bool_indexer",
+            "start": 102,
+            "end": 1308,
+            "buggy statements": [
+              "                len(stargets) < 5 and"
+            ]
+          },
+          {
+            "name": "_unpack_bool_indexer.get_indexer_non_unique",
+            "start": 1193,
+            "end": 1308,
+            "buggy statements": []
+          }
+        ],
+        "other issue buggy methods": [
+          {
+            "issue id": 15364,
+            "name": "_unpack_bool_indexer",
+            "start": 102,
+            "end": 1308
+          },
+          {
+            "issue id": 15364,
+            "name": "_unpack_bool_indexer.get_indexer_non_unique",
+            "start": 1193,
+            "end": 1308
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 54389,
+    "buggy files": [
+      {
+        "buggy file": "pandas/core/frame.py",
+        "methods": [
+          {
+            "name": "DataFrame._reduce",
+            "start": 11091,
+            "end": 11190,
+            "buggy statements": []
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 52016,
+    "buggy files": [
+      {
+        "buggy file": "pandas/core/frame.py",
+        "methods": [
+          {
+            "name": "DataFrame._reduce",
+            "start": 11091,
+            "end": 11190,
+            "buggy statements": []
+          }
+        ],
+        "other issue buggy methods": []
+      },
+      {
+        "buggy file": "pandas/core/groupby/groupby.py",
+        "methods": [
+          {
+            "name": "GroupBy._cython_agg_general",
+            "start": 1884,
+            "end": 1925,
+            "buggy statements": [
+              "                if how in [\"any\", \"all\", \"std\", \"sem\"]:"
+            ]
+          },
+          {
+            "name": "GroupBy._cython_agg_general.array_func",
+            "start": 1897,
+            "end": 1918,
+            "buggy statements": [
+              "                if how in [\"any\", \"all\", \"std\", \"sem\"]:"
+            ]
+          }
+        ],
+        "other issue buggy methods": [
+          {
+            "issue id": 54389,
+            "name": "GroupBy._cython_agg_general",
+            "start": 1884,
+            "end": 1925
+          },
+          {
+            "issue id": 54389,
+            "name": "GroupBy._cython_agg_general.array_func",
+            "start": 1897,
+            "end": 1918
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 51385,
+    "buggy files": [
+      {
+        "buggy file": "pandas/_libs/groupby.pyx",
+        "methods": [
+          {
+            "name": "group_quantile",
+            "start": 1176,
+            "end": 1419,
+            "buggy statements": [
+              "    ndarray[uint8_t] mask,",
+              "    const intp_t[:] sort_indexer,",
+              "    uint8_t[:, ::1] result_mask=None,",
+              "    sort_indexer : ndarray[np.intp]",
+              "        Indices describing sort order by values and labels.",
+              "        Py_ssize_t i, N=len(labels), ngroups, grp_sz, non_na_sz, k, nqs",
+              "        Py_ssize_t grp_start=0, idx=0",
+              "        intp_t lab",
+              "        int64_t[::1] counts, non_na_counts",
+              "    counts = np.zeros(ngroups, dtype=np.int64)",
+              "    non_na_counts = np.zeros(ngroups, dtype=np.int64)",
+              "    # First figure out the size of every group",
+              "    with nogil:",
+              "        for i in range(N):",
+              "            lab = labels[i]",
+              "            if lab == -1:  # NA group label",
+              "                continue",
+              "            counts[lab] += 1",
+              "            if not mask[i]:",
+              "                non_na_counts[lab] += 1",
+              "    with nogil:",
+              "        for i in range(ngroups):",
+              "            # Figure out how many group elements there are",
+              "            grp_sz = counts[i]",
+              "            non_na_sz = non_na_counts[i]",
+              "            if non_na_sz == 0:",
+              "                for k in range(nqs):",
+              "                    if uses_result_mask:",
+              "                        result_mask[i, k] = 1",
+              "                    else:",
+              "                        out[i, k] = NaN",
+              "            else:",
+              "                for k in range(nqs):",
+              "                    q_val = qs[k]",
+              "                    # Calculate where to retrieve the desired value",
+              "                    # Casting to int will intentionally truncate result",
+              "                    idx = grp_start + <int64_t>(q_val * <float64_t>(non_na_sz - 1))",
+              "                    val = values[sort_indexer[idx]]",
+              "                    # If requested quantile falls evenly on a particular index",
+              "                    # then write that index's value out. Otherwise interpolate",
+              "                    q_idx = q_val * (non_na_sz - 1)",
+              "                    frac = q_idx % 1",
+              "                    if frac == 0.0 or interp == INTERPOLATION_LOWER:",
+              "                        out[i, k] = val",
+              "                    else:",
+              "                        next_val = values[sort_indexer[idx + 1]]",
+              "                        if interp == INTERPOLATION_LINEAR:",
+              "                            out[i, k] = val + (next_val - val) * frac",
+              "                        elif interp == INTERPOLATION_HIGHER:",
+              "                        elif interp == INTERPOLATION_MIDPOINT:",
+              "                            out[i, k] = (val + next_val) / 2.0",
+              "                        elif interp == INTERPOLATION_NEAREST:",
+              "                            if frac > .5 or (frac == .5 and q_val > .5):  # Always OK?",
+              "                                out[i, k] = next_val",
+              "                            else:",
+              "                                out[i, k] = val",
+              "            # Increment the index reference in sorted_arr for the next group",
+              "            grp_start += grp_sz"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      },
+      {
+        "buggy file": "pandas/core/groupby/groupby.py",
+        "methods": [
+          {
+            "name": "GroupBy.quantile",
+            "start": 4182,
+            "end": 4406,
+            "buggy statements": [
+              "        orig_scalar = is_scalar(q)",
+              "        if orig_scalar:",
+              "        else:",
+              "            qs = np.array(q, dtype=np.float64)",
+              "            libgroupby.group_quantile, labels=ids, qs=qs, interpolation=interpolation",
+              "        # Put '-1' (NaN) labels as the last group so it does not interfere",
+              "        # with the calculations. Note: length check avoids failure on empty",
+              "        # labels. In that case, the value doesn't matter",
+              "        na_label_for_sorting = ids.max() + 1 if len(ids) > 0 else 0",
+              "        labels_for_lexsort = np.where(ids == -1, na_label_for_sorting, ids)",
+              "                shaped_labels = np.broadcast_to(",
+              "                    labels_for_lexsort, (ncols, len(labels_for_lexsort))",
+              "                )",
+              "            else:",
+              "                shaped_labels = labels_for_lexsort",
+              "            # Get an index of values sorted by values and then labels",
+              "            order = (vals, shaped_labels)",
+              "            sort_arr = np.lexsort(order).astype(np.intp, copy=False)",
+              "                # This casting needs to happen after the lexsort in order",
+              "                #  to ensure that NaTs are placed at the end and not the front",
+              "                vals = vals.view(\"i8\").astype(np.float64)",
+              "                # Ea is always 1d",
+              "                    sort_indexer=sort_arr,",
+              "                    func(out[i], values=vals[i], mask=mask[i], sort_indexer=sort_arr[i])",
+              "        data = self._get_data_to_aggregate(numeric_only=numeric_only, name=\"quantile\")",
+              "        res_mgr = data.grouped_reduce(blk_func)",
+              "        if orig_scalar:",
+              "            # Avoid expensive MultiIndex construction",
+              "            return self._wrap_aggregated_output(res)",
+              "        return self._wrap_aggregated_output(res, qs=qs)"
+            ]
+          },
+          {
+            "name": "GroupBy.quantile.blk_func",
+            "start": 4344,
+            "end": 4396,
+            "buggy statements": [
+              "                shaped_labels = np.broadcast_to(",
+              "                    labels_for_lexsort, (ncols, len(labels_for_lexsort))",
+              "                )",
+              "            else:",
+              "                shaped_labels = labels_for_lexsort",
+              "            # Get an index of values sorted by values and then labels",
+              "            order = (vals, shaped_labels)",
+              "            sort_arr = np.lexsort(order).astype(np.intp, copy=False)",
+              "                # This casting needs to happen after the lexsort in order",
+              "                #  to ensure that NaTs are placed at the end and not the front",
+              "                vals = vals.view(\"i8\").astype(np.float64)",
+              "                # Ea is always 1d",
+              "                    sort_indexer=sort_arr,",
+              "                    func(out[i], values=vals[i], mask=mask[i], sort_indexer=sort_arr[i])"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 55031,
+    "buggy files": [
+      {
+        "buggy file": "pandas/core/arrays/arrow/array.py",
+        "methods": [
+          {
+            "name": "ArrowExtensionArray._groupby_op",
+            "start": 1976,
+            "end": 2008,
+            "buggy statements": [
+              "        masked = self._to_masked()",
+              "        result = masked._groupby_op("
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 50990,
+    "buggy files": [
+      {
+        "buggy file": "pandas/core/methods/to_dict.py",
+        "methods": [
+          {
+            "name": "to_dict",
+            "start": 22,
+            "end": 211,
+            "buggy statements": [
+              "        object_dtype_indices_as_set = set(box_native_indices)",
+              "                list(map(maybe_box_native, v.tolist()))",
+              "                else v.tolist(),"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 55245,
+    "buggy files": [
+      {
+        "buggy file": "pandas/_libs/internals.pyx",
+        "methods": [
+          {
+            "name": "_unpickle_block",
+            "start": 626,
+            "end": 939,
+            "buggy statements": [
+              "    def _clear_dead_references(self) -> None:",
+              "        self.referenced_blocks = [",
+              "            ref for ref in self.referenced_blocks if ref() is not None",
+              "        ]",
+              "        self._clear_dead_references()"
+            ]
+          },
+          {
+            "name": "_unpickle_block.get_slice",
+            "start": 870,
+            "end": 893,
+            "buggy statements": []
+          },
+          {
+            "name": "_unpickle_block.__cinit__",
+            "start": 894,
+            "end": 899,
+            "buggy statements": []
+          },
+          {
+            "name": "_unpickle_block._clear_dead_references",
+            "start": 900,
+            "end": 904,
+            "buggy statements": [
+              "    def _clear_dead_references(self) -> None:",
+              "        self.referenced_blocks = [",
+              "            ref for ref in self.referenced_blocks if ref() is not None",
+              "        ]"
+            ]
+          },
+          {
+            "name": "_unpickle_block.has_reference",
+            "start": 927,
+            "end": 939,
+            "buggy statements": [
+              "        self._clear_dead_references()"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 55972,
+    "buggy files": [
+      {
+        "buggy file": "pandas/core/groupby/generic.py",
+        "methods": [
+          {
+            "name": "SeriesGroupBy.nunique",
+            "start": 634,
+            "end": 724,
+            "buggy statements": [
+              "        ids, _, _ = self.grouper.group_info",
+              "        codes, _ = algorithms.factorize(val, sort=False)",
+              "        sorter = np.lexsort((codes, ids))",
+              "        codes = codes[sorter]",
+              "        ids = ids[sorter]",
+              "        # group boundaries are where group ids change",
+              "        # unique observations are where sorted values change",
+              "        idx = np.r_[0, 1 + np.nonzero(ids[1:] != ids[:-1])[0]]",
+              "        inc = np.r_[1, codes[1:] != codes[:-1]]",
+              "        # 1st item of each group is a new unique observation",
+              "        mask = codes == -1",
+              "            inc[idx] = 1",
+              "            inc[mask] = 0",
+              "        else:",
+              "            inc[mask & np.r_[False, mask[:-1]]] = 0",
+              "            inc[idx] = 1",
+              "        out = np.add.reduceat(inc, idx).astype(\"int64\", copy=False)",
+              "        if len(ids):",
+              "            # NaN/NaT group exists if the head of ids is -1,",
+              "            # so remove it from res and exclude its index from idx",
+              "            if ids[0] == -1:",
+              "                res = out[1:]",
+              "                idx = idx[np.flatnonzero(idx)]",
+              "            else:",
+              "                res = out",
+              "        else:",
+              "            res = out[1:]",
+              "        ri = self.grouper.result_index",
+              "        # we might have duplications among the bins",
+              "        if len(res) != len(ri):",
+              "            res, out = np.zeros(len(ri), dtype=out.dtype), res",
+              "            if len(ids) > 0:",
+              "                # GH#21334s",
+              "                res[ids[idx]] = out"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 15364,
+    "buggy files": [
+      {
+        "buggy file": "pandas/_libs/index.pyx",
+        "methods": [
+          {
+            "name": "_unpack_bool_indexer",
+            "start": 102,
+            "end": 1308,
+            "buggy statements": [
+              "            Py_ssize_t i, j, n, n_t, n_alloc, start, end",
+              "                        n_alloc += 10_000",
+              "                    n_alloc += 10_000",
+              "            Py_ssize_t i, j, n, n_t, n_alloc, start, end, na_idx",
+              "                            n_alloc += 10_000",
+              "                            result = np.resize(result, n_alloc)",
+              "                        n_alloc += 10_000",
+              "                        result = np.resize(result, n_alloc)"
+            ]
+          },
+          {
+            "name": "_unpack_bool_indexer.get_indexer_non_unique",
+            "start": 1193,
+            "end": 1308,
+            "buggy statements": [
+              "            Py_ssize_t i, j, n, n_t, n_alloc, start, end, na_idx",
+              "                            n_alloc += 10_000",
+              "                            result = np.resize(result, n_alloc)",
+              "                        n_alloc += 10_000",
+              "                        result = np.resize(result, n_alloc)"
+            ]
+          }
+        ],
+        "other issue buggy methods": [
+          {
+            "issue id": 54550,
+            "name": "_unpack_bool_indexer",
+            "start": 102,
+            "end": 1308
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 56115,
+    "buggy files": [
+      {
+        "buggy file": "pandas/core/groupby/generic.py",
+        "methods": [
+          {
+            "name": "SeriesGroupBy.value_counts",
+            "start": 717,
+            "end": 875,
+            "buggy statements": [
+              "            out = np.where(idx != -1, out[idx], 0)"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      },
+      {
+        "buggy file": "pandas/core/indexes/base.py",
+        "methods": [
+          {
+            "name": "Index._join_non_unique",
+            "start": 4783,
+            "end": 4802,
+            "buggy statements": [
+              "        from pandas.core.reshape.merge import get_join_indexers",
+              "        left_idx, right_idx = get_join_indexers(",
+              "            [self._values], [other._values], how=how, sort=sort"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      },
+      {
+        "buggy file": "pandas/core/reshape/merge.py",
+        "methods": [
+          {
+            "name": "_MergeOperation._maybe_add_join_keys",
+            "start": 1003,
+            "end": 1104,
+            "buggy statements": [
+              "                if left_indexer is not None and right_indexer is not None:",
+              "                            left_has_missing = (left_indexer == -1).any()",
+              "                            right_has_missing = (right_indexer == -1).any()",
+              "            elif left_indexer is not None:",
+              "                mask_left = left_indexer == -1",
+              "                # error: Item \"bool\" of \"Union[Any, bool]\" has no attribute \"all\"",
+              "                if mask_left.all():  # type: ignore[union-attr]",
+              "                    key_col = Index(lvals).where(~mask_left, rvals)"
+            ]
+          },
+          {
+            "name": "_MergeOperation._get_join_indexers",
+            "start": 1106,
+            "end": 1112,
+            "buggy statements": [
+              "    def _get_join_indexers(self) -> tuple[npt.NDArray[np.intp], npt.NDArray[np.intp]]:"
+            ]
+          },
+          {
+            "name": "_MergeOperation._get_join_info",
+            "start": 1115,
+            "end": 1170,
+            "buggy statements": [
+              "                join_index = default_index(len(left_indexer))"
+            ]
+          },
+          {
+            "name": "_MergeOperation._create_join_index",
+            "start": 1173,
+            "end": 1205,
+            "buggy statements": [
+              "        indexer: npt.NDArray[np.intp],",
+              "        index : Index being rearranged",
+              "        other_index : Index used to supply values not found in index",
+              "        indexer : np.ndarray[np.intp] how to rearrange index"
+            ]
+          },
+          {
+            "name": "get_join_indexers",
+            "start": 1658,
+            "end": 1728,
+            "buggy statements": [
+              ") -> tuple[npt.NDArray[np.intp], npt.NDArray[np.intp]]:",
+              "    np.ndarray[np.intp]",
+              "    np.ndarray[np.intp]",
+              "    # get left & right join labels and num. of levels at each location",
+              "    mapped = (",
+              "        _factorize_keys(left_keys[n], right_keys[n], sort=sort)",
+              "        for n in range(len(left_keys))",
+              "    )",
+              "    zipped = zip(*mapped)",
+              "    llab, rlab, shape = (list(x) for x in zipped)",
+              "    # get flat i8 keys from label lists",
+              "    lkey, rkey = _get_join_keys(llab, rlab, tuple(shape), sort)",
+              "    # factorize keys to a dense i8 space",
+              "    # `count` is the num. of unique keys",
+              "    # set(lkey) | set(rkey) == range(count)",
+              "    lkey, rkey, count = _factorize_keys(lkey, rkey, sort=sort)",
+              "    # preserve left frame order if how == 'left' and sort == False",
+              "    kwargs = {}",
+              "    if how in (\"inner\", \"left\", \"right\"):",
+              "        kwargs[\"sort\"] = sort",
+              "    join_func = {",
+              "        \"inner\": libjoin.inner_join,",
+              "        \"left\": libjoin.left_outer_join,",
+              "        \"right\": lambda x, y, count, **kwargs: libjoin.left_outer_join(",
+              "            y, x, count, **kwargs",
+              "        )[::-1],",
+              "        \"outer\": libjoin.full_outer_join,",
+              "    }[how]",
+              "    # error: Cannot call function of unknown type",
+              "    return join_func(lkey, rkey, count, **kwargs)  # type: ignore[operator]"
+            ]
+          },
+          {
+            "name": "_OrderedMerge.get_result",
+            "start": 1851,
+            "end": 1875,
+            "buggy statements": [
+              "            right_join_indexer = libjoin.ffill_indexer(right_indexer)"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 55845,
+    "buggy files": [
+      {
+        "buggy file": "pandas/core/series.py",
+        "methods": [
+          {
+            "name": "Series.combine_first",
+            "start": 3471,
+            "end": 3531,
+            "buggy statements": []
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 25887,
+    "buggy files": [
+      {
+        "buggy file": "pandas/core/internals/construction.py",
+        "methods": [
+          {
+            "name": "dict_to_mgr",
+            "start": 343,
+            "end": 418,
+            "buggy statements": [
+              "    arrays: Sequence[Any] | Series",
+              "        from pandas.core.series import Series",
+              "        arrays = Series(data, index=columns, dtype=object)",
+              "        missing = arrays.isna()",
+              "            index = _extract_index(arrays[~missing])",
+              "        if missing.any() and not is_integer_dtype(dtype):",
+              "            nan_dtype: DtypeObj",
+              "            if dtype is not None:",
+              "                # calling sanitize_array ensures we don't mix-and-match",
+              "                #  NA dtypes",
+              "                midxs = missing.values.nonzero()[0]",
+              "                for i in midxs:",
+              "                    arr = sanitize_array(arrays.iat[i], index, dtype=dtype)",
+              "                    arrays.iat[i] = arr",
+              "            else:",
+              "                # GH#1783",
+              "                nan_dtype = np.dtype(\"object\")",
+              "                val = construct_1d_arraylike_from_scalar(np.nan, len(index), nan_dtype)",
+              "                nmissing = missing.sum()",
+              "                if copy:",
+              "                    rhs = [val] * nmissing",
+              "                else:",
+              "                    # GH#45369",
+              "                    rhs = [val.copy() for _ in range(nmissing)]",
+              "                arrays.loc[missing] = rhs",
+              "        arrays = list(arrays)",
+              "        columns = ensure_index(columns)"
+            ]
+          }
+        ],
+        "other issue buggy methods": [
+          {
+            "issue id": 24368,
+            "name": "dict_to_mgr",
+            "start": 343,
+            "end": 418
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 24368,
+    "buggy files": [
+      {
+        "buggy file": "pandas/core/internals/construction.py",
+        "methods": [
+          {
+            "name": "dict_to_mgr",
+            "start": 343,
+            "end": 418,
+            "buggy statements": [
+              "    arrays: Sequence[Any] | Series",
+              "        from pandas.core.series import Series",
+              "        arrays = Series(data, index=columns, dtype=object)",
+              "        missing = arrays.isna()",
+              "            index = _extract_index(arrays[~missing])",
+              "        if missing.any() and not is_integer_dtype(dtype):",
+              "            nan_dtype: DtypeObj",
+              "            if dtype is not None:",
+              "                # calling sanitize_array ensures we don't mix-and-match",
+              "                #  NA dtypes",
+              "                midxs = missing.values.nonzero()[0]",
+              "                for i in midxs:",
+              "                    arr = sanitize_array(arrays.iat[i], index, dtype=dtype)",
+              "                    arrays.iat[i] = arr",
+              "            else:",
+              "                # GH#1783",
+              "                nan_dtype = np.dtype(\"object\")",
+              "                val = construct_1d_arraylike_from_scalar(np.nan, len(index), nan_dtype)",
+              "                nmissing = missing.sum()",
+              "                if copy:",
+              "                    rhs = [val] * nmissing",
+              "                else:",
+              "                    # GH#45369",
+              "                    rhs = [val.copy() for _ in range(nmissing)]",
+              "                arrays.loc[missing] = rhs",
+              "        arrays = list(arrays)",
+              "        columns = ensure_index(columns)"
+            ]
+          }
+        ],
+        "other issue buggy methods": [
+          {
+            "issue id": 25887,
+            "name": "dict_to_mgr",
+            "start": 343,
+            "end": 418
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 50756,
+    "buggy files": [
+      {
+        "buggy file": "pandas/core/internals/construction.py",
+        "methods": [
+          {
+            "name": "ndarray_to_mgr",
+            "start": 188,
+            "end": 324,
+            "buggy statements": [
+              "        _copy = (",
+              "            copy if (dtype is None or astype_is_view(values.dtype, dtype)) else False",
+              "        )",
+              "        values = np.array(values, copy=_copy)"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 58248,
+    "buggy files": [
+      {
+        "buggy file": "pandas/io/pytables.py",
+        "methods": [
+          {
+            "name": "to_hdf",
+            "start": 249,
+            "end": 302,
+            "buggy statements": [
+              "    path_or_buf = stringify_path(path_or_buf)",
+              "    if isinstance(path_or_buf, str):",
+              "    else:",
+              "        f(path_or_buf)"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 57035,
+    "buggy files": [
+      {
+        "buggy file": "pandas/plotting/_matplotlib/converter.py",
+        "methods": [
+          {
+            "name": "_daily_finder",
+            "start": 559,
+            "end": 755,
+            "buggy statements": [
+              "def _daily_finder(vmin, vmax, freq: BaseOffset) -> np.ndarray:"
+            ]
+          },
+          {
+            "name": "_monthly_finder",
+            "start": 758,
+            "end": 826,
+            "buggy statements": [
+              "def _monthly_finder(vmin, vmax, freq: BaseOffset) -> np.ndarray:"
+            ]
+          },
+          {
+            "name": "_quarterly_finder",
+            "start": 829,
+            "end": 873,
+            "buggy statements": [
+              "def _quarterly_finder(vmin, vmax, freq: BaseOffset) -> np.ndarray:"
+            ]
+          },
+          {
+            "name": "_annual_finder",
+            "start": 876,
+            "end": 895,
+            "buggy statements": [
+              "def _annual_finder(vmin, vmax, freq: BaseOffset) -> np.ndarray:"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 59312,
+    "buggy files": [
+      {
+        "buggy file": "pandas/io/formats/csvs.py",
+        "methods": [
+          {
+            "name": "CSVFormatter._save_chunk",
+            "start": 315,
+            "end": 330,
+            "buggy statements": [
+              "        ix = self.data_index[slicer]._get_values_for_csv(**self._number_format)"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 60066,
+    "buggy files": [
+      {
+        "buggy file": "pandas/core/arrays/numeric.py",
+        "methods": [
+          {
+            "name": "_coerce_to_data_and_mask",
+            "start": 138,
+            "end": 234,
+            "buggy statements": []
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 59657,
+    "buggy files": [
+      {
+        "buggy file": "pandas/core/dtypes/cast.py",
+        "methods": [
+          {
+            "name": "construct_1d_object_array_from_listlike",
+            "start": 1584,
+            "end": 1606,
+            "buggy statements": [
+              "def construct_1d_object_array_from_listlike(values: Sized) -> np.ndarray:",
+              "    # numpy will try to interpret nested lists as further dimensions, hence",
+              "    # making a 1D array that contains list-likes is a bit tricky:",
+              "    result = np.empty(len(values), dtype=\"object\")",
+              "    result[:] = values",
+              "    return result"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 61010,
+    "buggy files": [
+      {
+        "buggy file": "pandas/core/frame.py",
+        "methods": [
+          {
+            "name": "DataFrame._setitem_frame",
+            "start": 4276,
+            "end": 4289,
+            "buggy statements": [
+              "        if key.size and not all(is_bool_dtype(dtype) for dtype in key.dtypes):"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      },
+      {
+        "buggy file": "pandas/core/generic.py",
+        "methods": [
+          {
+            "name": "NDFrame._where",
+            "start": 9686,
+            "end": 9828,
+            "buggy statements": [
+              "                for _dt in cond.dtypes:",
+              "                    if not is_bool_dtype(_dt):",
+              "                        raise TypeError(msg.format(dtype=_dt))"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 60870,
+    "buggy files": [
+      {
+        "buggy file": "pandas/_libs/groupby.pyx",
+        "methods": [
+          {
+            "name": "group_sum",
+            "start": 701,
+            "end": 805,
+            "buggy statements": [
+              "                    isna_result = result_mask[lab, j]",
+              "                    isna_result = _treat_as_na(sumx[lab, j], is_datetimelike)",
+              "                if not skipna and isna_result:",
+              "                    # If sum is already NA, don't add to it. This is important for",
+              "                    # datetimelikebecause adding a value to NPY_NAT may not result",
+              "                    # in a NPY_NAT",
+              "                    continue"
+            ]
+          },
+          {
+            "name": "group_prod",
+            "start": 806,
+            "end": 873,
+            "buggy statements": [
+              "                    isna_result = result_mask[lab, j]",
+              "                    isna_result = _treat_as_na(prodx[lab, j], False)",
+              "                if not skipna and isna_result:",
+              "                    # If prod is already NA, no need to update it",
+              "                    continue"
+            ]
+          },
+          {
+            "name": "group_var",
+            "start": 874,
+            "end": 972,
+            "buggy statements": [
+              "                    isna_result = result_mask[lab, j]",
+              "                    isna_result = out[lab, j] == NPY_NAT",
+              "                    isna_result = _treat_as_na(out[lab, j], is_datetimelike)",
+              "                if not skipna and isna_result:",
+              "                    # If aggregate is already NA, don't add to it. This is important for",
+              "                    # datetimelike because adding a value to NPY_NAT may not result",
+              "                    # in a NPY_NAT",
+              "                    continue"
+            ]
+          },
+          {
+            "name": "group_mean",
+            "start": 1153,
+            "end": 1289,
+            "buggy statements": [
+              "                    isna_result = result_mask[lab, j]",
+              "                    isna_result = sumx[lab, j] == NPY_NAT",
+              "                    isna_result = _treat_as_na(sumx[lab, j], is_datetimelike)",
+              "                if not skipna and isna_result:",
+              "                    # If sum is already NA, don't add to it. This is important for",
+              "                    # datetimelike because adding a value to NPY_NAT may not result",
+              "                    # in NPY_NAT",
+              "                    continue"
+            ]
+          },
+          {
+            "name": "group_min_max",
+            "start": 1834,
+            "end": 1942,
+            "buggy statements": [
+              "                    isna_result = result_mask[lab, j]",
+              "                    isna_result = _treat_as_na(group_min_or_max[lab, j],",
+              "                                               is_datetimelike)",
+              "                if not skipna and isna_result:",
+              "                    # If current min/max is already NA, it will always be NA",
+              "                    continue"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      },
+      {
+        "buggy file": "pandas/core/_numba/kernels/min_max_.py",
+        "methods": [
+          {
+            "name": "grouped_min_max",
+            "start": 84,
+            "end": 130,
+            "buggy statements": [
+              "        if lab < 0 or (nobs[lab] >= 1 and np.isnan(output[lab])):"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 61045,
+    "buggy files": [
+      {
+        "buggy file": "pandas/io/parsers/c_parser_wrapper.py",
+        "methods": [
+          {
+            "name": "CParserWrapper.read",
+            "start": 225,
+            "end": 343,
+            "buggy statements": [
+              "                col_dict = {k: v for k, v in col_dict.items() if k in columns}"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 58391,
+    "buggy files": [
+      {
+        "buggy file": "pandas/core/reshape/reshape.py",
+        "methods": [
+          {
+            "name": "stack_v3",
+            "start": 929,
+            "end": 995,
+            "buggy statements": [
+              "    result = stack_reshape(frame, level, set_levels, stack_cols)"
+            ]
+          },
+          {
+            "name": "stack_reshape",
+            "start": 998,
+            "end": 1070,
+            "buggy statements": [
+              "            if not isinstance(frame.columns, MultiIndex) and not isinstance(idx, tuple):",
+              "                # GH#57750 - if the frame is an Index with tuples, .loc below will fail",
+              "                column_indexer = idx",
+              "            else:",
+              "                # Take the data from frame corresponding to this idx value",
+              "                if len(level) == 1:",
+              "                    idx = (idx,)",
+              "                gen = iter(idx)",
+              "                column_indexer = tuple(",
+              "                    next(gen) if k in set_levels else slice(None)",
+              "                    for k in range(frame.columns.nlevels)",
+              "                )"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      },
+      {
+        "buggy file": "pandas/tests/extension/base/reshaping.py",
+        "methods": [
+          {
+            "name": "BaseReshapingTests.test_stack",
+            "start": 259,
+            "end": 274,
+            "buggy statements": [
+              "            assert result.dtype == df.iloc[:, 0].dtype"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 55767,
+    "buggy files": [
+      {
+        "buggy file": "pandas/core/methods/selectn.py",
+        "methods": [
+          {
+            "name": "SelectNSeries.compute",
+            "start": 103,
+            "end": 176,
+            "buggy statements": [
+              "        dropped = self.obj.dropna()",
+              "        nan_index = self.obj.drop(dropped.index)",
+              "        # slow method",
+              "        if n >= len(self.obj):",
+              "            return self.obj.sort_values(ascending=ascending).head(n)",
+              "        # fast method",
+              "        inds = ns[arr[ns].argsort(kind=\"mergesort\")]",
+              "        return concat([dropped.iloc[inds], nan_index]).iloc[:findex]"
+            ]
+          },
+          {
+            "name": "SelectNFrame.compute",
+            "start": 204,
+            "end": 280,
+            "buggy statements": [
+              "        return frame.sort_values(columns, ascending=ascending, kind=\"mergesort\")"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 60098,
+    "buggy files": [
+      {
+        "buggy file": "pandas/core/algorithms.py",
+        "methods": [
+          {
+            "name": "isin",
+            "start": 481,
+            "end": 574,
+            "buggy statements": []
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 54754,
+    "buggy files": [
+      {
+        "buggy file": "pandas/core/nanops.py",
+        "methods": [
+          {
+            "name": "nanmean",
+            "start": 665,
+            "end": 725,
+            "buggy statements": []
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Pandas",
+    "issue id": 62694,
+    "buggy files": [
+      {
+        "buggy file": "pandas/_libs/window/aggregations.pyx",
+        "methods": [
+          {
+            "name": "roll_var",
+            "start": 417,
+            "end": 591,
+            "buggy statements": [
+              "            if i == 0 or not is_monotonic_increasing_bounds or s < end[i]:"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  }
+]

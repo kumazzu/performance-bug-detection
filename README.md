@@ -1,27 +1,34 @@
 # Repository-Level Performance Bug Detection
 
-This repository currently releases **255 real-world performance bugs** from Python libraries:
+255 real-world performance bugs from Python libraries. Each record includes the issue report, the fix PR, and related metadata.
 
-- **141** performance bugs for knowledge preparation (`dataset/knowledge-preparation/`)
-- **114** performance bugs for evaluation (`dataset/evaluation/`)
-
-Each performance bug includes the issue report, fix commit, and related metadata. Dockerfiles for reproducing each performance bug are under `bug-dockerfiles/`, with the same layout.
+- 141 bugs: `dataset/knowledge-preparation/`
+- 114 bugs: `dataset/evaluation/`
 
 ## Build Docker images
-
-Dockerfiles are already generated. To build images for a library (e.g. pandas performance bugs for evaluation):
 
 ```bash
 cd bug-dockerfiles/evaluation/pandas
 python3 build_images.py
 ```
 
-Replace `evaluation` with `knowledge-preparation`, and `pandas` with another library directory (`numpy`, `scipy`, `sklearn`, etc.) as needed.
+Use `knowledge-preparation` instead of `evaluation`, and `numpy`, `scipy`, `sklearn`, or another library directory instead of `pandas`. The scikit-learn directory is named `sklearn`.
 
-To regenerate Dockerfiles from the dataset JSON before building:
+Regenerate Dockerfiles from the dataset JSON, then build:
 
 ```bash
 cd bug-dockerfiles/evaluation/pandas
 python3 generate_dockerfiles.py
 python3 build_images.py
 ```
+
+## Build prompts
+
+Install `requirements.txt`. Model steps need `OPENAI_API_KEY` and `OPENAI_BASE_URL`.
+
+```bash
+python3 prompt-construction/method-level/extract_fse_taxonomy_overlap.py
+python3 prompt-construction/method-level/insert_symptom_rootcause_into_auditor.py
+```
+
+Other commands are in `prompt-construction/README.md`.

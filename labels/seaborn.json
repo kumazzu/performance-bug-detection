@@ -1,0 +1,135 @@
+[
+  {
+    "software name": "Seaborn",
+    "issue id": 2555,
+    "buggy files": [
+      {
+        "buggy file": "seaborn/distributions.py",
+        "methods": [
+          {
+            "name": "_DistributionPlotter.plot_univariate_histogram",
+            "start": 354,
+            "end": 708,
+            "buggy statements": [
+              "                # We will base everything on the minimum bin width",
+              "                hist_metadata = pd.concat([",
+              "                    # Use .items for generality over dict or df",
+              "                    h.index.to_frame() for _, h in histograms.items()",
+              "                ]).reset_index(drop=True)",
+              "                thin_bar_idx = hist_metadata[\"widths\"].idxmin()",
+              "                binwidth = hist_metadata.loc[thin_bar_idx, \"widths\"]",
+              "                left_edge = hist_metadata.loc[thin_bar_idx, \"edges\"]",
+              "                default_linewidth = .1 * binwidth_points",
+              "                # Set the attributes",
+              "                for bar in hist_artists:",
+              "                    # Don't let the lines get too thick",
+              "                    max_linewidth = bar.get_linewidth()",
+              "                    if not fill:",
+              "                        max_linewidth *= 1.5",
+              "                    linewidth = min(default_linewidth, max_linewidth)",
+              "                    # If not filling, don't let lines dissapear",
+              "                    if not fill:",
+              "                        min_linewidth = .5",
+              "                        linewidth = max(linewidth, min_linewidth)",
+              "                    bar.set_linewidth(linewidth)"
+            ]
+          }
+        ],
+        "other issue buggy methods": [
+          {
+            "issue id": 2550,
+            "name": "_DistributionPlotter.plot_univariate_histogram",
+            "start": 354,
+            "end": 708
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "software name": "Seaborn",
+    "issue id": 2550,
+    "buggy files": [
+      {
+        "buggy file": "seaborn/_statistics.py",
+        "methods": [
+          {
+            "name": "Histogram.__init__",
+            "start": 199,
+            "end": 247,
+            "buggy statements": [
+              "        self.bin_edges = None"
+            ]
+          },
+          {
+            "name": "Histogram._eval_bivariate",
+            "start": 320,
+            "end": 350,
+            "buggy statements": [
+              "        bin_edges = self.bin_edges",
+              "        if bin_edges is None:",
+              "            bin_edges = self.define_bin_edges(x1, x2, cache=False)",
+              "        hist, _, _ = np.histogram2d(",
+              "            x1, x2, bin_edges, weights=weights, density=density"
+            ]
+          },
+          {
+            "name": "Histogram._eval_univariate",
+            "start": 352,
+            "end": 376,
+            "buggy statements": [
+              "        bin_edges = self.bin_edges",
+              "        if bin_edges is None:",
+              "            bin_edges = self.define_bin_edges(x, weights=weights, cache=False)",
+              "        hist, _ = np.histogram(",
+              "            x, bin_edges, weights=weights, density=density,"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      },
+      {
+        "buggy file": "seaborn/distributions.py",
+        "methods": [
+          {
+            "name": "_DistributionPlotter.plot_univariate_histogram",
+            "start": 359,
+            "end": 717,
+            "buggy statements": [
+              "                estimator.define_bin_edges("
+            ]
+          },
+          {
+            "name": "_DistributionPlotter.plot_bivariate_histogram",
+            "start": 719,
+            "end": 874,
+            "buggy statements": [
+              "                estimator.define_bin_edges("
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Seaborn",
+    "issue id": 3006,
+    "buggy files": [
+      {
+        "buggy file": "seaborn/relational.py",
+        "methods": [
+          {
+            "name": "_LinePlotter.plot",
+            "start": 378,
+            "end": 515,
+            "buggy statements": [
+              "            if self.estimator is not None:"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  }
+]

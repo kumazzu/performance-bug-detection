@@ -1,0 +1,726 @@
+[
+  {
+    "software name": "Astropy",
+    "issue id": 10548,
+    "buggy files": [
+      {
+        "buggy file": "astropy/table/table.py",
+        "methods": [
+          {
+            "name": "Table._convert_data_to_col",
+            "start": 960,
+            "end": 1095,
+            "buggy statements": [
+              "            # If value doesn't have a dtype then convert to a masked numpy array.",
+              "            # Then check if there were any masked elements.  This logic is handling",
+              "            # normal lists like [1, 2] but also odd-ball cases like a list of masked",
+              "            # arrays (see #8977).  Use np.ma.array() to do the heavy lifting.",
+              "            try:",
+              "                np_data = np.ma.array(data, dtype=dtype)",
+              "            except Exception:",
+              "                # Conversion failed for some reason, e.g. [2, 1*u.m] gives TypeError in Quantity",
+              "                np_data = np.ma.array(data, dtype=object)",
+              "            if np_data.ndim > 0 and len(np_data) == 0:",
+              "                # Implies input was an empty list (e.g. initializing an empty table",
+              "                # with pre-declared names and dtypes but no data).  Here we need to",
+              "                # fall through to initializing with the original data=[].",
+              "                col_cls = self.ColumnClass",
+              "            else:",
+              "                if np_data.mask is np.ma.nomask:",
+              "                    data = np_data.data",
+              "                    col_cls = self.ColumnClass",
+              "                else:",
+              "                    data = np_data",
+              "                    col_cls = masked_col_cls",
+              "                copy = False",
+              "            # `data` is none of the above, so just go for it and try init'ing Column"
+            ]
+          }
+        ],
+        "other issue buggy methods": [
+          {
+            "issue id": 11066,
+            "name": "Table._convert_data_to_col",
+            "start": 960,
+            "end": 1095
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "software name": "Astropy",
+    "issue id": 10813,
+    "buggy files": [
+      {
+        "buggy file": "astropy/coordinates/builtin_frames/utils.py",
+        "methods": [
+          {
+            "name": "prepare_earth_position_vel",
+            "start": 329,
+            "end": 360,
+            "buggy statements": [
+              "    from astropy.coordinates.solar_system import (get_body_barycentric, get_body_barycentric_posvel)",
+              "    earth_p, earth_v = get_body_barycentric_posvel('earth', time)",
+              "    # get heliocentric position of earth, preparing it for passing to erfa.",
+              "    sun = get_body_barycentric('sun', time)",
+              "    earth_heliocentric = (earth_p -",
+              "                          sun).get_xyz(xyz_axis=-1).to_value(u.au)",
+              "    # Also prepare earth_pv for passing to erfa, which wants it as",
+              "    # a structured dtype.",
+              "    earth_pv = pav2pv(",
+              "        earth_p.get_xyz(xyz_axis=-1).to_value(u.au),",
+              "        earth_v.get_xyz(xyz_axis=-1).to_value(u.au/u.d))"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Astropy",
+    "issue id": 10688,
+    "buggy files": [
+      {
+        "buggy file": "astropy/time/core.py",
+        "methods": [
+          {
+            "name": "TimeBase._apply",
+            "start": 1012,
+            "end": 1110,
+            "buggy statements": [
+              "        # Copy other 'info' attr only if it has actually been defined."
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Astropy",
+    "issue id": 11067,
+    "buggy files": [
+      {
+        "buggy file": "astropy/coordinates/builtin_frames/intermediate_rotation_transforms.py",
+        "methods": [
+          {
+            "name": "tete_to_itrs_mat",
+            "start": 66,
+            "end": 80,
+            "buggy statements": [
+              "def tete_to_itrs_mat(time):",
+              "    # compute the polar motion p-matrix",
+              "    gast = erfa.gst06a(ujd1, ujd2, jd1, jd2)"
+            ]
+          },
+          {
+            "name": "get_location_gcrs",
+            "start": 88,
+            "end": 105,
+            "buggy statements": [
+              "def get_location_gcrs(reference, gcrs_to_reference_matrix):",
+              "    \"\"\"Create a GCRS frame at the location and obstime of a given reference.",
+              "    Helper function that avoids location.get_gcrs (which would trigger",
+              "    infinite recursion in some cases), and uses an already calculated",
+              "    GCRS to Reference matrix to calculate obsgeoloc and obsgeovel",
+              "    required for GCRS.",
+              "    # TODO: ideally, GCRS and other frames would share how they describe",
+              "    # the location.  See gh-10996.",
+              "    obstime = reference.obstime",
+              "    gcrs_cart = (reference.location.get_itrs(obstime, include_velocity=True)",
+              "                 .transform_to(reference.__class__(obstime=obstime))",
+              "                 .cartesian",
+              "                 .transform(matrix_transpose(gcrs_to_reference_matrix)))",
+              "                obsgeoloc=gcrs_cart.without_differentials(),",
+              "                obsgeovel=gcrs_cart.differentials['s'].to_cartesian())"
+            ]
+          },
+          {
+            "name": "gcrs_to_tete",
+            "start": 111,
+            "end": 123,
+            "buggy statements": [
+              "    loc_gcrs = get_location_gcrs(tete_frame, rbpn)"
+            ]
+          },
+          {
+            "name": "tete_to_gcrs",
+            "start": 127,
+            "end": 136,
+            "buggy statements": [
+              "    loc_gcrs = get_location_gcrs(tete_coo, rbpn)"
+            ]
+          },
+          {
+            "name": "gcrs_to_cirs",
+            "start": 163,
+            "end": 171,
+            "buggy statements": [
+              "    loc_gcrs = get_location_gcrs(cirs_frame, pmat)"
+            ]
+          },
+          {
+            "name": "cirs_to_gcrs",
+            "start": 175,
+            "end": 184,
+            "buggy statements": [
+              "    loc_gcrs = get_location_gcrs(cirs_coo, pmat)"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Astropy",
+    "issue id": 11066,
+    "buggy files": [
+      {
+        "buggy file": "astropy/table/column.py",
+        "methods": [
+          {
+            "name": "col_copy",
+            "start": 59,
+            "end": 98,
+            "buggy statements": [
+              "    # The new column should have None for the parent_table ref.  If the",
+              "    # original parent_table weakref there at the point of copying then it",
+              "    # generates an infinite recursion.  Instead temporarily remove the weakref",
+              "    # on the original column and restore after the copy in an exception-safe",
+              "    # manner.",
+              "    parent_table = col.info.parent_table",
+              "    indices = col.info.indices",
+              "    col.info.parent_table = None",
+              "    col.info.indices = []",
+              "    try:",
+              "        newcol = col.copy() if hasattr(col, 'copy') else deepcopy(col)",
+              "        newcol.info.indices = deepcopy(indices or []) if copy_indices else []",
+              "        for index in newcol.info.indices:",
+              "            index.replace_col(col, newcol)",
+              "    finally:",
+              "        col.info.parent_table = parent_table",
+              "        col.info.indices = indices"
+            ]
+          },
+          {
+            "name": "BaseColumn.__new__",
+            "start": 350,
+            "end": 401,
+            "buggy statements": [
+              "                self_data = np.array(data.to(unit), dtype=dtype, copy=copy)",
+              "            if description is None:",
+              "                description = data.info.description",
+              "            if format is None:",
+              "                format = data.info.format",
+              "            if meta is None:",
+              "                meta = data.info.meta"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      },
+      {
+        "buggy file": "astropy/table/table.py",
+        "methods": [
+          {
+            "name": "has_info_class",
+            "start": 174,
+            "end": 175,
+            "buggy statements": [
+              "    return hasattr(obj, 'info') and isinstance(obj.info, cls)"
+            ]
+          },
+          {
+            "name": "Table._convert_data_to_col",
+            "start": 954,
+            "end": 1084,
+            "buggy statements": [
+              "        # have an info attribute.",
+              "            if hasattr(data, 'info'):",
+              "                col.info.indices = []"
+            ]
+          },
+          {
+            "name": "Table._new_from_slice",
+            "start": 1169,
+            "end": 1202,
+            "buggy statements": [
+              "            else:",
+              "                newcol.info.indices = []"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      },
+      {
+        "buggy file": "astropy/utils/data_info.py",
+        "methods": [
+          {
+            "name": "DataInfo.__set__",
+            "start": 342,
+            "end": 353,
+            "buggy statements": [
+              "            for attr in info.attr_names - info.attrs_from_parent - info._attrs_no_copy:"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Astropy",
+    "issue id": 11000,
+    "buggy files": [
+      {
+        "buggy file": "astropy/coordinates/builtin_frames/ecliptic_transforms.py",
+        "methods": [
+          {
+            "name": "_true_ecliptic_rotation_matrix",
+            "start": 39,
+            "end": 48,
+            "buggy statements": [
+              "    # This code calls pnm06a from ERFA, which retrieves the precession",
+              "    # matrix (including frame bias) according to the IAU 2006 model, and",
+              "    # including the nutation. This family of systems is less popular",
+              "    rnpb = erfa.pnm06a(jd1, jd2)",
+              "    _, nut_obl = erfa.nut06a(jd1, jd2)*u.radian",
+              "    obl = erfa.obl06(jd1, jd2)*u.radian + nut_obl  # calculate the true obliquity of the ecliptic",
+              "    return matrix_product(rotation_matrix(obl, 'x'), rnpb)"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Astropy",
+    "issue id": 11314,
+    "buggy files": [
+      {
+        "buggy file": "astropy/modeling/core.py",
+        "methods": [
+          {
+            "name": "Model.fixed",
+            "start": 1056,
+            "end": 1061,
+            "buggy statements": [
+              "        return _ConstraintsDict(self, 'fixed')"
+            ]
+          },
+          {
+            "name": "Model.bounds",
+            "start": 1064,
+            "end": 1069,
+            "buggy statements": [
+              "        return _ConstraintsDict(self, 'bounds')"
+            ]
+          },
+          {
+            "name": "Model.tied",
+            "start": 1072,
+            "end": 1077,
+            "buggy statements": [
+              "        return _ConstraintsDict(self, 'tied')"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      },
+      {
+        "buggy file": "astropy/modeling/fitting.py",
+        "methods": [
+          {
+            "name": "LinearLSQFitter.__call__",
+            "start": 486,
+            "end": 789,
+            "buggy statements": []
+          },
+          {
+            "name": "LevMarLSQFitter.__call__",
+            "start": 1102,
+            "end": 1183,
+            "buggy statements": []
+          },
+          {
+            "name": "SLSQPLSQFitter.__call__",
+            "start": 1263,
+            "end": 1312,
+            "buggy statements": []
+          },
+          {
+            "name": "SimplexLSQFitter.__call__",
+            "start": 1333,
+            "end": 1378,
+            "buggy statements": []
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Astropy",
+    "issue id": 7605,
+    "buggy files": [
+      {
+        "buggy file": "astropy/io/ascii/ui.py",
+        "methods": [
+          {
+            "name": "write",
+            "start": 784,
+            "end": 860,
+            "buggy statements": [
+              "        # Note that making a copy of the table here is inefficient but",
+              "        # without this copy a number of tests break (e.g. in test_fixedwidth).",
+              "        # See #7605.",
+              "        new_tbl = table.__class__(table, names=names)",
+              "        table = Table(table, names=names)"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Astropy",
+    "issue id": 12196,
+    "buggy files": [
+      {
+        "buggy file": "astropy/coordinates/builtin_frames/cirs_observed_transforms.py",
+        "methods": [
+          {
+            "name": "observed_to_observed",
+            "start": 95,
+            "end": 98,
+            "buggy statements": [
+              "def observed_to_observed(from_coo, to_frame):",
+              "    # for now we just implement this through CIRS to make sure we get everything",
+              "    # covered",
+              "    return from_coo.transform_to(CIRS(obstime=from_coo.obstime)).transform_to(to_frame)"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Astropy",
+    "issue id": 13495,
+    "buggy files": [
+      {
+        "buggy file": "astropy/units/core.py",
+        "methods": [
+          {
+            "name": "UnitBase._get_physical_type_id",
+            "start": 665,
+            "end": 677,
+            "buggy statements": [
+              "        unit = self.decompose()",
+              "        r = zip([x.name for x in unit.bases], unit.powers)",
+              "        # bases and powers are already sorted in a unique way",
+              "        # r.sort()",
+              "        r = tuple(r)",
+              "        return r"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Astropy",
+    "issue id": 13058,
+    "buggy files": [
+      {
+        "buggy file": "astropy/timeseries/downsample.py",
+        "methods": [
+          {
+            "name": "aggregate_downsample",
+            "start": 36,
+            "end": 216,
+            "buggy statements": [
+              "    keep = ((ts_sorted.time >= bin_start[0]) & (ts_sorted.time <= bin_end[-1]))",
+              "    # Find out indices to be removed because of uncontiguous bins",
+              "    for ind in range(n_bins-1):",
+              "        delete_indices = np.where(np.logical_and(ts_sorted.time > bin_end[ind],",
+              "                                                 ts_sorted.time < bin_start[ind+1]))",
+              "    subset = ts_sorted[keep]",
+              "    indices = np.searchsorted(bin_end, ts_sorted.time[keep])",
+              "    if len(indices) and np.all(bin_start[1:] >= bin_end[:-1]):",
+              "        indices_start = np.searchsorted(subset.time, bin_start[bin_start <= ts_sorted.time[-1]])"
+            ]
+          }
+        ],
+        "other issue buggy methods": [
+          {
+            "issue id": 18176,
+            "name": "aggregate_downsample",
+            "start": 36,
+            "end": 216
+          },
+          {
+            "issue id": 17541,
+            "name": "aggregate_downsample",
+            "start": 36,
+            "end": 216
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "software name": "Astropy",
+    "issue id": 5846,
+    "buggy files": [
+      {
+        "buggy file": "astropy/time/core.py",
+        "methods": [
+          {
+            "name": "TimeBase.__repr__",
+            "start": 555,
+            "end": 558,
+            "buggy statements": [
+              "                        getattr(self, self.format)))"
+            ]
+          },
+          {
+            "name": "TimeBase.__str__",
+            "start": 560,
+            "end": 561,
+            "buggy statements": [
+              "        return str(getattr(self, self.format))"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Astropy",
+    "issue id": 14030,
+    "buggy files": [
+      {
+        "buggy file": "astropy/io/fits/hdu/table.py",
+        "methods": [
+          {
+            "name": "BinTableHDU.__init__",
+            "start": 904,
+            "end": 931,
+            "buggy statements": [
+              "        from astropy.table import Table",
+              "        if isinstance(data, Table):",
+              "            from astropy.io.fits.convenience import table_to_hdu",
+              "            hdu = table_to_hdu(data)",
+              "            if header is not None:",
+              "                hdu.header.update(header)",
+              "            data = hdu.data",
+              "            header = hdu.header"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Astropy",
+    "issue id": 14855,
+    "buggy files": [
+      {
+        "buggy file": "astropy/io/fits/file.py",
+        "methods": [
+          {
+            "name": "_File.__init__",
+            "start": 128,
+            "end": 256,
+            "buggy statements": []
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Astropy",
+    "issue id": 16136,
+    "buggy files": [
+      {
+        "buggy file": "astropy/stats/src/compute_bounds.c",
+        "methods": [
+          {
+            "name": "compute_sigma_clipped_bounds",
+            "start": 5,
+            "end": 76,
+            "buggy statements": [
+              "        std += pow(mean - data_buffer[i], 2);"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Astropy",
+    "issue id": 16362,
+    "buggy files": [
+      {
+        "buggy file": "astropy/visualization/wcsaxes/coordinate_helpers.py",
+        "methods": [
+          {
+            "name": "CoordinateHelper._update_ticks",
+            "start": 677,
+            "end": 822,
+            "buggy statements": [
+              "        # Find the range of coordinates in all directions",
+              "        coord_range = self.parent_map.get_coord_range()"
+            ]
+          },
+          {
+            "name": "CoordinateHelper._update_grid_lines",
+            "start": 959,
+            "end": 1017,
+            "buggy statements": [
+              "        coord_range = self.parent_map.get_coord_range()"
+            ]
+          },
+          {
+            "name": "CoordinateHelper._update_grid_contour",
+            "start": 1149,
+            "end": 1202,
+            "buggy statements": [
+              "        coord_range = self.parent_map.get_coord_range()"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      },
+      {
+        "buggy file": "astropy/visualization/wcsaxes/core.py",
+        "methods": [
+          {
+            "name": "WCSAxes.draw_wcsaxes",
+            "start": 493,
+            "end": 531,
+            "buggy statements": []
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Astropy",
+    "issue id": 16372,
+    "buggy files": [
+      {
+        "buggy file": "astropy/io/fits/hdu/base.py",
+        "methods": [
+          {
+            "name": "_ValidHDU._compute_checksum",
+            "start": 1451,
+            "end": 1472,
+            "buggy statements": [
+              "        blocklen = 2880",
+              "        sum32 = np.uint32(sum32)",
+              "        for i in range(0, len(data), blocklen):",
+              "            length = min(blocklen, len(data) - i)  # ????",
+              "            sum32 = self._compute_hdu_checksum(data[i : i + length], sum32)",
+              "        return sum32"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Astropy",
+    "issue id": 7977,
+    "buggy files": [
+      {
+        "buggy file": "astropy/io/ascii/ui.py",
+        "methods": [
+          {
+            "name": "_guess",
+            "start": 511,
+            "end": 710,
+            "buggy statements": []
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  },
+  {
+    "software name": "Astropy",
+    "issue id": 17541,
+    "buggy files": [
+      {
+        "buggy file": "astropy/timeseries/downsample.py",
+        "methods": [
+          {
+            "name": "reduceat",
+            "start": 16,
+            "end": 33,
+            "buggy statements": []
+          },
+          {
+            "name": "aggregate_downsample",
+            "start": 48,
+            "end": 269,
+            "buggy statements": [
+              "        to np.nanmean.",
+              "        aggregate_func = np.nanmean"
+            ]
+          }
+        ],
+        "other issue buggy methods": [
+          {
+            "issue id": 18176,
+            "name": "aggregate_downsample",
+            "start": 48,
+            "end": 269
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "software name": "Astropy",
+    "issue id": 18176,
+    "buggy files": [
+      {
+        "buggy file": "astropy/timeseries/downsample.py",
+        "methods": [
+          {
+            "name": "nanmean_reduceat",
+            "start": 18,
+            "end": 48,
+            "buggy statements": [
+              "        result = data.__class__(result, mask=out_mask, copy=False)"
+            ]
+          },
+          {
+            "name": "aggregate_downsample",
+            "start": 82,
+            "end": 306,
+            "buggy statements": [
+              "            data[unique_indices] = reduceat(values, groups, aggregate_func)"
+            ]
+          }
+        ],
+        "other issue buggy methods": []
+      }
+    ]
+  }
+]
